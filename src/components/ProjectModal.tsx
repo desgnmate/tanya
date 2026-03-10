@@ -211,6 +211,20 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                             </button>
                         </div>
                     )}
+
+                    {/* Maximize Button for Mobile */}
+                    {isMobile && !isFullScreen && (
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setIsFullScreen(true);
+                            }}
+                            className="absolute bottom-6 right-6 z-[120] p-3 bg-black/40 backdrop-blur-md rounded-full text-white/70 border border-white/10 active:scale-95 transition-transform"
+                        >
+                            <Maximize2 size={18} strokeWidth={1.5} />
+                        </button>
+                    )}
+
                     {/* Custom Cursor with Progress Ring */}
                     {hoverSide && (() => {
                         const progress = (currentImageIndex + 1) / project.images.length;
@@ -414,7 +428,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 
