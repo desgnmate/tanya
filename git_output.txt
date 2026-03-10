@@ -1,0 +1,1 @@
+* main 62264027b4 [origin/main] chore: bump next-themes to 0.4.4 to fix Vercel React 19 peer dep error

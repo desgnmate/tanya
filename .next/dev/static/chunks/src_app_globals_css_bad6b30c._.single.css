@@ -551,6 +551,10 @@ pre, code {
   top: 100%;
 }
 
+.bottom-24 {
+  bottom: 6rem;
+}
+
 .z-10 {
   z-index: 10;
 }
@@ -878,6 +882,10 @@ pre, code {
   height: 1px;
 }
 
+.h-1 {
+  height: .25rem;
+}
+
 .max-h-96 {
   max-height: 24rem;
 }
@@ -1022,6 +1030,10 @@ pre, code {
   width: 1px;
 }
 
+.w-32 {
+  width: 8rem;
+}
+
 .min-w-0 {
   min-width: 0;
 }
@@ -1092,6 +1104,14 @@ pre, code {
 
 .flex-1 {
   flex: 1;
+}
+
+.flex-\[0_0_85\%\] {
+  flex: 0 0 85%;
+}
+
+.flex-\[0_0_100\%\] {
+  flex: 0 0 100%;
 }
 
 .flex-shrink-0, .shrink-0 {
@@ -1175,6 +1195,11 @@ pre, code {
 
 .translate-y-\[-50\%\] {
   --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-y-full {
+  --tw-translate-y: 100%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -1860,6 +1885,18 @@ pre, code {
   background-color: #eab30833;
 }
 
+.bg-white\/10 {
+  background-color: #ffffff1a;
+}
+
+.bg-white\/60 {
+  background-color: #fff9;
+}
+
+.bg-white\/80 {
+  background-color: #fffc;
+}
+
 .bg-gradient-to-b {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }
@@ -2134,6 +2171,10 @@ pre, code {
 
 .pt-8 {
   padding-top: 2rem;
+}
+
+.pt-6 {
+  padding-top: 1.5rem;
 }
 
 .text-left {
@@ -2646,6 +2687,10 @@ pre, code {
   transition-duration: .7s;
 }
 
+.duration-150 {
+  transition-duration: .15s;
+}
+
 .ease-in-out {
   transition-timing-function: cubic-bezier(.4, 0, .2, 1);
 }
@@ -2716,6 +2761,10 @@ pre, code {
 
 .duration-700 {
   animation-duration: .7s;
+}
+
+.duration-150 {
+  animation-duration: .15s;
 }
 
 .delay-200 {
@@ -3939,6 +3988,18 @@ html.lenis, html.lenis body {
     margin-top: 2.5rem;
   }
 
+  .md\:mb-12 {
+    margin-bottom: 3rem;
+  }
+
+  .md\:mb-16 {
+    margin-bottom: 4rem;
+  }
+
+  .md\:mb-8 {
+    margin-bottom: 2rem;
+  }
+
   .md\:block {
     display: block;
   }
@@ -3967,8 +4028,16 @@ html.lenis, html.lenis body {
     width: auto;
   }
 
+  .md\:w-12 {
+    width: 3rem;
+  }
+
   .md\:max-w-\[420px\] {
     max-width: 420px;
+  }
+
+  .md\:cursor-none {
+    cursor: none;
   }
 
   .md\:grid-cols-6 {
@@ -3999,6 +4068,22 @@ html.lenis, html.lenis body {
     gap: 2rem;
   }
 
+  .md\:border-l {
+    border-left-width: 1px;
+  }
+
+  .md\:border-t-0 {
+    border-top-width: 0;
+  }
+
+  .md\:bg-\[\#0b0b0b\]\/40 {
+    background-color: #0b0b0b66;
+  }
+
+  .md\:bg-\[\#0b0b0b\]\/90 {
+    background-color: #0b0b0be6;
+  }
+
   .md\:p-12 {
     padding: 3rem;
   }
@@ -4009,6 +4094,10 @@ html.lenis, html.lenis body {
 
   .md\:p-7 {
     padding: 1.75rem;
+  }
+
+  .md\:p-0 {
+    padding: 0;
   }
 
   .md\:px-10 {
@@ -4065,6 +4154,10 @@ html.lenis, html.lenis body {
     padding-top: 11rem;
   }
 
+  .md\:pt-8 {
+    padding-top: 2rem;
+  }
+
   .md\:text-3xl {
     font-size: 1.875rem;
     line-height: 2.25rem;
@@ -4103,8 +4196,25 @@ html.lenis, html.lenis body {
     line-height: 1.75rem;
   }
 
+  .md\:text-sm {
+    font-size: .875rem;
+    line-height: 1.25rem;
+  }
+
   .md\:opacity-0 {
     opacity: 0;
+  }
+
+  .md\:backdrop-blur-lg {
+    --tw-backdrop-blur: blur(16px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+    backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  }
+
+  .md\:backdrop-blur-md {
+    --tw-backdrop-blur: blur(12px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+    backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
   }
 
   .after\:md\:hidden:after {

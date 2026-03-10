@@ -1,4 +1,5 @@
 import React from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
 import ProjectCard from './ProjectCard';
 import type { Project } from '@/data/projects';
 
@@ -8,6 +9,25 @@ interface MasonryGridProps {
 }
 
 const MasonryGrid: React.FC<MasonryGridProps> = ({ projects, onProjectClick }) => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'start',
+    containScroll: 'trimSnaps',
+    dragFree: false
+  });
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+
+  const onScroll = React.useCallback((emblaApi: any) => {
+    const progress = Math.max(0, Math.min(1, emblaApi.scrollProgress()));
+    setScrollProgress(progress * 100);
+  }, []);
+
+  React.useEffect(() => {
+    if (!emblaApi) return;
+    onScroll(emblaApi);
+    emblaApi.on('reInit', onScroll);
+    emblaApi.on('scroll', onScroll);
+  }, [emblaApi, onScroll]);
+
   // Distribute projects into columns for true masonry effect
   const distributeToColumns = (items: Project[], numCols: number): Project[][] => {
     const columns: Project[][] = Array.from({ length: numCols }, () => []);
@@ -17,23 +37,37 @@ const MasonryGrid: React.FC<MasonryGridProps> = ({ projects, onProjectClick }) =
     return columns;
   };
 
-  const columns1 = distributeToColumns(projects, 1);
   const columns2 = distributeToColumns(projects, 2);
-  const columns3 = distributeToColumns(projects, 3);
 
   return (
     <>
-      {/* Mobile: 1 column */}
-      <div className="block sm:hidden px-4">
-        <div className="space-y-4">
-          {columns1[0]?.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onClick={() => onProjectClick?.(project)}
+      {/* Mobile: Horizontal Slider */}
+      <div className="block sm:hidden">
+        <div className="overflow-hidden px-4" ref={emblaRef}>
+          <div className="flex gap-4">
+            {projects.map((project, i) => (
+              <div key={project.id} className="flex-[0_0_85%] min-w-0">
+                <ProjectCard
+                  project={project}
+                  index={i}
+                  onClick={() => onProjectClick?.(project)}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pagination Indicator (Progress Bar) */}
+        <div className="mt-8 px-4 flex justify-center">
+          <div className="w-32 h-[1px] bg-white/10 relative overflow-hidden">
+            <div
+              className="absolute top-0 left-0 h-full bg-white/60 transition-transform duration-150 ease-out"
+              style={{
+                width: '100%',
+                transform: `translateX(${scrollProgress - 100}%)`
+              }}
             />
-          ))}
+          </div>
         </div>
       </div>
 

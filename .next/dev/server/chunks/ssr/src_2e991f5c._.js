@@ -152,10 +152,33 @@ __turbopack_context__.s([
     ()=>__TURBOPACK__default__export__
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/embla-carousel-react/esm/embla-carousel-react.esm.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProjectCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ProjectCard.tsx [app-ssr] (ecmascript)");
 ;
 ;
+;
+;
 const MasonryGrid = ({ projects, onProjectClick })=>{
+    const [emblaRef, emblaApi] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])({
+        align: 'start',
+        containScroll: 'trimSnaps',
+        dragFree: false
+    });
+    const [scrollProgress, setScrollProgress] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].useState(0);
+    const onScroll = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].useCallback((emblaApi)=>{
+        const progress = Math.max(0, Math.min(1, emblaApi.scrollProgress()));
+        setScrollProgress(progress * 100);
+    }, []);
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].useEffect(()=>{
+        if (!emblaApi) return;
+        onScroll(emblaApi);
+        emblaApi.on('reInit', onScroll);
+        emblaApi.on('scroll', onScroll);
+    }, [
+        emblaApi,
+        onScroll
+    ]);
     // Distribute projects into columns for true masonry effect
     const distributeToColumns = (items, numCols)=>{
         const columns = Array.from({
@@ -166,32 +189,72 @@ const MasonryGrid = ({ projects, onProjectClick })=>{
         });
         return columns;
     };
-    const columns1 = distributeToColumns(projects, 1);
     const columns2 = distributeToColumns(projects, 2);
-    const columns3 = distributeToColumns(projects, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "block sm:hidden px-4",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "space-y-4",
-                    children: columns1[0]?.map((project, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProjectCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                            project: project,
-                            index: i,
-                            onClick: ()=>onProjectClick?.(project)
-                        }, project.id, false, {
+                className: "block sm:hidden",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "overflow-hidden px-4",
+                        ref: emblaRef,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex gap-4",
+                            children: projects.map((project, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex-[0_0_85%] min-w-0",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProjectCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                        project: project,
+                                        index: i,
+                                        onClick: ()=>onProjectClick?.(project)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/MasonryGrid.tsx",
+                                        lineNumber: 50,
+                                        columnNumber: 17
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                }, project.id, false, {
+                                    fileName: "[project]/src/components/MasonryGrid.tsx",
+                                    lineNumber: 49,
+                                    columnNumber: 15
+                                }, ("TURBOPACK compile-time value", void 0)))
+                        }, void 0, false, {
                             fileName: "[project]/src/components/MasonryGrid.tsx",
-                            lineNumber: 30,
-                            columnNumber: 13
-                        }, ("TURBOPACK compile-time value", void 0)))
-                }, void 0, false, {
-                    fileName: "[project]/src/components/MasonryGrid.tsx",
-                    lineNumber: 28,
-                    columnNumber: 9
-                }, ("TURBOPACK compile-time value", void 0))
-            }, void 0, false, {
+                            lineNumber: 47,
+                            columnNumber: 11
+                        }, ("TURBOPACK compile-time value", void 0))
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/MasonryGrid.tsx",
+                        lineNumber: 46,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-8 px-4 flex justify-center",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "w-32 h-[1px] bg-white/10 relative overflow-hidden",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "absolute top-0 left-0 h-full bg-white/60 transition-transform duration-150 ease-out",
+                                style: {
+                                    width: '100%',
+                                    transform: `translateX(${scrollProgress - 100}%)`
+                                }
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/MasonryGrid.tsx",
+                                lineNumber: 63,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0))
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/MasonryGrid.tsx",
+                            lineNumber: 62,
+                            columnNumber: 11
+                        }, ("TURBOPACK compile-time value", void 0))
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/MasonryGrid.tsx",
+                        lineNumber: 61,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0))
+                ]
+            }, void 0, true, {
                 fileName: "[project]/src/components/MasonryGrid.tsx",
-                lineNumber: 27,
+                lineNumber: 45,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -204,17 +267,17 @@ const MasonryGrid = ({ projects, onProjectClick })=>{
                                 onClick: ()=>onProjectClick?.(project)
                             }, project.id, false, {
                                 fileName: "[project]/src/components/MasonryGrid.tsx",
-                                lineNumber: 45,
+                                lineNumber: 79,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)))
                     }, colIdx, false, {
                         fileName: "[project]/src/components/MasonryGrid.tsx",
-                        lineNumber: 43,
+                        lineNumber: 77,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)))
             }, void 0, false, {
                 fileName: "[project]/src/components/MasonryGrid.tsx",
-                lineNumber: 41,
+                lineNumber: 75,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -225,12 +288,12 @@ const MasonryGrid = ({ projects, onProjectClick })=>{
                         onClick: ()=>onProjectClick?.(project)
                     }, project.id, false, {
                         fileName: "[project]/src/components/MasonryGrid.tsx",
-                        lineNumber: 59,
+                        lineNumber: 93,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)))
             }, void 0, false, {
                 fileName: "[project]/src/components/MasonryGrid.tsx",
-                lineNumber: 57,
+                lineNumber: 91,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
@@ -916,7 +979,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-left.js [app-ssr] (ecmascript) <export default as ArrowLeft>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.js [app-ssr] (ecmascript) <export default as ArrowRight>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lenis$2f$dist$2f$lenis$2d$react$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/lenis/dist/lenis-react.mjs [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/embla-carousel-react/esm/embla-carousel-react.esm.js [app-ssr] (ecmascript)");
 'use client';
+;
 ;
 ;
 ;
@@ -924,26 +989,46 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lenis$2f$dis
 ;
 const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange })=>{
     const [currentImageIndex, setCurrentImageIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
-    const [isAnimating, setIsAnimating] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [mousePos, setMousePos] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({
         x: 0,
         y: 0
     });
     const [hoverSide, setHoverSide] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
-    const [skipTransition, setSkipTransition] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isFullScreen, setIsFullScreen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const lenis = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lenis$2f$dist$2f$lenis$2d$react$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLenis"])();
-    // Reset index when project changes — skip transition to avoid reverse slide
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        setSkipTransition(true);
-        setCurrentImageIndex(0);
-        // Re-enable transition on next frame
-        requestAnimationFrame(()=>{
-            requestAnimationFrame(()=>{
-                setSkipTransition(false);
-            });
-        });
+    // Embla for mobile/swipe support
+    const [emblaRef, emblaApi] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])({
+        align: 'center',
+        containScroll: 'trimSnaps',
+        dragFree: false,
+        skipSnaps: false,
+        loop: false
+    });
+    const onSelect = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(()=>{
+        if (!emblaApi) return;
+        setCurrentImageIndex(emblaApi.selectedScrollSnap());
     }, [
-        project.id
+        emblaApi
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!emblaApi) return;
+        onSelect();
+        emblaApi.on('select', onSelect);
+        emblaApi.on('reInit', onSelect);
+    }, [
+        emblaApi,
+        onSelect
+    ]);
+    // Update Embla when images change or index is reset
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (emblaApi) {
+            emblaApi.scrollTo(0, true);
+        }
+        setCurrentImageIndex(0);
+        setIsFullScreen(false);
+    }, [
+        project.id,
+        emblaApi
     ]);
     // Lock body scroll
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
@@ -963,13 +1048,10 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
         lenis
     ]);
     const handleNext = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(()=>{
-        if (isAnimating) return;
         if (currentImageIndex < project.images.length - 1) {
-            setIsAnimating(true);
-            setCurrentImageIndex((prev)=>prev + 1);
-            setTimeout(()=>setIsAnimating(false), 250);
+            if (emblaApi) emblaApi.scrollNext();
+            else setCurrentImageIndex((prev)=>prev + 1);
         } else {
-            // Last image reached, go to next project
             const currentIndex = allProjects.findIndex((p)=>p.id === project.id);
             const nextIndex = (currentIndex + 1) % allProjects.length;
             onProjectChange(allProjects[nextIndex].id);
@@ -980,16 +1062,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
         project.images.length,
         allProjects,
         onProjectChange,
-        isAnimating
+        emblaApi
     ]);
     const handlePrev = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(()=>{
-        if (isAnimating) return;
         if (currentImageIndex > 0) {
-            setIsAnimating(true);
-            setCurrentImageIndex((prev)=>prev - 1);
-            setTimeout(()=>setIsAnimating(false), 250);
+            if (emblaApi) emblaApi.scrollPrev();
+            else setCurrentImageIndex((prev)=>prev - 1);
         } else {
-            // First image reached, go to previous project
             const currentIndex = allProjects.findIndex((p)=>p.id === project.id);
             const prevIndex = (currentIndex - 1 + allProjects.length) % allProjects.length;
             onProjectChange(allProjects[prevIndex].id);
@@ -999,7 +1078,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
         project.id,
         allProjects,
         onProjectChange,
-        isAnimating
+        emblaApi
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (!isOpen) return;
@@ -1033,231 +1112,246 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
     if (!isOpen) return null;
     const isLastImage = currentImageIndex === project.images.length - 1;
     const isFirstImage = currentImageIndex === 0;
-    const trackTransition = skipTransition ? 'none' : 'transform 1000ms cubic-bezier(0.23, 1, 0.32, 1)';
-    const imageTransition = skipTransition ? 'none' : 'transform 1200ms cubic-bezier(0.23, 1, 0.32, 1)';
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "fixed inset-0 z-[100] flex items-center justify-center bg-[#0b0b0b]/90 backdrop-blur-lg overflow-hidden",
+        className: "fixed inset-0 z-[100] flex items-center justify-center bg-[#0b0b0b] md:bg-[#0b0b0b]/90 md:backdrop-blur-lg overflow-hidden",
         "data-lenis-prevent": true,
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                 onClick: onClose,
-                className: "absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-[#9a9a9a] hover:text-white transition-colors duration-300",
+                className: "absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-[#9a9a9a] hover:text-white transition-colors duration-300 pointer-events-auto",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                     size: 24,
                     strokeWidth: 1
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProjectModal.tsx",
-                    lineNumber: 132,
+                    lineNumber: 136,
                     columnNumber: 17
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/ProjectModal.tsx",
-                lineNumber: 128,
+                lineNumber: 132,
                 columnNumber: 13
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "relative w-full h-full flex flex-col md:flex-row",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "relative flex-1 bg-transparent flex items-center justify-center p-6 md:p-12 lg:p-20 overflow-hidden cursor-none",
+                        className: "relative flex-1 bg-transparent flex items-center justify-center p-0 md:p-12 lg:p-20 overflow-hidden md:cursor-none",
                         onMouseMove: handleMouseMove,
                         onMouseLeave: ()=>setHoverSide(null),
-                        onClick: hoverSide === 'left' ? handlePrev : handleNext,
                         children: [
-                            hoverSide && (()=>{
-                                const progress = (currentImageIndex + 1) / project.images.length;
-                                const size = 52;
-                                const strokeWidth = 2; // Unified width for a solid border look
-                                const radius = (size - strokeWidth) / 2;
-                                const circumference = 2 * Math.PI * radius;
-                                const dashOffset = circumference * (1 - progress);
-                                const isEnd = currentImageIndex === project.images.length - 1;
-                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "fixed pointer-events-none z-[120] flex flex-col items-center gap-3 transition-transform duration-300 ease-out",
-                                    style: {
-                                        left: mousePos.x,
-                                        top: mousePos.y,
-                                        transform: 'translate(-50%, -50%)'
-                                    },
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "relative w-[52px] h-[52px] flex items-center justify-center",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                    className: "absolute inset-0 z-10",
-                                                    width: size,
-                                                    height: size,
-                                                    viewBox: `0 0 ${size} ${size}`,
-                                                    shapeRendering: "geometricPrecision",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                            cx: size / 2,
-                                                            cy: size / 2,
-                                                            r: radius,
-                                                            fill: "none",
-                                                            stroke: "rgba(255,255,255,0.15)",
-                                                            strokeWidth: strokeWidth
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/components/ProjectModal.tsx",
-                                                            lineNumber: 172,
-                                                            columnNumber: 41
-                                                        }, ("TURBOPACK compile-time value", void 0)),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                            cx: size / 2,
-                                                            cy: size / 2,
-                                                            r: radius,
-                                                            fill: "none",
-                                                            stroke: isEnd ? "#ffffff" : "rgba(255,255,255,0.6)",
-                                                            strokeWidth: strokeWidth,
-                                                            strokeDasharray: circumference,
-                                                            strokeDashoffset: dashOffset,
-                                                            strokeLinecap: "round",
-                                                            className: "transition-all duration-500 ease-out",
-                                                            style: {
-                                                                transform: 'rotate(-90deg)',
-                                                                transformOrigin: '50% 50%'
-                                                            }
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/components/ProjectModal.tsx",
-                                                            lineNumber: 181,
-                                                            columnNumber: 41
-                                                        }, ("TURBOPACK compile-time value", void 0))
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 164,
-                                                    columnNumber: 37
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "absolute inset-0 rounded-full bg-black/20 backdrop-blur-sm"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 199,
-                                                    columnNumber: 37
-                                                }, ("TURBOPACK compile-time value", void 0)),
-                                                hoverSide === 'left' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__["ArrowLeft"], {
-                                                    size: 18,
-                                                    className: "text-white relative z-20",
-                                                    strokeWidth: 1.5
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 202,
-                                                    columnNumber: 41
-                                                }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
-                                                    size: 18,
-                                                    className: "text-white relative z-20",
-                                                    strokeWidth: 1.5
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 204,
-                                                    columnNumber: 41
-                                                }, ("TURBOPACK compile-time value", void 0))
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 162,
-                                            columnNumber: 33
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: `text-[10px] tracking-[0.3em] uppercase font-sans font-medium transition-colors duration-300 ${isEnd ? 'text-white' : 'text-white/60'}`,
-                                            children: hoverSide === 'left' ? isFirstImage ? 'PREV PROJECT' : 'PREV' : isLastImage ? 'NEXT PROJECT' : 'NEXT'
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 207,
-                                            columnNumber: 33
-                                        }, ("TURBOPACK compile-time value", void 0))
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/ProjectModal.tsx",
-                                    lineNumber: 154,
-                                    columnNumber: 29
-                                }, ("TURBOPACK compile-time value", void 0));
-                            })(),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative w-full h-full max-w-[900px] pointer-events-none overflow-hidden",
+                                className: "hidden md:block absolute inset-0 z-50 pointer-events-none",
+                                children: hoverSide && (()=>{
+                                    const progress = (currentImageIndex + 1) / project.images.length;
+                                    const size = 52;
+                                    const strokeWidth = 2;
+                                    const radius = (size - strokeWidth) / 2;
+                                    const circumference = 2 * Math.PI * radius;
+                                    const dashOffset = circumference * (1 - progress);
+                                    const isEnd = currentImageIndex === project.images.length - 1;
+                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "fixed pointer-events-none z-[120] flex flex-col items-center gap-3 transition-transform duration-300 ease-out",
+                                        style: {
+                                            left: mousePos.x,
+                                            top: mousePos.y,
+                                            transform: 'translate(-50%, -50%)'
+                                        },
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "relative w-[52px] h-[52px] flex items-center justify-center",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                                        className: "absolute inset-0 z-10",
+                                                        width: size,
+                                                        height: size,
+                                                        viewBox: `0 0 ${size} ${size}`,
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                                cx: size / 2,
+                                                                cy: size / 2,
+                                                                r: radius,
+                                                                fill: "none",
+                                                                stroke: "rgba(255,255,255,0.15)",
+                                                                strokeWidth: strokeWidth
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                                                lineNumber: 173,
+                                                                columnNumber: 45
+                                                            }, ("TURBOPACK compile-time value", void 0)),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                                cx: size / 2,
+                                                                cy: size / 2,
+                                                                r: radius,
+                                                                fill: "none",
+                                                                stroke: isEnd ? "#ffffff" : "rgba(255,255,255,0.6)",
+                                                                strokeWidth: strokeWidth,
+                                                                strokeDasharray: circumference,
+                                                                strokeDashoffset: dashOffset,
+                                                                strokeLinecap: "round",
+                                                                className: "transition-all duration-500 ease-out",
+                                                                style: {
+                                                                    transform: 'rotate(-90deg)',
+                                                                    transformOrigin: '50% 50%'
+                                                                }
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                                                lineNumber: 177,
+                                                                columnNumber: 45
+                                                            }, ("TURBOPACK compile-time value", void 0))
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                                        lineNumber: 167,
+                                                        columnNumber: 41
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "absolute inset-0 rounded-full bg-black/20 backdrop-blur-sm"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                                        lineNumber: 186,
+                                                        columnNumber: 41
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    hoverSide === 'left' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__["ArrowLeft"], {
+                                                        size: 18,
+                                                        className: "text-white relative z-20"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                                        lineNumber: 187,
+                                                        columnNumber: 65
+                                                    }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
+                                                        size: 18,
+                                                        className: "text-white relative z-20"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                                        lineNumber: 187,
+                                                        columnNumber: 128
+                                                    }, ("TURBOPACK compile-time value", void 0))
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                                lineNumber: 166,
+                                                columnNumber: 37
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: `text-[10px] tracking-[0.3em] uppercase font-sans font-medium transition-colors duration-300 ${isEnd ? 'text-white' : 'text-white/60'}`,
+                                                children: hoverSide === 'left' ? isFirstImage ? 'PREV PROJECT' : 'PREV' : isLastImage ? 'NEXT PROJECT' : 'NEXT'
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                                lineNumber: 189,
+                                                columnNumber: 37
+                                            }, ("TURBOPACK compile-time value", void 0))
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                        lineNumber: 158,
+                                        columnNumber: 33
+                                    }, ("TURBOPACK compile-time value", void 0));
+                                })()
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                lineNumber: 147,
+                                columnNumber: 21
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "absolute inset-0 z-10 md:hidden",
+                                onClick: ()=>setIsFullScreen(!isFullScreen)
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                lineNumber: 198,
+                                columnNumber: 21
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "absolute inset-0 z-10 hidden md:block",
+                                onClick: hoverSide === 'left' ? handlePrev : handleNext
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                lineNumber: 202,
+                                columnNumber: 21
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "relative w-full h-full max-w-[900px] overflow-hidden",
+                                ref: emblaRef,
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "absolute inset-0 will-change-transform",
-                                    style: {
-                                        transform: `translateX(-${currentImageIndex * 110}%)`,
-                                        transition: trackTransition,
-                                        width: '100%'
-                                    },
-                                    children: project.images.map((img, idx)=>{
-                                        const offset = idx - currentImageIndex;
-                                        // Increase buffer to 2 to ensure next image is primed before transition starts
-                                        const isVisible = Math.abs(offset) <= 2;
-                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "absolute top-0 h-full overflow-hidden will-change-transform",
-                                            style: {
-                                                left: `${idx * 110}%`,
-                                                width: '100%',
-                                                visibility: isVisible ? 'visible' : 'hidden',
-                                                transform: 'translateZ(0)',
-                                                WebkitBackfaceVisibility: 'hidden',
-                                                backfaceVisibility: 'hidden'
-                                            },
+                                    className: "flex w-full h-full h-full items-center",
+                                    children: project.images.map((img, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "relative flex-[0_0_100%] min-w-0 h-full flex items-center justify-center p-4 md:p-0",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "relative w-[120%] h-full -left-[10%]",
-                                                style: {
-                                                    transform: 'translateZ(0)'
-                                                },
+                                                className: "relative w-full h-full",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                                     src: img.url,
                                                     alt: img.alt,
                                                     fill: true,
                                                     className: "object-contain",
-                                                    style: {
-                                                        transform: `translateX(${offset * -40}%) translateZ(0)`,
-                                                        transition: imageTransition
-                                                    },
                                                     sizes: "(max-width: 768px) 100vw, 80vw",
-                                                    priority: isVisible
+                                                    priority: idx === currentImageIndex
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 247,
-                                                    columnNumber: 45
+                                                    lineNumber: 213,
+                                                    columnNumber: 41
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 243,
-                                                columnNumber: 41
+                                                lineNumber: 212,
+                                                columnNumber: 37
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, `${project.id}-img-${idx}`, false, {
                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 231,
-                                            columnNumber: 37
-                                        }, ("TURBOPACK compile-time value", void 0));
-                                    })
+                                            lineNumber: 211,
+                                            columnNumber: 33
+                                        }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 209,
                                     columnNumber: 25
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 216,
+                                lineNumber: 208,
+                                columnNumber: 21
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "md:hidden absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-1.5 z-50",
+                                children: project.images.map((_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: `h-1 transition-all duration-500 ${i === currentImageIndex ? 'w-4 bg-white/80' : 'w-1 bg-white/20'}`
+                                    }, i, false, {
+                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                        lineNumber: 230,
+                                        columnNumber: 29
+                                    }, ("TURBOPACK compile-time value", void 0)))
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                lineNumber: 228,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProjectModal.tsx",
-                        lineNumber: 137,
+                        lineNumber: 141,
                         columnNumber: 17
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "w-full md:w-[450px] lg:w-[550px] bg-[#0b0b0b]/40 backdrop-blur-md p-8 md:p-12 lg:p-16 flex flex-col justify-between border-l border-white/[0.05]",
+                        className: `w-full md:w-[450px] lg:w-[550px] bg-[#0b0b0b] md:bg-[#0b0b0b]/40 md:backdrop-blur-md p-8 md:p-12 lg:p-16 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/[0.05] transition-all duration-700 ease-in-out z-20 ${isFullScreen ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "relative",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex items-center justify-between mb-8",
+                                        className: "md:hidden w-8 h-1 bg-white/10 mx-auto -mt-4 mb-8 rounded-full"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ProjectModal.tsx",
+                                        lineNumber: 242,
+                                        columnNumber: 25
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex items-center justify-between mb-6 md:mb-8",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light",
                                                 children: project.category
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 271,
+                                                lineNumber: 245,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1265,43 +1359,43 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 children: project.year
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 274,
+                                                lineNumber: 248,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 270,
+                                        lineNumber: 244,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                        className: "font-serif text-3xl md:text-4xl lg:text-5xl text-[#eaeaea] font-light tracking-[0.02em] mb-8 leading-tight",
+                                        className: "font-serif text-2xl md:text-4xl lg:text-5xl text-[#eaeaea] font-light tracking-[0.02em] mb-6 md:mb-8 leading-tight",
                                         children: project.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 279,
+                                        lineNumber: 253,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[#9a9a9a] text-sm md:text-base font-sans font-light leading-relaxed mb-12 max-w-md",
+                                        className: "text-[#9a9a9a] text-xs md:text-sm font-sans font-light leading-relaxed mb-8 md:mb-12 max-w-md",
                                         children: project.description
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 283,
+                                        lineNumber: 257,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex items-center gap-4 mb-16",
+                                        className: "flex items-center gap-4 mb-4 md:mb-16",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "h-[1px] w-12 bg-white/20"
+                                                className: "h-[1px] w-8 md:w-12 bg-white/20"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 289,
+                                                lineNumber: 262,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-[11px] tracking-[0.4em] uppercase text-[#eaeaea] font-sans font-medium",
+                                                className: "text-[10px] tracking-[0.4em] uppercase text-[#eaeaea] font-sans font-medium",
                                                 children: [
                                                     String(currentImageIndex + 1).padStart(2, '0'),
                                                     " / ",
@@ -1309,23 +1403,23 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 290,
+                                                lineNumber: 263,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 288,
+                                        lineNumber: 261,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 269,
+                                lineNumber: 240,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex items-center justify-between mt-auto pt-8 border-t border-white/[0.05]",
+                                className: "flex items-center justify-between mt-auto pt-6 md:pt-8 border-t border-white/[0.05]",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         onClick: ()=>{
@@ -1333,45 +1427,35 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                             const prevIndex = (currentIndex - 1 + allProjects.length) % allProjects.length;
                                             onProjectChange(allProjects[prevIndex].id);
                                         },
-                                        className: "flex flex-col items-start gap-2 group transition-all duration-300",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__["ArrowLeft"], {
-                                                        size: 16,
-                                                        strokeWidth: 1
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 307,
-                                                        columnNumber: 33
-                                                    }, ("TURBOPACK compile-time value", void 0)),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "text-[10px] tracking-[0.2em] uppercase font-sans font-light",
-                                                        children: "PREV PROJECT"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 308,
-                                                        columnNumber: 33
-                                                    }, ("TURBOPACK compile-time value", void 0))
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 306,
-                                                columnNumber: 29
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors",
-                                                children: allProjects[(allProjects.findIndex((p)=>p.id === project.id) - 1 + allProjects.length) % allProjects.length].title
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 312,
-                                                columnNumber: 29
-                                            }, ("TURBOPACK compile-time value", void 0))
-                                        ]
-                                    }, void 0, true, {
+                                        className: "flex flex-col items-start gap-1 group",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__["ArrowLeft"], {
+                                                    size: 14,
+                                                    strokeWidth: 1
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ProjectModal.tsx",
+                                                    lineNumber: 279,
+                                                    columnNumber: 33
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-[9px] tracking-[0.2em] uppercase font-sans font-light",
+                                                    children: "PREV"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ProjectModal.tsx",
+                                                    lineNumber: 280,
+                                                    columnNumber: 33
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/ProjectModal.tsx",
+                                            lineNumber: 278,
+                                            columnNumber: 29
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 298,
+                                        lineNumber: 270,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1380,69 +1464,59 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                             const nextIndex = (currentIndex + 1) % allProjects.length;
                                             onProjectChange(allProjects[nextIndex].id);
                                         },
-                                        className: "flex flex-col items-end gap-2 group transition-all duration-300",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "text-[10px] tracking-[0.2em] uppercase font-sans font-light",
-                                                        children: "NEXT PROJECT"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 326,
-                                                        columnNumber: 33
-                                                    }, ("TURBOPACK compile-time value", void 0)),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
-                                                        size: 16,
-                                                        strokeWidth: 1
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 329,
-                                                        columnNumber: 33
-                                                    }, ("TURBOPACK compile-time value", void 0))
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 325,
-                                                columnNumber: 29
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors",
-                                                children: allProjects[(allProjects.findIndex((p)=>p.id === project.id) + 1) % allProjects.length].title
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 331,
-                                                columnNumber: 29
-                                            }, ("TURBOPACK compile-time value", void 0))
-                                        ]
-                                    }, void 0, true, {
+                                        className: "flex flex-col items-end gap-1 group",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-[9px] tracking-[0.2em] uppercase font-sans font-light",
+                                                    children: "NEXT"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ProjectModal.tsx",
+                                                    lineNumber: 293,
+                                                    columnNumber: 33
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
+                                                    size: 14,
+                                                    strokeWidth: 1
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ProjectModal.tsx",
+                                                    lineNumber: 294,
+                                                    columnNumber: 33
+                                                }, ("TURBOPACK compile-time value", void 0))
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/ProjectModal.tsx",
+                                            lineNumber: 292,
+                                            columnNumber: 29
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 317,
+                                        lineNumber: 284,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 297,
+                                lineNumber: 269,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProjectModal.tsx",
-                        lineNumber: 268,
+                        lineNumber: 239,
                         columnNumber: 17
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProjectModal.tsx",
-                lineNumber: 135,
+                lineNumber: 139,
                 columnNumber: 13
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ProjectModal.tsx",
-        lineNumber: 123,
+        lineNumber: 127,
         columnNumber: 9
     }, ("TURBOPACK compile-time value", void 0));
 };
