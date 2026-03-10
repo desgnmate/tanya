@@ -1,0 +1,342 @@
+'use client';
+
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Image from 'next/image';
+import { X, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import { useLenis } from 'lenis/react';
+import type { Project } from '@/data/projects';
+
+interface ProjectModalProps {
+    project: Project;
+    allProjects: Project[];
+    isOpen: boolean;
+    onClose: () => void;
+    onProjectChange: (projectId: string) => void;
+}
+
+const ProjectModal: React.FC<ProjectModalProps> = ({
+    project,
+    allProjects,
+    isOpen,
+    onClose,
+    onProjectChange,
+}) => {
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [isAnimating, setIsAnimating] = useState(false);
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    const [hoverSide, setHoverSide] = useState<'left' | 'right' | null>(null);
+    const [skipTransition, setSkipTransition] = useState(false);
+    const lenis = useLenis();
+
+    // Reset index when project changes — skip transition to avoid reverse slide
+    useEffect(() => {
+        setSkipTransition(true);
+        setCurrentImageIndex(0);
+        // Re-enable transition on next frame
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                setSkipTransition(false);
+            });
+        });
+    }, [project.id]);
+
+    // Lock body scroll
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+            lenis?.stop();
+        } else {
+            document.body.style.overflow = '';
+            lenis?.start();
+        }
+        return () => {
+            document.body.style.overflow = '';
+            lenis?.start();
+        };
+    }, [isOpen, lenis]);
+
+    const handleNext = useCallback(() => {
+        if (isAnimating) return;
+
+        if (currentImageIndex < project.images.length - 1) {
+            setIsAnimating(true);
+            setCurrentImageIndex((prev) => prev + 1);
+            setTimeout(() => setIsAnimating(false), 250);
+        } else {
+            // Last image reached, go to next project
+            const currentIndex = allProjects.findIndex((p) => p.id === project.id);
+            const nextIndex = (currentIndex + 1) % allProjects.length;
+            onProjectChange(allProjects[nextIndex].id);
+        }
+    }, [currentImageIndex, project.id, project.images.length, allProjects, onProjectChange, isAnimating]);
+
+    const handlePrev = useCallback(() => {
+        if (isAnimating) return;
+
+        if (currentImageIndex > 0) {
+            setIsAnimating(true);
+            setCurrentImageIndex((prev) => prev - 1);
+            setTimeout(() => setIsAnimating(false), 250);
+        } else {
+            // First image reached, go to previous project
+            const currentIndex = allProjects.findIndex((p) => p.id === project.id);
+            const prevIndex = (currentIndex - 1 + allProjects.length) % allProjects.length;
+            onProjectChange(allProjects[prevIndex].id);
+        }
+    }, [currentImageIndex, project.id, allProjects, onProjectChange, isAnimating]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'ArrowRight') handleNext();
+            if (e.key === 'ArrowLeft') handlePrev();
+            if (e.key === 'Escape') onClose();
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, handleNext, handlePrev, onClose]);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        setMousePos({ x, y });
+
+        if (x < rect.width / 2) {
+            setHoverSide('left');
+        } else {
+            setHoverSide('right');
+        }
+    };
+
+    if (!isOpen) return null;
+
+    const isLastImage = currentImageIndex === project.images.length - 1;
+    const isFirstImage = currentImageIndex === 0;
+
+    const trackTransition = skipTransition ? 'none' : 'transform 1000ms cubic-bezier(0.23, 1, 0.32, 1)';
+    const imageTransition = skipTransition ? 'none' : 'transform 1200ms cubic-bezier(0.23, 1, 0.32, 1)';
+
+    return (
+        <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b0b0b]/90 backdrop-blur-lg overflow-hidden"
+            data-lenis-prevent
+        >
+            {/* Close Button */}
+            <button
+                onClick={onClose}
+                className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-[#9a9a9a] hover:text-white transition-colors duration-300"
+            >
+                <X size={24} strokeWidth={1} />
+            </button>
+
+            <div className="relative w-full h-full flex flex-col md:flex-row">
+                {/* Left: Image Canvas */}
+                <div
+                    className="relative flex-1 bg-transparent flex items-center justify-center p-6 md:p-12 lg:p-20 overflow-hidden cursor-none"
+                    onMouseMove={handleMouseMove}
+                    onMouseLeave={() => setHoverSide(null)}
+                    onClick={hoverSide === 'left' ? handlePrev : handleNext}
+                >
+                    {/* Custom Cursor with Progress Ring */}
+                    {hoverSide && (() => {
+                        const progress = (currentImageIndex + 1) / project.images.length;
+                        const size = 52;
+                        const strokeWidth = 2; // Unified width for a solid border look
+                        const radius = (size - strokeWidth) / 2;
+                        const circumference = 2 * Math.PI * radius;
+                        const dashOffset = circumference * (1 - progress);
+                        const isEnd = currentImageIndex === project.images.length - 1;
+
+                        return (
+                            <div
+                                className="fixed pointer-events-none z-[120] flex flex-col items-center gap-3 transition-transform duration-300 ease-out"
+                                style={{
+                                    left: mousePos.x,
+                                    top: mousePos.y,
+                                    transform: 'translate(-50%, -50%)'
+                                }}
+                            >
+                                <div className="relative w-[52px] h-[52px] flex items-center justify-center">
+                                    {/* SVG Progress Ring */}
+                                    <svg
+                                        className="absolute inset-0 z-10"
+                                        width={size}
+                                        height={size}
+                                        viewBox={`0 0 ${size} ${size}`}
+                                        shapeRendering="geometricPrecision"
+                                    >
+                                        {/* Background track (Solid border part) */}
+                                        <circle
+                                            cx={size / 2}
+                                            cy={size / 2}
+                                            r={radius}
+                                            fill="none"
+                                            stroke="rgba(255,255,255,0.15)"
+                                            strokeWidth={strokeWidth}
+                                        />
+                                        {/* Progress arc (Brighter solid part) */}
+                                        <circle
+                                            cx={size / 2}
+                                            cy={size / 2}
+                                            r={radius}
+                                            fill="none"
+                                            stroke={isEnd ? "#ffffff" : "rgba(255,255,255,0.6)"}
+                                            strokeWidth={strokeWidth}
+                                            strokeDasharray={circumference}
+                                            strokeDashoffset={dashOffset}
+                                            strokeLinecap="round"
+                                            className="transition-all duration-500 ease-out"
+                                            style={{
+                                                transform: 'rotate(-90deg)',
+                                                transformOrigin: '50% 50%',
+                                            }}
+                                        />
+                                    </svg>
+                                    {/* Background fill - Restored to original look */}
+                                    <div className="absolute inset-0 rounded-full bg-black/20 backdrop-blur-sm" />
+                                    {/* Arrow */}
+                                    {hoverSide === 'left' ? (
+                                        <ArrowLeft size={18} className="text-white relative z-20" strokeWidth={1.5} />
+                                    ) : (
+                                        <ArrowRight size={18} className="text-white relative z-20" strokeWidth={1.5} />
+                                    )}
+                                </div>
+                                <span className={`text-[10px] tracking-[0.3em] uppercase font-sans font-medium transition-colors duration-300 ${isEnd ? 'text-white' : 'text-white/60'}`}>
+                                    {hoverSide === 'left'
+                                        ? (isFirstImage ? 'PREV PROJECT' : 'PREV')
+                                        : (isLastImage ? 'NEXT PROJECT' : 'NEXT')}
+                                </span>
+                            </div>
+                        );
+                    })()}
+
+                    <div className="relative w-full h-full max-w-[900px] pointer-events-none overflow-hidden">
+                        {/* Track: all slides side-by-side */}
+                        <div
+                            className="absolute inset-0 will-change-transform"
+                            style={{
+                                transform: `translateX(-${currentImageIndex * 110}%)`,
+                                transition: trackTransition,
+                                width: '100%',
+                            }}
+                        >
+                            {project.images.map((img, idx) => {
+                                const offset = idx - currentImageIndex;
+                                // Increase buffer to 2 to ensure next image is primed before transition starts
+                                const isVisible = Math.abs(offset) <= 2;
+                                return (
+                                    <div
+                                        key={`${project.id}-img-${idx}`}
+                                        className="absolute top-0 h-full overflow-hidden will-change-transform"
+                                        style={{
+                                            left: `${idx * 110}%`,
+                                            width: '100%',
+                                            visibility: isVisible ? 'visible' : 'hidden',
+                                            transform: 'translateZ(0)',
+                                            WebkitBackfaceVisibility: 'hidden',
+                                            backfaceVisibility: 'hidden',
+                                        }}
+                                    >
+                                        <div
+                                            className="relative w-[120%] h-full -left-[10%]"
+                                            style={{ transform: 'translateZ(0)' }}
+                                        >
+                                            <Image
+                                                src={img.url}
+                                                alt={img.alt}
+                                                fill
+                                                className="object-contain"
+                                                style={{
+                                                    transform: `translateX(${offset * -40}%) translateZ(0)`,
+                                                    transition: imageTransition,
+                                                }}
+                                                sizes="(max-width: 768px) 100vw, 80vw"
+                                                priority={isVisible}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Right: Info Panel */}
+                <div className="w-full md:w-[450px] lg:w-[550px] bg-[#0b0b0b]/40 backdrop-blur-md p-8 md:p-12 lg:p-16 flex flex-col justify-between border-l border-white/[0.05]">
+                    <div>
+                        <div className="flex items-center justify-between mb-8">
+                            <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light">
+                                {project.category}
+                            </p>
+                            <span className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a]/40 font-sans font-light">
+                                {project.year}
+                            </span>
+                        </div>
+
+                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#eaeaea] font-light tracking-[0.02em] mb-8 leading-tight">
+                            {project.title}
+                        </h2>
+
+                        <p className="text-[#9a9a9a] text-sm md:text-base font-sans font-light leading-relaxed mb-12 max-w-md">
+                            {project.description}
+                        </p>
+
+                        {/* Pagination Indicator */}
+                        <div className="flex items-center gap-4 mb-16">
+                            <div className="h-[1px] w-12 bg-white/20" />
+                            <p className="text-[11px] tracking-[0.4em] uppercase text-[#eaeaea] font-sans font-medium">
+                                {String(currentImageIndex + 1).padStart(2, '0')} / {String(project.images.length).padStart(2, '0')}
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Footer Navigation (Project to Project) */}
+                    <div className="flex items-center justify-between mt-auto pt-8 border-t border-white/[0.05]">
+                        <button
+                            onClick={() => {
+                                const currentIndex = allProjects.findIndex((p) => p.id === project.id);
+                                const prevIndex = (currentIndex - 1 + allProjects.length) % allProjects.length;
+                                onProjectChange(allProjects[prevIndex].id);
+                            }}
+                            className="flex flex-col items-start gap-2 group transition-all duration-300"
+                        >
+                            <div className="flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors">
+                                <ArrowLeft size={16} strokeWidth={1} />
+                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light">
+                                    PREV PROJECT
+                                </span>
+                            </div>
+                            <span className="text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors">
+                                {allProjects[(allProjects.findIndex(p => p.id === project.id) - 1 + allProjects.length) % allProjects.length].title}
+                            </span>
+                        </button>
+
+                        <button
+                            onClick={() => {
+                                const currentIndex = allProjects.findIndex((p) => p.id === project.id);
+                                const nextIndex = (currentIndex + 1) % allProjects.length;
+                                onProjectChange(allProjects[nextIndex].id);
+                            }}
+                            className="flex flex-col items-end gap-2 group transition-all duration-300"
+                        >
+                            <div className="flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors">
+                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light">
+                                    NEXT PROJECT
+                                </span>
+                                <ArrowRight size={16} strokeWidth={1} />
+                            </div>
+                            <span className="text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors">
+                                {allProjects[(allProjects.findIndex(p => p.id === project.id) + 1) % allProjects.length].title}
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ProjectModal;
