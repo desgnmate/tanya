@@ -1,4 +1,4 @@
-export type Category = 'Editorial' | 'Beauty' | 'Fashion' | 'Portrait' | 'Campaign' | 'Creative Direction' | 'Ecommerce' | 'Runway' | 'Event Dressing';
+export type Category = 'Editorial' | 'Campaign' | 'Creative Direction' | 'Ecommerce' | 'Runway' | 'Event Dressing';
 
 export interface ProjectImage {
   url: string;
@@ -18,13 +18,10 @@ export interface Project {
 }
 
 export const categories: Category[] = [
-  'Editorial',
-  'Beauty',
-  'Fashion',
-  'Portrait',
-  'Campaign',
   'Creative Direction',
   'Ecommerce',
+  'Campaign',
+  'Editorial',
   'Runway',
   'Event Dressing'
 ];

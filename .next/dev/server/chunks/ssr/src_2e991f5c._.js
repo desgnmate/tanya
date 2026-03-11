@@ -217,13 +217,10 @@ __turbopack_context__.s([
     ()=>stylistPortrait
 ]);
 const categories = [
-    'Editorial',
-    'Beauty',
-    'Fashion',
-    'Portrait',
-    'Campaign',
     'Creative Direction',
     'Ecommerce',
+    'Campaign',
+    'Editorial',
     'Runway',
     'Event Dressing'
 ];
