@@ -11,13 +11,13 @@ import { ChevronDown } from 'lucide-react';
 export default function HomePage() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [activeFilter, setActiveFilter] = useState<'All' | Category>('All');
+    const [activeFilter, setActiveFilter] = useState<'ALL' | Category>('ALL');
     const [filteredProjects, setFilteredProjects] = useState(projects);
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (activeFilter === 'All') {
+        if (activeFilter === 'ALL') {
             setFilteredProjects(projects);
         } else {
             setFilteredProjects(projects.filter(p => p.category === activeFilter));
@@ -46,7 +46,7 @@ export default function HomePage() {
         }
     };
 
-    const currentFilters: ('All' | Category)[] = ['All', ...categories];
+    const currentFilters: ('ALL' | Category)[] = ['ALL', ...categories];
 
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
