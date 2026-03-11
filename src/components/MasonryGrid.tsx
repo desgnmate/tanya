@@ -23,24 +23,10 @@ const MasonryGrid: React.FC<MasonryGridProps> = ({ projects, onProjectClick }) =
 
   return (
     <>
-      {/* Mobile: 1 column */}
-      <div className="block sm:hidden px-4">
-        <div className="space-y-4">
-          {columns1[0]?.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onClick={() => onProjectClick?.(project)}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Tablet: 2 columns */}
-      <div className="hidden sm:grid lg:hidden grid-cols-2 gap-4 px-6">
+      {/* Mobile & Tablet: 2 columns */}
+      <div className="grid lg:hidden grid-cols-2 gap-3 sm:gap-4 px-4 sm:px-6">
         {columns2.map((col, colIdx) => (
-          <div key={colIdx} className="space-y-4">
+          <div key={colIdx} className="space-y-3 sm:space-y-4">
             {col.map((project, rowIdx) => (
               <ProjectCard
                 key={project.id}

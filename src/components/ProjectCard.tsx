@@ -62,7 +62,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0, onClick }
                 src={project.thumbnail}
                 alt={project.title}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 1024px) 50vw, 33vw"
                 onLoad={() => setIsLoaded(true)}
                 className={`object-cover transition-all duration-[1.4s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05] ${isLoaded ? 'opacity-100' : 'opacity-0'
                   }`}
