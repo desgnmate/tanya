@@ -65,7 +65,7 @@ export default function HomePage() {
                 <div className="md:hidden relative" ref={dropdownRef}>
                     <button
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
-                        className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-sans bg-white/[0.03] px-4 py-2 rounded-full border border-white/10"
+                        className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-sans bg-white/[0.03] px-4 py-2 rounded-full border border-white/10 whitespace-nowrap"
                     >
                         Filter: <span className="text-white opacity-100">{activeFilter}</span>
                         <ChevronDown className={cn("w-3 h-3 transition-transform duration-300", isFilterOpen && "rotate-180")} />
