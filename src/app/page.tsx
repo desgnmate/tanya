@@ -50,30 +50,8 @@ export default function HomePage() {
 
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
-            {/* Minimalist Hero Section */}
-            <header className="pt-20 md:pt-32 pb-16 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
-                <div className="flex flex-col gap-6">
-                    <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl tracking-[-0.02em] font-light leading-[0.9]">
-                        Genesis <span className="align-top text-3xl md:text-4xl">©</span>
-                    </h1>
-                    <p className="text-xs uppercase tracking-[0.3em] font-sans font-light opacity-60">
-                        Creative Studio
-                    </p>
-                </div>
-
-                <div className="flex flex-col justify-end gap-10 md:items-end md:text-right">
-                    <p className="max-w-md text-sm md:text-base font-sans font-light leading-relaxed text-[#9a9a9a]">
-                        THE STYLIST GENESIS is a premier fashion styling house dedicated to elevated visual storytelling. Based in the Philippines, Genesis specializes in high-fashion editorials, commercial styling, and creative direction that challenges the boundaries of contemporary aesthetic.
-                    </p>
-                    <div className="flex gap-8 text-[10px] tracking-[0.3em] uppercase font-sans font-medium opacity-60">
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">Linkedin</a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">Instagram</a>
-                    </div>
-                </div>
-            </header>
-
             {/* Selection Header */}
-            <div className="px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative">
+            <div className="pt-32 md:pt-48 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative">
                 <div className="flex items-center gap-2">
                     <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light whitespace-nowrap">
                         Selected Works
