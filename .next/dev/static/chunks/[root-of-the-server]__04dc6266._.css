@@ -1078,6 +1078,10 @@ pre, code {
   min-width: var(--radix-select-trigger-width);
 }
 
+.min-w-\[200px\] {
+  min-width: 200px;
+}
+
 .max-w-2xl {
   max-width: 42rem;
 }
@@ -1242,6 +1246,11 @@ pre, code {
 
 .rotate-90 {
   --tw-rotate: 90deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.rotate-180 {
+  --tw-rotate: 180deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -1960,6 +1969,10 @@ pre, code {
   background-color: #ffffff1a;
 }
 
+.bg-white\/\[0\.03\] {
+  background-color: #ffffff08;
+}
+
 .bg-gradient-to-b {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }
@@ -2642,6 +2655,11 @@ pre, code {
   color: #fffc;
 }
 
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+
 .underline-offset-4 {
   text-underline-offset: 4px;
 }
@@ -2723,6 +2741,12 @@ pre, code {
 .shadow-xl {
   --tw-shadow: 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;
   --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px #00000040;
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
@@ -2903,8 +2927,16 @@ pre, code {
   --tw-enter-opacity: .8;
 }
 
+.fade-in {
+  --tw-enter-opacity: 0;
+}
+
 .zoom-in-95 {
   --tw-enter-scale: .95;
+}
+
+.slide-in-from-top-2 {
+  --tw-enter-translate-y: -.5rem;
 }
 
 .duration-1000 {
@@ -3175,6 +3207,10 @@ html.lenis, html.lenis body {
 
 .hover\:bg-sidebar-accent:hover {
   background-color: hsl(var(--sidebar-accent));
+}
+
+.hover\:bg-white\/5:hover {
+  background-color: #ffffff0d;
 }
 
 .hover\:text-accent-foreground:hover {
@@ -4352,6 +4388,14 @@ html.lenis, html.lenis body {
 
   .md\:pt-40 {
     padding-top: 10rem;
+  }
+
+  .md\:pt-28 {
+    padding-top: 7rem;
+  }
+
+  .md\:pt-32 {
+    padding-top: 8rem;
   }
 
   .md\:text-left {
