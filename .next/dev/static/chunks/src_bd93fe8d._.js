@@ -954,6 +954,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$imag
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.js [app-client] (ecmascript) <export default as X>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-left.js [app-client] (ecmascript) <export default as ArrowLeft>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.js [app-client] (ecmascript) <export default as ArrowRight>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$maximize$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Maximize2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/maximize-2.js [app-client] (ecmascript) <export default as Maximize2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$minimize$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Minimize2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/minimize-2.js [app-client] (ecmascript) <export default as Minimize2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lenis$2f$dist$2f$lenis$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/lenis/dist/lenis-react.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-client] (ecmascript)");
@@ -1228,6 +1229,25 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                 lineNumber: 199,
                                 columnNumber: 25
                             }, ("TURBOPACK compile-time value", void 0)),
+                            isMobile && !isFullScreen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                onClick: (e)=>{
+                                    e.stopPropagation();
+                                    setIsFullScreen(true);
+                                },
+                                className: "absolute bottom-6 right-6 z-[120] p-3 bg-black/40 backdrop-blur-md rounded-full text-white/70 border border-white/10 active:scale-95 transition-transform",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$maximize$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Maximize2$3e$__["Maximize2"], {
+                                    size: 18,
+                                    strokeWidth: 1.5
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ProjectModal.tsx",
+                                    lineNumber: 224,
+                                    columnNumber: 29
+                                }, ("TURBOPACK compile-time value", void 0))
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProjectModal.tsx",
+                                lineNumber: 217,
+                                columnNumber: 25
+                            }, ("TURBOPACK compile-time value", void 0)),
                             hoverSide && (()=>{
                                 const progress = (currentImageIndex + 1) / project.images.length;
                                 const size = 52;
@@ -1263,7 +1283,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                             strokeWidth: strokeWidth
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                                            lineNumber: 243,
+                                                            lineNumber: 257,
                                                             columnNumber: 41
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -1283,20 +1303,20 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                                            lineNumber: 252,
+                                                            lineNumber: 266,
                                                             columnNumber: 41
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 235,
+                                                    lineNumber: 249,
                                                     columnNumber: 37
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "absolute inset-0 rounded-full bg-black/20 backdrop-blur-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 270,
+                                                    lineNumber: 284,
                                                     columnNumber: 37
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 hoverSide === 'left' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeft$3e$__["ArrowLeft"], {
@@ -1305,7 +1325,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                     strokeWidth: 1.5
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 273,
+                                                    lineNumber: 287,
                                                     columnNumber: 41
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                     size: 18,
@@ -1313,13 +1333,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                     strokeWidth: 1.5
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 275,
+                                                    lineNumber: 289,
                                                     columnNumber: 41
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 233,
+                                            lineNumber: 247,
                                             columnNumber: 33
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1327,13 +1347,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                             children: hoverSide === 'left' ? isFirstImage ? 'PREV PROJECT' : 'PREV' : isLastImage ? 'NEXT PROJECT' : 'NEXT'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 278,
+                                            lineNumber: 292,
                                             columnNumber: 33
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                    lineNumber: 225,
+                                    lineNumber: 239,
                                     columnNumber: 29
                                 }, ("TURBOPACK compile-time value", void 0));
                             })(),
@@ -1378,28 +1398,28 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                     priority: isVisible
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                                    lineNumber: 323,
+                                                    lineNumber: 337,
                                                     columnNumber: 45
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 319,
+                                                lineNumber: 333,
                                                 columnNumber: 41
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, `${project.id}-img-${idx}`, false, {
                                             fileName: "[project]/src/components/ProjectModal.tsx",
-                                            lineNumber: 307,
+                                            lineNumber: 321,
                                             columnNumber: 37
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProjectModal.tsx",
-                                    lineNumber: 292,
+                                    lineNumber: 306,
                                     columnNumber: 25
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 287,
+                                lineNumber: 301,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
@@ -1421,7 +1441,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 children: project.category
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 350,
+                                                lineNumber: 364,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1429,13 +1449,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 children: project.year
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 353,
+                                                lineNumber: 367,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 349,
+                                        lineNumber: 363,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1443,7 +1463,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                         children: project.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 358,
+                                        lineNumber: 372,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1451,7 +1471,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                         children: project.description
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 362,
+                                        lineNumber: 376,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1461,7 +1481,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 className: "h-[1px] w-12 bg-white/20"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 368,
+                                                lineNumber: 382,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1473,19 +1493,19 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 369,
+                                                lineNumber: 383,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 367,
+                                        lineNumber: 381,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 348,
+                                lineNumber: 362,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1507,7 +1527,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                         strokeWidth: 1
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 386,
+                                                        lineNumber: 400,
                                                         columnNumber: 33
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1515,13 +1535,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                         children: "PREV PROJECT"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 387,
+                                                        lineNumber: 401,
                                                         columnNumber: 33
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 399,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1529,13 +1549,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 children: allProjects[(allProjects.findIndex((p)=>p.id === project.id) - 1 + allProjects.length) % allProjects.length].title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 391,
+                                                lineNumber: 405,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 377,
+                                        lineNumber: 391,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1554,7 +1574,7 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                         children: "NEXT PROJECT"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 405,
+                                                        lineNumber: 419,
                                                         columnNumber: 33
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
@@ -1562,13 +1582,13 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                         strokeWidth: 1
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                                        lineNumber: 408,
+                                                        lineNumber: 422,
                                                         columnNumber: 33
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 404,
+                                                lineNumber: 418,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1576,25 +1596,25 @@ const ProjectModal = ({ project, allProjects, isOpen, onClose, onProjectChange }
                                                 children: allProjects[(allProjects.findIndex((p)=>p.id === project.id) + 1) % allProjects.length].title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                                lineNumber: 410,
+                                                lineNumber: 424,
                                                 columnNumber: 29
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProjectModal.tsx",
-                                        lineNumber: 396,
+                                        lineNumber: 410,
                                         columnNumber: 25
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProjectModal.tsx",
-                                lineNumber: 376,
+                                lineNumber: 390,
                                 columnNumber: 21
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProjectModal.tsx",
-                        lineNumber: 344,
+                        lineNumber: 358,
                         columnNumber: 17
                     }, ("TURBOPACK compile-time value", void 0))
                 ]

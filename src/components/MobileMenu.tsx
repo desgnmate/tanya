@@ -23,7 +23,6 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
   const menuLinks = [
     { href: '/', label: 'Home' },
-    { href: '/work', label: 'Work' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ];

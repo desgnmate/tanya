@@ -23,7 +23,7 @@ const Navbar: React.FC = () => {
   }, [pathname]);
 
   const navLinks = [
-    { href: '/work', label: 'Work' },
+    { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ];

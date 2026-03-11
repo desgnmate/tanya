@@ -1,17 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect } from 'react';
 import MasonryGrid from '@/components/MasonryGrid';
 import InstagramSection from '@/components/InstagramSection';
-import { projects, type Project } from '@/data/projects';
+import { projects, categories, type Category, type Project } from '@/data/projects';
 import ProjectModal from '@/components/ProjectModal';
+import { cn } from '@/lib/utils';
 
 export default function HomePage() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [activeFilter, setActiveFilter] = useState<'All' | Category>('All');
+    const [filteredProjects, setFilteredProjects] = useState(projects);
 
-    const homeProjects = projects.slice(0, 12);
+    useEffect(() => {
+        if (activeFilter === 'All') {
+            setFilteredProjects(projects);
+        } else {
+            setFilteredProjects(projects.filter(p => p.category === activeFilter));
+        }
+    }, [activeFilter]);
 
     const handleProjectClick = (project: Project) => {
         setSelectedProject(project);
@@ -25,11 +33,62 @@ export default function HomePage() {
         }
     };
 
+    const filters: ('All' | Category)[] = ['All', ...categories];
+
     return (
-        <div className="min-h-screen bg-[#0b0b0b]">
-            {/* Gallery Grid - starts immediately after navbar */}
-            <div className="pt-28 md:pt-32 pb-20 md:pb-28">
-                <MasonryGrid projects={homeProjects} onProjectClick={handleProjectClick} />
+        <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
+            {/* Minimalist Hero Section */}
+            <header className="pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+                <div className="flex flex-col gap-6">
+                    <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl tracking-[-0.02em] font-light leading-[0.9]">
+                        Genesis <span className="align-top text-3xl md:text-4xl">©</span>
+                    </h1>
+                    <p className="text-xs uppercase tracking-[0.3em] font-sans font-light opacity-60">
+                        Creative Studio
+                    </p>
+                </div>
+
+                <div className="flex flex-col justify-end gap-10 md:items-end md:text-right">
+                    <p className="max-w-md text-sm md:text-base font-sans font-light leading-relaxed text-[#9a9a9a]">
+                        THE STYLIST GENESIS is a contemporary photography studio dedicated to capturing authentic narratives, minimalist aesthetics, and timeless visual storytelling across fashion and portraiture.
+                    </p>
+                    <div className="flex gap-8 text-[10px] tracking-[0.3em] uppercase font-sans font-medium opacity-60">
+                        <a href="https://linkedin.com" target="_blank" className="hover:opacity-100 transition-opacity">Linkedin</a>
+                        <a href="https://instagram.com" target="_blank" className="hover:opacity-100 transition-opacity">Instagram</a>
+                    </div>
+                </div>
+            </header>
+
+            {/* Selection Header */}
+            <div className="px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-col md:flex-row items-baseline justify-between mb-8 pb-4 border-b border-white/[0.05]">
+                <div className="flex items-center gap-2">
+                    <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light">
+                        Selected Works
+                    </h2>
+                    <span className="text-[9px] opacity-40 translate-y-[-4px]">
+                        ({filteredProjects.length})
+                    </span>
+                </div>
+
+                <div className="flex gap-6 mt-6 md:mt-0">
+                    {filters.map((filter) => (
+                        <button
+                            key={filter}
+                            onClick={() => setActiveFilter(filter)}
+                            className={cn(
+                                "text-[10px] tracking-[0.2em] uppercase font-sans transition-all duration-300",
+                                activeFilter === filter ? "text-white opacity-100" : "text-[#9a9a9a] opacity-40 hover:opacity-100"
+                            )}
+                        >
+                            {filter}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            {/* Gallery Grid */}
+            <div className="pb-28">
+                <MasonryGrid projects={filteredProjects} onProjectClick={handleProjectClick} />
             </div>
 
             {/* Project Modal */}
@@ -42,16 +101,6 @@ export default function HomePage() {
                     onProjectChange={handleProjectChange}
                 />
             )}
-
-            {/* View All Work CTA */}
-            <div className="text-center pb-20 md:pb-28">
-                <Link
-                    href="/work"
-                    className="inline-block text-xs tracking-[0.3em] uppercase text-[#9a9a9a] hover:text-white font-sans font-light border-b border-white/[0.15] hover:border-white/40 pb-2 transition-all duration-500"
-                >
-                    View All Work
-                </Link>
-            </div>
 
             {/* Instagram Section */}
             <InstagramSection />
