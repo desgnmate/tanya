@@ -78,15 +78,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0, onClick }
           </div>
 
           {/* Hover Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out" />
 
           {/* Hover Content */}
-          <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-7">
+          <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-6 lg:p-7">
             <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-600 ease-out delay-75">
-              <p className="text-[9px] md:text-[10px] tracking-[0.3em] uppercase text-white/60 font-sans font-light mb-1.5">
+              <p className="text-[8px] md:text-[9px] lg:text-[10px] tracking-[0.3em] uppercase text-white/80 font-sans font-light mb-1.5 leading-none">
                 {project.category}
               </p>
-              <h3 className="font-serif text-lg md:text-xl lg:text-2xl text-white font-light tracking-[0.02em] leading-tight">
+              <h3 className="font-serif text-base md:text-lg lg:text-xl text-white font-light tracking-[0.02em] leading-tight max-w-[90%]">
                 {project.title}
               </h3>
             </div>

@@ -87,19 +87,19 @@ const ProjectCard = ({ project, index = 0, onClick })=>{
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"
+                        className: "absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProjectCard.tsx",
                         lineNumber: 81,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute inset-0 flex flex-col justify-end p-5 md:p-7",
+                        className: "absolute inset-0 flex flex-col justify-end p-5 md:p-6 lg:p-7",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-600 ease-out delay-75",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-[9px] md:text-[10px] tracking-[0.3em] uppercase text-white/60 font-sans font-light mb-1.5",
+                                    className: "text-[8px] md:text-[9px] lg:text-[10px] tracking-[0.3em] uppercase text-white/80 font-sans font-light mb-1.5 leading-none",
                                     children: project.category
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProjectCard.tsx",
@@ -107,7 +107,7 @@ const ProjectCard = ({ project, index = 0, onClick })=>{
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-serif text-lg md:text-xl lg:text-2xl text-white font-light tracking-[0.02em] leading-tight",
+                                    className: "font-serif text-base md:text-lg lg:text-xl text-white font-light tracking-[0.02em] leading-tight max-w-[90%]",
                                     children: project.title
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProjectCard.tsx",

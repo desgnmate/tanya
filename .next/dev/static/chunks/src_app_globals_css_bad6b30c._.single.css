@@ -1138,6 +1138,10 @@ pre, code {
   max-width: 20rem;
 }
 
+.max-w-\[90\%\] {
+  max-width: 90%;
+}
+
 .flex-1 {
   flex: 1;
 }
@@ -1976,9 +1980,20 @@ pre, code {
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
+.from-black\/85 {
+  --tw-gradient-from: #000000d9 var(--tw-gradient-from-position);
+  --tw-gradient-to: #0000 var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
 .via-black\/0 {
   --tw-gradient-to: #0000 var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), #0000 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.via-black\/30 {
+  --tw-gradient-to: #0000 var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #0000004d var(--tw-gradient-via-position), var(--tw-gradient-to);
 }
 
 .to-black\/0 {
@@ -2367,6 +2382,10 @@ pre, code {
   font-size: 25vw;
 }
 
+.text-\[8px\] {
+  font-size: 8px;
+}
+
 .font-light {
   font-weight: 300;
 }
@@ -2617,6 +2636,10 @@ pre, code {
 .text-yellow-700 {
   --tw-text-opacity: 1;
   color: rgb(161 98 7 / var(--tw-text-opacity, 1));
+}
+
+.text-white\/80 {
+  color: #fffc;
 }
 
 .underline-offset-4 {
@@ -4387,6 +4410,15 @@ html.lenis, html.lenis body {
     line-height: 1;
   }
 
+  .md\:text-\[9px\] {
+    font-size: 9px;
+  }
+
+  .md\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
   .md\:opacity-0 {
     opacity: 0;
   }
@@ -4456,6 +4488,10 @@ html.lenis, html.lenis body {
     padding: 5rem;
   }
 
+  .lg\:p-7 {
+    padding: 1.75rem;
+  }
+
   .lg\:px-16 {
     padding-left: 4rem;
     padding-right: 4rem;
@@ -4493,6 +4529,15 @@ html.lenis, html.lenis body {
   .lg\:text-9xl {
     font-size: 8rem;
     line-height: 1;
+  }
+
+  .lg\:text-\[10px\] {
+    font-size: 10px;
+  }
+
+  .lg\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
   }
 }
 
