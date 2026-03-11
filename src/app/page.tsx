@@ -13,11 +13,9 @@ export default function HomePage() {
     const [activeFilter, setActiveFilter] = useState<'All' | Category>('All');
     const [filteredProjects, setFilteredProjects] = useState(projects);
 
-    const workCategories: Category[] = ['Editorial', 'Beauty', 'Fashion', 'Portrait', 'Campaign'];
-
     useEffect(() => {
         if (activeFilter === 'All') {
-            setFilteredProjects(projects.filter(p => workCategories.includes(p.category)));
+            setFilteredProjects(projects);
         } else {
             setFilteredProjects(projects.filter(p => p.category === activeFilter));
         }
@@ -35,7 +33,7 @@ export default function HomePage() {
         }
     };
 
-    const currentFilters: ('All' | Category)[] = ['All', ...workCategories];
+    const currentFilters: ('All' | Category)[] = ['All', ...categories];
 
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
