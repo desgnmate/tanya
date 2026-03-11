@@ -2476,6 +2476,10 @@ pre, code {
   text-transform: uppercase;
 }
 
+.normal-case {
+  text-transform: none;
+}
+
 .italic {
   font-style: italic;
 }
@@ -2563,6 +2567,10 @@ pre, code {
 
 .tracking-tighter {
   letter-spacing: -.05em;
+}
+
+.tracking-normal {
+  letter-spacing: 0;
 }
 
 .text-\[\#9a9a9a\] {

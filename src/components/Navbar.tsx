@@ -54,11 +54,11 @@ const Navbar: React.FC = () => {
             <Link
               href="/"
               className={cn(
-                "font-serif text-lg md:text-xl tracking-tight font-light transition-colors duration-500",
+                "font-serif text-lg md:text-xl tracking-tight font-light transition-colors duration-500 uppercase",
                 themeStyles.text
               )}
             >
-              Genesis <span className="align-top text-sm">°</span>
+              The Stylist Genesis <span className="align-top text-xs tracking-normal normal-case">°</span>
             </Link>
 
             {/* Desktop Nav - Matching Image's minimalist links */}

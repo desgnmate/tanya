@@ -68,7 +68,7 @@ export default function ServicesPage() {
                         Capabilities · 2025
                     </p>
                     <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl font-light tracking-[-0.02em] leading-[0.9] text-black">
-                        Service <br className="hidden md:block" /> Expertise.
+                        THE STYLIST <br className="hidden md:block" /> GENESIS
                     </h1>
                 </div>
             </header>
