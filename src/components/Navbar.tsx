@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MobileMenu from './MobileMenu';
+import { cn } from '@/lib/utils';
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -22,32 +23,49 @@ const Navbar: React.FC = () => {
     setMobileOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/contact', label: 'Contact' },
-  ];
+  const isServicesPage = pathname === '/services';
+
+  const themeStyles = isServicesPage
+    ? {
+      text: 'text-black hover:text-black/70',
+      bg: scrolled ? 'bg-white/90' : 'bg-transparent',
+      border: 'border-black/[0.05]',
+      hamburger: 'bg-black'
+    }
+    : {
+      text: 'text-[#eaeaea] hover:text-white',
+      bg: scrolled ? 'bg-[#0b0b0b]/90' : 'bg-transparent',
+      border: 'border-white/[0.05]',
+      hamburger: 'bg-[#eaeaea]'
+    };
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out border-b border-white/[0.05] ${scrolled
-          ? 'bg-[#0b0b0b]/90 backdrop-blur-md'
-          : 'bg-transparent'
-          }`}
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out border-b backdrop-blur-md",
+          themeStyles.bg,
+          themeStyles.border
+        )}
       >
         <div className="max-w-[1800px] mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo / Name */}
             <Link
               href="/"
-              className="font-serif text-[#eaeaea] text-lg md:text-xl tracking-tight font-light hover:text-white transition-colors duration-500"
+              className={cn(
+                "font-serif text-lg md:text-xl tracking-tight font-light transition-colors duration-500",
+                themeStyles.text
+              )}
             >
               Genesis <span className="align-top text-sm">°</span>
             </Link>
 
             {/* Desktop Nav - Matching Image's minimalist links */}
-            <div className="hidden md:flex items-center gap-8 text-[10px] tracking-[0.2em] uppercase font-sans font-light opacity-60">
+            <div className={cn(
+              "hidden md:flex items-center gap-8 text-[10px] tracking-[0.2em] uppercase font-sans font-light opacity-60",
+              isServicesPage ? "text-black" : "text-white"
+            )}>
               <Link href="/" className="hover:opacity-100 transition-opacity">Work</Link>
               <Link href="/services" className="hover:opacity-100 transition-opacity">Services</Link>
               <Link href="/about" className="hover:opacity-100 transition-opacity">Info</Link>
@@ -55,7 +73,10 @@ const Navbar: React.FC = () => {
 
             {/* Right Contact - Matching Image Style */}
             <div className="hidden md:block">
-              <a href="mailto:contact@thestylistgenesis.com" className="text-[10px] tracking-[0.2em] uppercase font-sans font-light opacity-60 hover:opacity-100 transition-opacity">
+              <a href="mailto:contact@thestylistgenesis.com" className={cn(
+                "text-[10px] tracking-[0.2em] uppercase font-sans font-light opacity-60 hover:opacity-100 transition-opacity",
+                isServicesPage ? "text-black" : "text-white"
+              )}>
                 contact@genesis.re
               </a>
             </div>
@@ -66,8 +87,8 @@ const Navbar: React.FC = () => {
               className="md:hidden flex flex-col gap-[5px] p-2 group"
               aria-label="Open menu"
             >
-              <span className="w-5 h-[1px] bg-[#eaeaea] transition-all duration-300" />
-              <span className="w-5 h-[1px] bg-[#eaeaea] transition-all duration-300" />
+              <span className={cn("w-5 h-[1px] transition-all duration-300", themeStyles.hamburger)} />
+              <span className={cn("w-5 h-[1px] transition-all duration-300", themeStyles.hamburger)} />
             </button>
           </div>
         </div>
