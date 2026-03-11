@@ -55,10 +55,10 @@ const ServiceSection = ({ service, isVisible }: { service: any; isVisible: boole
                     alt={service.title}
                     style={{ y }}
                     className={cn(
-                        "absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-all duration-1000 ease-in-out",
+                        "absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-[filter,opacity] duration-1000 ease-in-out",
                         isInFocus
-                            ? "grayscale-0 opacity-100 scale-100"
-                            : "grayscale opacity-40 scale-105"
+                            ? "grayscale-0 opacity-100"
+                            : "grayscale opacity-40"
                     )}
                 />
             </div>

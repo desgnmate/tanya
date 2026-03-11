@@ -102,7 +102,7 @@ const ServiceSection = ({ service, isVisible })=>{
                     style: {
                         y
                     },
-                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-all duration-1000 ease-in-out", isInFocus ? "grayscale-0 opacity-100 scale-100" : "grayscale opacity-40 scale-105")
+                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-[filter,opacity] duration-1000 ease-in-out", isInFocus ? "grayscale-0 opacity-100" : "grayscale opacity-40")
                 }, void 0, false, {
                     fileName: "[project]/src/app/services/page.tsx",
                     lineNumber: 53,
