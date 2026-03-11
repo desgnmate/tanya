@@ -38,7 +38,7 @@ const Navbar: React.FC = () => {
               href="/"
               className="font-serif text-[#eaeaea] text-lg md:text-xl tracking-tight font-light transition-colors duration-500 hover:text-white uppercase"
             >
-              The Stylist Genesis <span className="align-top text-xs tracking-normal normal-case">°</span>
+              The Stylist Genesis
             </Link>
 
             {/* Desktop Nav */}

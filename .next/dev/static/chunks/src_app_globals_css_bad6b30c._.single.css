@@ -4760,6 +4760,10 @@ html.lenis, html.lenis body {
     padding-top: 4rem;
   }
 
+  .lg\:pb-2 {
+    padding-bottom: .5rem;
+  }
+
   .lg\:text-2xl {
     font-size: 1.5rem;
     line-height: 2rem;

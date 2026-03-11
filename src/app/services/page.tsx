@@ -60,16 +60,23 @@ export default function ServicesPage() {
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea] selection:bg-white selection:text-black">
             {/* Header Section */}
-            <header className="pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-white/[0.05]">
+            <header className="pt-32 md:pt-40 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-white/[0.05]">
                 <div
-                    className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                    className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 >
-                    <p className="text-[10px] tracking-[0.4em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
-                        Capabilities · 2025
-                    </p>
-                    <h1 className="font-serif text-5xl md:text-6xl font-light tracking-[-0.01em] leading-[1.1] text-white">
-                        Expertise <br className="hidden md:block" /> & Capabilities.
-                    </h1>
+                    <div className="flex flex-col">
+                        
+                        <h1 className="font-serif text-4xl md:text-5xl text-[#eaeaea] font-light tracking-[0.03em] uppercase">
+                            Expertise <br className="hidden md:block" /> & Capabilities.
+                        </h1>
+                    </div>
+
+                    <div className="flex items-end lg:pb-2">
+                        <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8] max-w-md">
+                            THE STYLIST GENESIS provides a full spectrum of creative solutions for the global fashion and lifestyle industry.
+                            Our services are tailored to each brand's unique narrative, blending cinematic vision with technical precision.
+                        </p>
+                    </div>
                 </div>
             </header>
 
@@ -135,13 +142,6 @@ export default function ServicesPage() {
                     </div>
                 </div>
             </main>
-
-            {/* Slow Scrolling Background Text */}
-            <div className="fixed bottom-[-5vh] left-0 w-full pointer-events-none opacity-[0.02] select-none whitespace-nowrap overflow-hidden z-0">
-                <span className="text-[25vw] font-serif italic tracking-tighter leading-none">
-                    Genesis Studio Genesis Studio Genesis Studio
-                </span>
-            </div>
         </div>
     );
 }
