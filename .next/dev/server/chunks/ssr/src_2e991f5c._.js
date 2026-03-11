@@ -1641,7 +1641,7 @@ function HomePage() {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "max-w-md text-sm md:text-base font-sans font-light leading-relaxed text-[#9a9a9a]",
-                                children: "THE STYLIST GENESIS is a contemporary photography studio dedicated to capturing authentic narratives, minimalist aesthetics, and timeless visual storytelling across fashion and portraiture."
+                                children: "THE STYLIST GENESIS is a premier fashion styling house dedicated to elevated visual storytelling. Based in the Philippines, Genesis specializes in high-fashion editorials, commercial styling, and creative direction that challenges the boundaries of contemporary aesthetic."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/page.tsx",
                                 lineNumber: 71,

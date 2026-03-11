@@ -25,13 +25,17 @@ const categories = [
     'Beauty',
     'Fashion',
     'Portrait',
-    'Campaign'
+    'Campaign',
+    'Creative Direction',
+    'Ecommerce',
+    'Runway',
+    'Event Dressing'
 ];
 const projects = [
     {
         id: 'vogue-ph',
         title: 'VOGUE PH',
-        category: 'Editorial',
+        category: 'Creative Direction',
         year: '2025',
         description: 'A dream come true - fashion assistant for @voguephilippines. Exploring the interaction of Americana (the suit) with Filipiniana. Utmost gratitude to the Vogue team for the cross-continental coordination.',
         thumbnail: '/projects/vogue-ph/1.jpg',
@@ -111,7 +115,7 @@ const projects = [
     {
         id: 'archetype',
         title: 'ARCHETYPE',
-        category: 'Editorial',
+        category: 'Runway',
         year: '2025',
         description: 'In threads of stories, archetypes weave, A rebel’s edge, a dreamer’s sleeve. Bold and soft, they dance and play, Fashion whispers, night and day. Identity in every seam.',
         thumbnail: '/projects/archetype/1.jpg',
@@ -147,7 +151,7 @@ const projects = [
     {
         id: 'nova',
         title: 'NOVA',
-        category: 'Fashion',
+        category: 'Ecommerce',
         year: '2025',
         description: 'A deep-dive into the heydays of Studio 54. Personal work exploring look inspirations from the iconic disco era, featuring @endemannmenswear and Purple 22 vintage.',
         thumbnail: '/projects/nova/1.jpg',
@@ -171,7 +175,7 @@ const projects = [
     {
         id: 'boys-draft',
         title: 'BOYS | DRAFT MAGAZINE',
-        category: 'Editorial',
+        category: 'Event Dressing',
         year: '2026',
         description: 'A joyful exploration of wonder, "teenage dreams", and growing up. Creative Direction and Photography @boyshootsworld. Styling @the.stylistgenesis for Draft Magazine.',
         thumbnail: '/projects/boys/1.jpg',
@@ -363,7 +367,7 @@ const projects = [
     {
         id: 'disorder-red',
         title: 'DISORDER ~ PT.1 ~ RED',
-        category: 'Editorial',
+        category: 'Campaign',
         year: '2025',
         description: '"Ecstasy meets agony meets ecstasy again." A vivid, red-drenched exploration of identity and the self-discarded. Dreaming of shapes, colours, and textures to marry minds and freely explore unwoven paths together. Is an identity born, formed, found, cherrypicked, discarded, loved, loathed? Which one; who knows.',
         thumbnail: '/projects/project11/1.jpg',
@@ -391,7 +395,7 @@ const projects = [
     {
         id: 'mindly-archetype',
         title: 'MINDLY JOURNAL | ARCHETYPE',
-        category: 'Editorial',
+        category: 'Creative Direction',
         year: '2025',
         description: 'In threads of stories, archetypes weave, a rebel\'s edge, a dreamer\'s sleeve. Bold and soft, they dance and play. Creative direction and styling for Mindly Journal, featuring archival wardrobe from Celine, Dior, and Chrome Hearts.',
         thumbnail: '/projects/project12/1.jpg',

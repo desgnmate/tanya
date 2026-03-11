@@ -69,7 +69,7 @@ export default function HomePage() {
 
                 <div className="flex flex-col justify-end gap-10 md:items-end md:text-right">
                     <p className="max-w-md text-sm md:text-base font-sans font-light leading-relaxed text-[#9a9a9a]">
-                        THE STYLIST GENESIS is a contemporary photography studio dedicated to capturing authentic narratives, minimalist aesthetics, and timeless visual storytelling across fashion and portraiture.
+                        THE STYLIST GENESIS is a premier fashion styling house dedicated to elevated visual storytelling. Based in the Philippines, Genesis specializes in high-fashion editorials, commercial styling, and creative direction that challenges the boundaries of contemporary aesthetic.
                     </p>
                     <div className="flex gap-8 text-[10px] tracking-[0.3em] uppercase font-sans font-medium opacity-60">
                         <a href="https://linkedin.com" target="_blank" className="hover:opacity-100 transition-opacity">Linkedin</a>
