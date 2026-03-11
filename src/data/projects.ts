@@ -238,7 +238,7 @@ export const projects: Project[] = [
     title: 'IN THE RED',
     category: 'Editorial',
     year: '2025',
-    description: '"in the red" for @rollupmagazineok. Photography by @renatadotjpg. Styling by @the.stylistgenesis. Featuring Jeremy wearing COS, Calvin Klein, Tommy Hilfiger, and The Glade. Shot at @kapcollective studio.',
+    description: 'A study of tension and serenity within the crimson-hued spaces of @kapcollective. Exploring cinematic forms and silhouettes for @rollupmagazineok with Jeremy (@jeremy.jjlt). Photography @renatadotjpg.',
     thumbnail: '/projects/project13/1.jpg',
     images: [
       { url: '/projects/project13/1.jpg', alt: 'IN THE RED 1' },
@@ -258,7 +258,7 @@ export const projects: Project[] = [
     title: 'TEXTURE PLAY',
     category: 'Creative Direction',
     year: '2025',
-    description: 'Texture play with Amanda (@mandapanda.chan) from Chadwick Models. Photography by @kirkrinon, Styling by @the.stylistgenesis, HMUA by @tritran_makeup. Amanda wears @suzaanstander, vintage Celine, and archival Louis Vuitton. Shot at @kapcollective studio.',
+    description: 'Experimental texture play with Amanda (@mandapanda.chan) from Chadwick Models. An archival study featuring @suzaanstander, old Celine, and Louis Vuitton. Shot on location at @kapcollective. Photography @kirkrinon.',
     thumbnail: '/projects/project14/1.jpg',
     images: [
       { url: '/projects/project14/1.jpg', alt: 'TEXTURE PLAY 1' },
@@ -276,7 +276,7 @@ export const projects: Project[] = [
     title: 'FRESH & CLEAN',
     category: 'Editorial',
     year: '2025',
-    description: 'Fresh & Clean featuring Noah Connor (@noahcnr) from IMG Models SYD / CMA Models Milano. Fine portraiture photography captured by @patsupsiri. Styled by @the.stylistgenesis. Shot at @kapcollective.',
+    description: 'A "fresh & clean" portrait series featuring Noah Connor (@noahcnr) from IMG Models Sydney / CMA Models Milano. Captured at @kapcollective studio, focusing on raw perspective and natural form. Photography @patsupsiri.',
     thumbnail: '/projects/project15/1.jpg',
     images: [
       { url: '/projects/project15/1.jpg', alt: 'FRESH & CLEAN 1' },
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     title: 'ASHA',
     category: 'Editorial',
     year: '2025',
-    description: 'ASHA 🦢 ❄️. A collaborative editorial series highlighting ethereal and delicate aesthetics featuring model Asha. Captured by photographer @justfilm_ with styling curated by @the.stylistgenesis.',
+    description: 'ASHA 🦢 ❄️. An ethereal collaborative visual narrative exploring delicate textures, swan-like grace, and winter-inspired movement. Captured by @justfilm_.',
     thumbnail: '/projects/project16/1.jpg',
     images: [
       { url: '/projects/project16/1.jpg', alt: 'ASHA 1' },
@@ -320,7 +320,7 @@ export const projects: Project[] = [
     title: 'MMSCENE EXCLUSIVE',
     category: 'Editorial',
     year: '2025',
-    description: '#MMSCENE Exclusive Interview with @maalik.moston. A powerful editorial shoot captured by renowned photographer Pat Supsiri (@patsupsiri). Featuring Maalik Moston from IMG Models Sydney. Styling by Genesis Mansilongan (@the.stylistgenesis).',
+    description: 'An exclusive #MMSCENE feature and editorial featuring Maalik Moston (@maalik.moston) from IMG Models Sydney. A powerful visual dialogue exploring contemporary masculinity and refined silhouettes. Photography @patsupsiri.',
     thumbnail: '/projects/project17/1.jpg',
     images: [
       { url: '/projects/project17/1.jpg', alt: 'MMSCENE EXCLUSIVE 1' },
