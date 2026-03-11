@@ -559,6 +559,10 @@ pre, code {
   bottom: -5vh;
 }
 
+.-top-\[20\%\] {
+  top: -20%;
+}
+
 .z-10 {
   z-index: 10;
 }
@@ -908,6 +912,14 @@ pre, code {
 
 .h-px {
   height: 1px;
+}
+
+.h-\[140\%\] {
+  height: 140%;
+}
+
+.h-\[400px\] {
+  height: 400px;
 }
 
 .max-h-96 {
@@ -4429,6 +4441,10 @@ html.lenis, html.lenis body {
     height: 5rem;
   }
 
+  .md\:h-auto {
+    height: auto;
+  }
+
   .md\:min-h-full {
     min-height: 100%;
   }
@@ -4727,6 +4743,10 @@ html.lenis, html.lenis body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .lg\:justify-end {
+    justify-content: flex-end;
+  }
+
   .lg\:gap-20 {
     gap: 5rem;
   }
@@ -4762,6 +4782,10 @@ html.lenis, html.lenis body {
 
   .lg\:pb-2 {
     padding-bottom: .5rem;
+  }
+
+  .lg\:text-right {
+    text-align: right;
   }
 
   .lg\:text-2xl {

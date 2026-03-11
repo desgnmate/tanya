@@ -1,8 +1,30 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { useScroll, useTransform, motion } from 'framer-motion';
+
+const ParallaxImage = ({ src, alt }: { src: string; alt: string }) => {
+    const ref = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ["start end", "end start"]
+    });
+
+    const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+
+    return (
+        <div ref={ref} className="relative w-full h-full overflow-hidden bg-white/[0.02]">
+            <motion.img
+                src={src}
+                alt={alt}
+                style={{ y }}
+                className="absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out opacity-60 hover:opacity-100"
+            />
+        </div>
+    );
+};
 
 export default function ServicesPage() {
     const [isVisible, setIsVisible] = useState(false);
@@ -65,14 +87,16 @@ export default function ServicesPage() {
                     className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 >
                     <div className="flex flex-col">
-                        
+                        <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-4">
+                            Capabilities
+                        </p>
                         <h1 className="font-serif text-4xl md:text-5xl text-[#eaeaea] font-light tracking-[0.03em] uppercase">
                             Expertise <br className="hidden md:block" /> & Capabilities.
                         </h1>
                     </div>
 
-                    <div className="flex items-end lg:pb-2">
-                        <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8] max-w-md">
+                    <div className="flex items-end lg:pb-2 lg:justify-end">
+                        <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8] max-w-md lg:text-right">
                             THE STYLIST GENESIS provides a full spectrum of creative solutions for the global fashion and lifestyle industry.
                             Our services are tailored to each brand's unique narrative, blending cinematic vision with technical precision.
                         </p>
@@ -106,13 +130,9 @@ export default function ServicesPage() {
                             </p>
                         </div>
 
-                        {/* Image Content */}
-                        <div className="relative overflow-hidden bg-white/[0.02] min-h-[400px] md:min-h-full">
-                            <img
-                                src={service.image}
-                                alt={service.title}
-                                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 hover:scale-100 opacity-60 hover:opacity-100"
-                            />
+                        {/* Image Content with Parallax */}
+                        <div className="h-[400px] md:h-auto">
+                            <ParallaxImage src={service.image} alt={service.title} />
                         </div>
                     </section>
                 ))}
