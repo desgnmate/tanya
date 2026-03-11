@@ -3,26 +3,66 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { useScroll, useTransform, motion } from 'framer-motion';
+import { useScroll, useTransform, motion, useInView } from 'framer-motion';
 
-const ParallaxImage = ({ src, alt }: { src: string; alt: string }) => {
-    const ref = useRef(null);
+const ServiceSection = ({ service, isVisible }: { service: any; isVisible: boolean }) => {
+    const sectionRef = useRef(null);
+    // useInView with amount: 0.6 ensures the effect triggers when the section is mostly focused
+    const isInFocus = useInView(sectionRef, { amount: 0.6, margin: "-10% 0px -10% 0px" });
+
     const { scrollYProgress } = useScroll({
-        target: ref,
+        target: sectionRef,
         offset: ["start end", "end start"]
     });
 
     const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
 
     return (
-        <div ref={ref} className="relative w-full h-full overflow-hidden bg-white/[0.02]">
-            <motion.img
-                src={src}
-                alt={alt}
-                style={{ y }}
-                className="absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-[filter,opacity] duration-1000 ease-in-out"
-            />
-        </div>
+        <section
+            ref={sectionRef}
+            key={service.title}
+            className={cn(
+                "grid grid-cols-1 md:grid-cols-2 border-b border-white/[0.05] min-h-[500px] items-stretch transition-all duration-1000 ease-out delay-100",
+                isVisible ? 'opacity-100' : 'opacity-0'
+            )}
+        >
+            {/* Text Content */}
+            <div className="p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-10 border-r border-white/[0.05]">
+                <div className="flex flex-col gap-6">
+                    <span className="text-[10px] tracking-[0.2em] font-sans text-white/30 uppercase">
+                        / {service.id}-{service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : service.id === '03' ? 'Digital' : service.id === '04' ? 'Campaign' : service.id === '05' ? 'Runway' : 'Private'}
+                    </span>
+                    <h2 className={cn(
+                        "font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] transition-all duration-700",
+                        isInFocus ? "text-white" : "text-[#eaeaea]/40"
+                    )}>
+                        {service.title}
+                    </h2>
+                </div>
+
+                <p className={cn(
+                    "text-sm md:text-base font-sans font-light leading-relaxed max-w-sm transition-all duration-700",
+                    isInFocus ? "text-[#9a9a9a]" : "text-[#9a9a9a]/20"
+                )}>
+                    {service.description}
+                </p>
+            </div>
+
+            {/* Image Content with Parallax and Focus-based Coloration */}
+            <div className="h-[400px] md:h-auto relative overflow-hidden bg-white/[0.02]">
+                <motion.img
+                    src={service.image}
+                    alt={service.title}
+                    style={{ y }}
+                    className={cn(
+                        "absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-all duration-1000 ease-in-out",
+                        isInFocus
+                            ? "grayscale-0 opacity-100 scale-100"
+                            : "grayscale opacity-40 scale-105"
+                    )}
+                />
+            </div>
+        </section>
     );
 };
 
@@ -107,34 +147,7 @@ export default function ServicesPage() {
             {/* Services List */}
             <main className="max-w-[1600px] mx-auto">
                 {services.map((service, index) => (
-                    <section
-                        key={service.title}
-                        className={cn(
-                            "grid grid-cols-1 md:grid-cols-2 border-b border-white/[0.05] min-h-[500px] items-stretch transition-all duration-1000 ease-out delay-100",
-                            isVisible ? 'opacity-100' : 'opacity-0'
-                        )}
-                    >
-                        {/* Text Content */}
-                        <div className="p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-10 border-r border-white/[0.05]">
-                            <div className="flex flex-col gap-6">
-                                <span className="text-[10px] tracking-[0.2em] font-sans text-white/30 uppercase">
-                                    / {service.id}-{service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : service.id === '03' ? 'Digital' : service.id === '04' ? 'Campaign' : service.id === '05' ? 'Runway' : 'Private'}
-                                </span>
-                                <h2 className="font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] text-[#eaeaea] max-w-lg">
-                                    {service.title}
-                                </h2>
-                            </div>
-
-                            <p className="text-sm md:text-base text-[#9a9a9a] font-sans font-light leading-relaxed max-w-sm">
-                                {service.description}
-                            </p>
-                        </div>
-
-                        {/* Image Content with Parallax */}
-                        <div className="h-[400px] md:h-auto">
-                            <ParallaxImage src={service.image} alt={service.title} />
-                        </div>
-                    </section>
+                    <ServiceSection key={service.title} service={service} isVisible={isVisible} />
                 ))}
 
                 {/* Bottom CTA */}

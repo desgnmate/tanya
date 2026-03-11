@@ -51,7 +51,7 @@ export default function HomePage() {
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
             {/* Selection Header */}
-            <div className="pt-32 md:pt-48 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative">
+            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative">
                 <div className="flex items-center gap-2">
                     <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light whitespace-nowrap">
                         Selected Works
