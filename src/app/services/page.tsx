@@ -58,17 +58,17 @@ export default function ServicesPage() {
     ];
 
     return (
-        <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+        <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea] selection:bg-white selection:text-black">
             {/* Header Section */}
-            <header className="pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-black/[0.05]">
+            <header className="pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-white/[0.05]">
                 <div
                     className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 >
-                    <p className="text-[10px] tracking-[0.4em] uppercase text-black/40 font-sans font-light mb-6">
+                    <p className="text-[10px] tracking-[0.4em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
                         Capabilities · 2025
                     </p>
-                    <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl font-light tracking-[-0.02em] leading-[0.9] text-black">
-                        THE STYLIST <br className="hidden md:block" /> GENESIS
+                    <h1 className="font-serif text-5xl md:text-6xl font-light tracking-[-0.01em] leading-[1.1] text-white">
+                        Expertise <br className="hidden md:block" /> & Capabilities.
                     </h1>
                 </div>
             </header>
@@ -79,32 +79,32 @@ export default function ServicesPage() {
                     <section
                         key={service.title}
                         className={cn(
-                            "grid grid-cols-1 md:grid-cols-2 border-b border-black/[0.05] min-h-[600px] items-stretch transition-all duration-1000 ease-out delay-100",
+                            "grid grid-cols-1 md:grid-cols-2 border-b border-white/[0.05] min-h-[500px] items-stretch transition-all duration-1000 ease-out delay-100",
                             isVisible ? 'opacity-100' : 'opacity-0'
                         )}
                     >
                         {/* Text Content */}
-                        <div className="p-10 md:p-16 lg:p-24 flex flex-col justify-start gap-12 border-r border-black/[0.05]">
-                            <div className="flex flex-col gap-8">
-                                <span className="text-[11px] tracking-[0.2em] font-sans text-black/40 uppercase">
-                                    / {service.id}-{service.subtitle}
+                        <div className="p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-10 border-r border-white/[0.05]">
+                            <div className="flex flex-col gap-6">
+                                <span className="text-[10px] tracking-[0.2em] font-sans text-white/30 uppercase">
+                                    / {service.id}-{service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : service.id === '03' ? 'Digital' : service.id === '04' ? 'Campaign' : service.id === '05' ? 'Runway' : 'Private'}
                                 </span>
-                                <h2 className="font-sans text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-black max-w-lg">
+                                <h2 className="font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] text-[#eaeaea] max-w-lg">
                                     {service.title}
                                 </h2>
                             </div>
 
-                            <p className="text-base md:text-lg text-black/60 font-sans font-light leading-relaxed max-w-md">
+                            <p className="text-sm md:text-base text-[#9a9a9a] font-sans font-light leading-relaxed max-w-sm">
                                 {service.description}
                             </p>
                         </div>
 
                         {/* Image Content */}
-                        <div className="relative overflow-hidden bg-[#f7f7f7] min-h-[400px] md:min-h-full">
+                        <div className="relative overflow-hidden bg-white/[0.02] min-h-[400px] md:min-h-full">
                             <img
                                 src={service.image}
                                 alt={service.title}
-                                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 hover:scale-100"
+                                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 hover:scale-100 opacity-60 hover:opacity-100"
                             />
                         </div>
                     </section>
@@ -116,34 +116,32 @@ export default function ServicesPage() {
                 >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-end">
                         <div className="flex flex-col gap-10">
-                            <h2 className="font-serif text-5xl md:text-7xl font-light tracking-tight leading-tight text-black">
+                            <h2 className="font-serif text-4xl md:text-6xl font-light tracking-tight leading-tight text-white">
                                 Elevating narratives <br /> through form.
                             </h2>
-                            <p className="text-black/40 text-sm md:text-base font-sans font-light max-w-xs">
+                            <p className="text-[#9a9a9a] text-xs md:text-sm font-sans font-light max-w-xs">
                                 Seeking a cinematic vision for your next collection or campaign? Let's discuss your requirements.
                             </p>
                         </div>
                         <div className="flex justify-center md:justify-end pb-4">
                             <Link
                                 href="/contact"
-                                className="group flex items-center gap-6 text-sm tracking-[0.4em] uppercase text-black font-sans font-medium"
+                                className="group flex items-center gap-6 text-[10px] tracking-[0.4em] uppercase text-white font-sans font-medium"
                             >
-                                <span className="border-b-2 border-black/10 group-hover:border-black pb-2 transition-all duration-500">Start Collaboration</span>
-                                <span className="text-3xl group-hover:translate-x-3 transition-transform duration-500">→</span>
+                                <span className="border-b border-white/20 group-hover:border-white pb-2 transition-all duration-500">Start Collaboration</span>
+                                <span className="text-2xl group-hover:translate-x-3 transition-transform duration-500">→</span>
                             </Link>
                         </div>
                     </div>
                 </div>
             </main>
 
-            {/* Minimal Sub-Footer */}
-            <footer className="px-6 md:px-10 lg:px-16 py-12 border-t border-black/[0.05] flex flex-col md:flex-row justify-between items-center gap-8">
-                <span className="text-[10px] tracking-[0.3em] uppercase text-black/30">Genesis © 2025</span>
-                <div className="flex gap-10">
-                    <a href="https://instagram.com" className="text-[10px] tracking-[0.3em] uppercase text-black/40 hover:text-black transition-colors">Instagram</a>
-                    <a href="https://linkedin.com" className="text-[10px] tracking-[0.3em] uppercase text-black/40 hover:text-black transition-colors">Linkedin</a>
-                </div>
-            </footer>
+            {/* Slow Scrolling Background Text */}
+            <div className="fixed bottom-[-5vh] left-0 w-full pointer-events-none opacity-[0.02] select-none whitespace-nowrap overflow-hidden z-0">
+                <span className="text-[25vw] font-serif italic tracking-tighter leading-none">
+                    Genesis Studio Genesis Studio Genesis Studio
+                </span>
+            </div>
         </div>
     );
 }

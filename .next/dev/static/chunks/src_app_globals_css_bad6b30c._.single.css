@@ -946,6 +946,10 @@ pre, code {
   min-height: 600px;
 }
 
+.min-h-\[500px\] {
+  min-height: 500px;
+}
+
 .w-0 {
   width: 0;
 }
@@ -2021,6 +2025,10 @@ pre, code {
   background-color: #ffffffe6;
 }
 
+.bg-white\/\[0\.02\] {
+  background-color: #ffffff05;
+}
+
 .bg-gradient-to-b {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }
@@ -2573,6 +2581,10 @@ pre, code {
   letter-spacing: 0;
 }
 
+.tracking-\[-0\.01em\] {
+  letter-spacing: -.01em;
+}
+
 .text-\[\#9a9a9a\] {
   --tw-text-opacity: 1;
   color: rgb(154 154 154 / var(--tw-text-opacity, 1));
@@ -2739,6 +2751,10 @@ pre, code {
 
 .text-black\/60 {
   color: #0009;
+}
+
+.text-white\/30 {
+  color: #ffffff4d;
 }
 
 .underline-offset-4 {
@@ -3118,9 +3134,19 @@ html.lenis, html.lenis body {
   background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
 }
 
+.selection\:bg-white ::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
 .selection\:text-white ::selection {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.selection\:text-black ::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
 
 .selection\:bg-white\/20::selection {
@@ -3132,9 +3158,19 @@ html.lenis, html.lenis body {
   background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
 }
 
+.selection\:bg-white::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
 .selection\:text-white::selection {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.selection\:text-black::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
 
 .file\:border-0::file-selector-button {
@@ -3578,6 +3614,11 @@ html.lenis, html.lenis body {
 .group:hover .group-hover\:border-black {
   --tw-border-opacity: 1;
   border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
+}
+
+.group:hover .group-hover\:border-white {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
 }
 
 .group:hover .group-hover\:bg-black\/30 {
@@ -4472,6 +4513,10 @@ html.lenis, html.lenis body {
     padding: 4rem;
   }
 
+  .md\:p-14 {
+    padding: 3.5rem;
+  }
+
   .md\:px-10 {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
@@ -4622,6 +4667,11 @@ html.lenis, html.lenis body {
   .md\:text-lg {
     font-size: 1.125rem;
     line-height: 1.75rem;
+  }
+
+  .md\:text-sm {
+    font-size: .875rem;
+    line-height: 1.25rem;
   }
 
   .md\:opacity-0 {

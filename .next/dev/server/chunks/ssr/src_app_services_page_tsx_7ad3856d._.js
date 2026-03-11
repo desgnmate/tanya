@@ -66,15 +66,15 @@ function ServicesPage() {
         }
     ];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "min-h-screen bg-white text-black selection:bg-black selection:text-white",
+        className: "min-h-screen bg-[#0b0b0b] text-[#eaeaea] selection:bg-white selection:text-black",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-                className: "pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-black/[0.05]",
+                className: "pt-32 md:pt-48 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-white/[0.05]",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: `transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`,
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "text-[10px] tracking-[0.4em] uppercase text-black/40 font-sans font-light mb-6",
+                            className: "text-[10px] tracking-[0.4em] uppercase text-[#9a9a9a] font-sans font-light mb-6",
                             children: "Capabilities · 2025"
                         }, void 0, false, {
                             fileName: "[project]/src/app/services/page.tsx",
@@ -82,17 +82,17 @@ function ServicesPage() {
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                            className: "font-serif text-6xl md:text-8xl lg:text-9xl font-light tracking-[-0.02em] leading-[0.9] text-black",
+                            className: "font-serif text-5xl md:text-6xl font-light tracking-[-0.01em] leading-[1.1] text-white",
                             children: [
-                                "THE STYLIST ",
+                                "Expertise ",
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {
                                     className: "hidden md:block"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/services/page.tsx",
                                     lineNumber: 71,
-                                    columnNumber: 37
+                                    columnNumber: 35
                                 }, this),
-                                " GENESIS"
+                                " & Capabilities."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/services/page.tsx",
@@ -114,21 +114,21 @@ function ServicesPage() {
                 className: "max-w-[1600px] mx-auto",
                 children: [
                     services.map((service, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-                            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("grid grid-cols-1 md:grid-cols-2 border-b border-black/[0.05] min-h-[600px] items-stretch transition-all duration-1000 ease-out delay-100", isVisible ? 'opacity-100' : 'opacity-0'),
+                            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("grid grid-cols-1 md:grid-cols-2 border-b border-white/[0.05] min-h-[500px] items-stretch transition-all duration-1000 ease-out delay-100", isVisible ? 'opacity-100' : 'opacity-0'),
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "p-10 md:p-16 lg:p-24 flex flex-col justify-start gap-12 border-r border-black/[0.05]",
+                                    className: "p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-10 border-r border-white/[0.05]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex flex-col gap-8",
+                                            className: "flex flex-col gap-6",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[11px] tracking-[0.2em] font-sans text-black/40 uppercase",
+                                                    className: "text-[10px] tracking-[0.2em] font-sans text-white/30 uppercase",
                                                     children: [
                                                         "/ ",
                                                         service.id,
                                                         "-",
-                                                        service.subtitle
+                                                        service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : service.id === '03' ? 'Digital' : service.id === '04' ? 'Campaign' : service.id === '05' ? 'Runway' : 'Private'
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/services/page.tsx",
@@ -136,7 +136,7 @@ function ServicesPage() {
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                                    className: "font-sans text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-black max-w-lg",
+                                                    className: "font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] text-[#eaeaea] max-w-lg",
                                                     children: service.title
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/services/page.tsx",
@@ -150,7 +150,7 @@ function ServicesPage() {
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-base md:text-lg text-black/60 font-sans font-light leading-relaxed max-w-md",
+                                            className: "text-sm md:text-base text-[#9a9a9a] font-sans font-light leading-relaxed max-w-sm",
                                             children: service.description
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/services/page.tsx",
@@ -164,11 +164,11 @@ function ServicesPage() {
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "relative overflow-hidden bg-[#f7f7f7] min-h-[400px] md:min-h-full",
+                                    className: "relative overflow-hidden bg-white/[0.02] min-h-[400px] md:min-h-full",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                         src: service.image,
                                         alt: service.title,
-                                        className: "absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 hover:scale-100"
+                                        className: "absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out scale-105 hover:scale-100 opacity-60 hover:opacity-100"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/services/page.tsx",
                                         lineNumber: 104,
@@ -194,7 +194,7 @@ function ServicesPage() {
                                     className: "flex flex-col gap-10",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                            className: "font-serif text-5xl md:text-7xl font-light tracking-tight leading-tight text-black",
+                                            className: "font-serif text-4xl md:text-6xl font-light tracking-tight leading-tight text-white",
                                             children: [
                                                 "Elevating narratives ",
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
@@ -210,7 +210,7 @@ function ServicesPage() {
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-black/40 text-sm md:text-base font-sans font-light max-w-xs",
+                                            className: "text-[#9a9a9a] text-xs md:text-sm font-sans font-light max-w-xs",
                                             children: "Seeking a cinematic vision for your next collection or campaign? Let's discuss your requirements."
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/services/page.tsx",
@@ -227,10 +227,10 @@ function ServicesPage() {
                                     className: "flex justify-center md:justify-end pb-4",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                         href: "/contact",
-                                        className: "group flex items-center gap-6 text-sm tracking-[0.4em] uppercase text-black font-sans font-medium",
+                                        className: "group flex items-center gap-6 text-[10px] tracking-[0.4em] uppercase text-white font-sans font-medium",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "border-b-2 border-black/10 group-hover:border-black pb-2 transition-all duration-500",
+                                                className: "border-b border-white/20 group-hover:border-white pb-2 transition-all duration-500",
                                                 children: "Start Collaboration"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/services/page.tsx",
@@ -238,7 +238,7 @@ function ServicesPage() {
                                                 columnNumber: 33
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-3xl group-hover:translate-x-3 transition-transform duration-500",
+                                                className: "text-2xl group-hover:translate-x-3 transition-transform duration-500",
                                                 children: "→"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/services/page.tsx",
@@ -273,46 +273,17 @@ function ServicesPage() {
                 lineNumber: 77,
                 columnNumber: 13
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "px-6 md:px-10 lg:px-16 py-12 border-t border-black/[0.05] flex flex-col md:flex-row justify-between items-center gap-8",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        className: "text-[10px] tracking-[0.3em] uppercase text-black/30",
-                        children: "Genesis © 2025"
-                    }, void 0, false, {
-                        fileName: "[project]/src/app/services/page.tsx",
-                        lineNumber: 141,
-                        columnNumber: 17
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex gap-10",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                href: "https://instagram.com",
-                                className: "text-[10px] tracking-[0.3em] uppercase text-black/40 hover:text-black transition-colors",
-                                children: "Instagram"
-                            }, void 0, false, {
-                                fileName: "[project]/src/app/services/page.tsx",
-                                lineNumber: 143,
-                                columnNumber: 21
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                href: "https://linkedin.com",
-                                className: "text-[10px] tracking-[0.3em] uppercase text-black/40 hover:text-black transition-colors",
-                                children: "Linkedin"
-                            }, void 0, false, {
-                                fileName: "[project]/src/app/services/page.tsx",
-                                lineNumber: 144,
-                                columnNumber: 21
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/app/services/page.tsx",
-                        lineNumber: 142,
-                        columnNumber: 17
-                    }, this)
-                ]
-            }, void 0, true, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "fixed bottom-[-5vh] left-0 w-full pointer-events-none opacity-[0.02] select-none whitespace-nowrap overflow-hidden z-0",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                    className: "text-[25vw] font-serif italic tracking-tighter leading-none",
+                    children: "Genesis Studio Genesis Studio Genesis Studio"
+                }, void 0, false, {
+                    fileName: "[project]/src/app/services/page.tsx",
+                    lineNumber: 141,
+                    columnNumber: 17
+                }, this)
+            }, void 0, false, {
                 fileName: "[project]/src/app/services/page.tsx",
                 lineNumber: 140,
                 columnNumber: 13
