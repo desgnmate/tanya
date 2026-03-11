@@ -10,35 +10,18 @@ import { cn } from '@/lib/utils';
 export default function HomePage() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [view, setView] = useState<'works' | 'services'>('works');
     const [activeFilter, setActiveFilter] = useState<'All' | Category>('All');
     const [filteredProjects, setFilteredProjects] = useState(projects);
 
     const workCategories: Category[] = ['Editorial', 'Beauty', 'Fashion', 'Portrait', 'Campaign'];
-    const serviceCategories: Category[] = ['Creative Direction', 'Ecommerce', 'Campaign', 'Editorial', 'Runway', 'Event Dressing'];
 
     useEffect(() => {
-        // Reset filter when switching views
-        setActiveFilter('All');
-    }, [view]);
-
-    useEffect(() => {
-        let baseProjects = projects;
-
-        // If in services view and a specific filter is NOT selected, 
-        // we might want to only show projects that fall into service categories
-        if (view === 'services' && activeFilter === 'All') {
-            baseProjects = projects.filter(p => serviceCategories.includes(p.category));
-        } else if (view === 'works' && activeFilter === 'All') {
-            baseProjects = projects.filter(p => workCategories.includes(p.category));
-        }
-
         if (activeFilter === 'All') {
-            setFilteredProjects(baseProjects);
+            setFilteredProjects(projects.filter(p => workCategories.includes(p.category)));
         } else {
             setFilteredProjects(projects.filter(p => p.category === activeFilter));
         }
-    }, [activeFilter, view]);
+    }, [activeFilter]);
 
     const handleProjectClick = (project: Project) => {
         setSelectedProject(project);
@@ -52,7 +35,7 @@ export default function HomePage() {
         }
     };
 
-    const currentFilters: ('All' | Category)[] = ['All', ...(view === 'works' ? workCategories : serviceCategories)];
+    const currentFilters: ('All' | Category)[] = ['All', ...workCategories];
 
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
@@ -80,40 +63,13 @@ export default function HomePage() {
 
             {/* Selection Header */}
             <div className="px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-col md:flex-row items-baseline justify-between mb-8 pb-4 border-b border-white/[0.05]">
-                <div className="flex items-center gap-10">
-                    <button
-                        onClick={() => setView('works')}
-                        className={cn(
-                            "flex items-center gap-2 transition-all duration-300",
-                            view === 'works' ? "opacity-100" : "opacity-30 hover:opacity-100"
-                        )}
-                    >
-                        <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light">
-                            Selected Works
-                        </h2>
-                        {view === 'works' && (
-                            <span className="text-[9px] opacity-40 translate-y-[-4px]">
-                                ({filteredProjects.length})
-                            </span>
-                        )}
-                    </button>
-
-                    <button
-                        onClick={() => setView('services')}
-                        className={cn(
-                            "flex items-center gap-2 transition-all duration-300",
-                            view === 'services' ? "opacity-100" : "opacity-30 hover:opacity-100"
-                        )}
-                    >
-                        <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light">
-                            Services
-                        </h2>
-                        {view === 'services' && (
-                            <span className="text-[9px] opacity-40 translate-y-[-4px]">
-                                ({filteredProjects.length})
-                            </span>
-                        )}
-                    </button>
+                <div className="flex items-center gap-2">
+                    <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light">
+                        Selected Works
+                    </h2>
+                    <span className="text-[9px] opacity-40 translate-y-[-4px]">
+                        ({filteredProjects.length})
+                    </span>
                 </div>
 
                 <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6 md:mt-0">

@@ -48,7 +48,8 @@ const Navbar: React.FC = () => {
 
             {/* Desktop Nav - Matching Image's minimalist links */}
             <div className="hidden md:flex items-center gap-8 text-[10px] tracking-[0.2em] uppercase font-sans font-light opacity-60">
-              <Link href="/about" className="hover:opacity-100 transition-opacity">Index</Link>
+              <Link href="/" className="hover:opacity-100 transition-opacity">Work</Link>
+              <Link href="/services" className="hover:opacity-100 transition-opacity">Services</Link>
               <Link href="/about" className="hover:opacity-100 transition-opacity">Info</Link>
             </div>
 
