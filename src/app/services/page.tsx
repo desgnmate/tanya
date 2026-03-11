@@ -20,7 +20,7 @@ const ParallaxImage = ({ src, alt }: { src: string; alt: string }) => {
                 src={src}
                 alt={alt}
                 style={{ y }}
-                className="absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out opacity-60 hover:opacity-100"
+                className="absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-[filter,opacity] duration-1000 ease-in-out"
             />
         </div>
     );
