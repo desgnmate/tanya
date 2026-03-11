@@ -51,8 +51,8 @@ export default function HomePage() {
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
             {/* Selection Header */}
-            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative">
-                <div className="flex items-center gap-2">
+            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto flex flex-row items-center justify-between mb-8 pb-4 border-b border-white/[0.05] relative gap-4">
+                <div className="flex items-center gap-2 shrink-0">
                     <h2 className="text-xs tracking-[0.3em] uppercase font-sans font-light whitespace-nowrap">
                         Selected Works
                     </h2>
@@ -62,13 +62,14 @@ export default function HomePage() {
                 </div>
 
                 {/* Mobile Filter Button */}
-                <div className="md:hidden relative" ref={dropdownRef}>
+                <div className="md:hidden relative flex-1 flex justify-end min-w-0" ref={dropdownRef}>
                     <button
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
-                        className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-sans bg-white/[0.03] px-4 py-2 rounded-full border border-white/10 whitespace-nowrap"
+                        className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase font-sans bg-white/[0.03] px-4 py-2 rounded-full border border-white/10 max-w-full"
                     >
-                        Filter: <span className="text-white opacity-100">{activeFilter}</span>
-                        <ChevronDown className={cn("w-3 h-3 transition-transform duration-300", isFilterOpen && "rotate-180")} />
+                        <span className="shrink-0 text-[#9a9a9a]">Filter:</span>
+                        <span className="text-white opacity-100 truncate">{activeFilter}</span>
+                        <ChevronDown className={cn("w-3 h-3 shrink-0 transition-transform duration-300 ml-1", isFilterOpen && "rotate-180")} />
                     </button>
 
                     {isFilterOpen && (
