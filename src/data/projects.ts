@@ -370,7 +370,7 @@ export const projects: Project[] = [
   },
   {
     id: 'prada-ss25',
-    title: 'PRADA SS25',
+    title: 'SS25',
     category: 'Editorial',
     year: '2025',
     description: 'An intimate study of @letsi__ in @prada SS25. Exploring the organic textures of nature against the technical precision of archival tailoring. Shot at @kapcollective studio. Photography @justfilm_.',
