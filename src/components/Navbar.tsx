@@ -34,8 +34,8 @@ const Navbar: React.FC = () => {
       <nav
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out",
-          scrolled 
-            ? 'bg-[#0b0b0b]/95 border-b border-white/[0.08] shadow-2xl shadow-black/20' 
+          scrolled
+            ? 'bg-[#0b0b0b]/95 border-b border-white/[0.08] shadow-2xl shadow-black/20'
             : 'bg-transparent'
         )}
       >
@@ -43,7 +43,7 @@ const Navbar: React.FC = () => {
           <div className="flex items-center justify-between h-20 md:h-24">
             {/* Logo */}
             <Link href="/" className="group flex items-center gap-3">
-              
+
               <span className="font-serif text-[#eaeaea] text-lg md:text-xl tracking-[0.15em] font-light uppercase">
                 Genesis Mansilongan
               </span>
@@ -71,13 +71,13 @@ const Navbar: React.FC = () => {
                   </Link>
                 ))}
               </div>
-              
+
               {/* Divider */}
               <div className="w-px h-5 bg-white/10" />
-              
+
               {/* CTA */}
-              <a 
-                href="mailto:g.mansilongan@gmail.com"
+              <Link
+                href="/contact"
                 className="group flex items-center gap-3"
               >
                 <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light text-white/50 group-hover:text-white transition-colors duration-300">
@@ -88,7 +88,7 @@ const Navbar: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
-              </a>
+              </Link>
             </div>
 
             {/* Mobile Hamburger */}
