@@ -16,7 +16,7 @@ const cormorantGaramond = localFont({
 });
 
 export const metadata: Metadata = {
-    title: "THE STYLIST GENESIS",
+    title: "Genesis Mansilongan",
     description: "Creative styling portfolio.",
 };
 

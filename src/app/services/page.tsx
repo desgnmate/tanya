@@ -137,7 +137,7 @@ export default function ServicesPage() {
 
                     <div className="flex items-end lg:pb-2 lg:justify-end">
                         <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8] max-w-md lg:text-right">
-                            THE STYLIST GENESIS provides a full spectrum of creative solutions for the global fashion and lifestyle industry.
+                            Genesis Mansilongan provides a full spectrum of creative solutions for the global fashion and lifestyle industry.
                             Our services are tailored to each brand's unique narrative, blending cinematic vision with technical precision.
                         </p>
                     </div>

@@ -388,32 +388,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const instagramPosts = [
-  {
-    image: '/projects/vogue-ph/1.jpg',
-    link: 'https://www.instagram.com/p/DSPEO36iXUt/?img_index=1'
-  },
-  {
-    image: '/projects/grief-suffocation/1.jpg',
-    link: 'https://www.instagram.com/p/DRWyILKidwb/?img_index=1'
-  },
-  {
-    image: '/projects/archetype/1.jpg',
-    link: 'https://www.instagram.com/p/DQBFBWhk1Qa/?img_index=1'
-  },
-  {
-    image: '/projects/nova/1.jpg',
-    link: 'https://www.instagram.com/p/DVsdsNaCfIH/?img_index=1'
-  },
-  {
-    image: '/projects/boys/1.jpg',
-    link: 'https://www.instagram.com/p/DUpX8O2iYIh/?img_index=1'
-  },
-  {
-    image: '/projects/project6/1.jpg',
-    link: 'https://www.instagram.com/p/DUhzY0ECUJd/?img_index=1'
-  }
-];
 
 export const stylistPortrait = '/profile/profile.jpg';
 

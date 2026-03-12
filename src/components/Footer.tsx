@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
               href="/"
               className="font-serif text-[#eaeaea] text-base tracking-[0.2em] uppercase font-light hover:text-white transition-colors duration-500"
             >
-              THE STYLIST GENESIS
+              Genesis Mansilongan
             </Link>
             <p className="text-[#9a9a9a] text-xs tracking-[0.15em] uppercase font-sans font-light">
               Fashion Stylist & Creative Director
@@ -76,7 +76,7 @@ const Footer: React.FC = () => {
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-white/[0.05]">
           <p className="text-[#9a9a9a]/60 text-[10px] tracking-[0.2em] uppercase font-sans font-light">
-            &copy; {new Date().getFullYear()} THE STYLIST GENESIS. All rights reserved.
+            &copy; {new Date().getFullYear()} Genesis Mansilongan. All rights reserved.
           </p>
         </div>
       </div>

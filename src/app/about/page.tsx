@@ -46,7 +46,7 @@ export default function AboutPage() {
                         <div className="relative overflow-hidden bg-[#111111] sticky top-32">
                             <Image
                                 src={stylistPortrait}
-                                alt="THE STYLIST GENESIS - Fashion Stylist"
+                                alt="Genesis Mansilongan - Fashion Stylist"
                                 width={800}
                                 height={1200}
                                 onLoad={() => setImageLoaded(true)}
@@ -71,13 +71,13 @@ export default function AboutPage() {
                             About
                         </p>
                         <h1 className="font-serif text-4xl md:text-5xl text-[#eaeaea] font-light tracking-[0.03em] mb-10">
-                            THE STYLIST GENESIS
+                            Genesis Mansilongan
                         </h1>
 
                         {/* Bio */}
                         <div className="space-y-5 mb-16">
                             <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8]">
-                                THE STYLIST GENESIS is a premier fashion styling house dedicated to
+                                Genesis Mansilongan is a premier fashion styling house dedicated to
                                 elevated visual storytelling. Based in the Philippines, Genesis specializes
                                 in high-fashion editorials, commercial styling, and creative direction that
                                 challenges the boundaries of contemporary aesthetic.

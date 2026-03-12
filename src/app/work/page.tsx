@@ -57,7 +57,7 @@ export default function WorkPage() {
                         <button
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
-                            className={`text-xs tracking-[0.2em] uppercase font-sans font-light transition-all duration-500 pb-1 border-b ${activeFilter === filter
+                            className={`text-xs tracking-[0.2em] uppercase font-sans font-light transition-all duration-500 pb-1 border-b whitespace-nowrap ${activeFilter === filter
                                 ? 'text-white border-white/40'
                                 : 'text-[#9a9a9a] border-transparent hover:text-white hover:border-white/20'
                                 }`}

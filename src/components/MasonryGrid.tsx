@@ -22,8 +22,8 @@ const MasonryGrid: React.FC<MasonryGridProps> = ({ projects, onProjectClick }) =
         ))}
       </div>
 
-      {/* Desktop: 5 columns (matching the requested design) */}
-      <div className="hidden lg:grid grid-cols-5 gap-4 px-10 lg:px-16 max-w-[1800px] mx-auto">
+      {/* Desktop: 3 columns (matching the requested 3 image layout) */}
+      <div className="hidden lg:grid grid-cols-3 gap-6 px-10 lg:px-16 max-w-[1800px] mx-auto">
         {projects.map((project, i) => (
           <ProjectCard
             key={project.id}
