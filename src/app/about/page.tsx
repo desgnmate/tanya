@@ -4,11 +4,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { stylistPortrait } from '@/data/projects';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AboutPage() {
     const [isVisible, setIsVisible] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
     const contentRef = useRef<HTMLDivElement>(null);
+    const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -27,12 +29,18 @@ export default function AboutPage() {
         'MMScene', 'Draft Magazine', 'Dazed',
     ];
 
-    const awards = [
-        'Fashion Stylist of the Year — Nominee, 2025',
-        'Vogue Philippines — Featured Stylist, 2025',
-        'Creative Director Recognition — Manila Fashion Week, 2024',
-        'Best Editorial Styling — Southeast Asia Fashion Awards, 2023',
+    const testimonials = [
+        '"Genesis’s eye for detail is unmatched. The creativity brought to our set completely elevated the editorial." — Vogue Editor',
+        '"A true master of silhouette and narrative. Every garment is placed with intention." — Lead Photographer, Prada',
+        '"The balance of avant-garde and timeless elegance is what makes Genesis’s work stand out." — Creative Director, Alix Higgins',
     ];
+
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+        }, 6500);
+        return () => clearInterval(intervalId);
+    }, [testimonials.length]);
 
     return (
         <div className="min-h-screen bg-[#0b0b0b]">
@@ -116,38 +124,38 @@ export default function AboutPage() {
                                 ))}
                             </div>
                         </div>
-
-                        {/* Publications */}
-                        <div className="mb-14">
-                            <h3 className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
-                                Publications
-                            </h3>
-                            <div className="flex flex-wrap gap-x-8 gap-y-3">
-                                {publications.map((pub) => (
-                                    <span
-                                        key={pub}
-                                        className="font-serif text-lg md:text-xl text-[#eaeaea]/80 font-light tracking-[0.02em]"
-                                    >
-                                        {pub}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Awards */}
+                        {/* Testimonials */}
                         <div>
                             <h3 className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
-                                Awards
+                                Testimonials
                             </h3>
-                            <div className="space-y-3">
-                                {awards.map((award) => (
-                                    <p
-                                        key={award}
-                                        className="text-sm text-[#9a9a9a] font-sans font-light leading-relaxed"
+                            <div className="relative h-[120px] md:h-24">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={currentTestimonialIndex}
+                                        initial={{ opacity: 1 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeOut" } }}
+                                        className="absolute top-0 left-0 w-full"
                                     >
-                                        {award}
-                                    </p>
-                                ))}
+                                        <p className="text-lg text-[#9a9a9a] font-sans font-light leading-relaxed italic">
+                                            {testimonials[currentTestimonialIndex].split('').map((char, index) => (
+                                                <motion.span
+                                                    key={`${currentTestimonialIndex}-${index}`}
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: 1 }}
+                                                    transition={{
+                                                        duration: 1,
+                                                        ease: "easeInOut",
+                                                        delay: 0.02 * (index + 1)
+                                                    }}
+                                                >
+                                                    {char}
+                                                </motion.span>
+                                            ))}
+                                        </p>
+                                    </motion.div>
+                                </AnimatePresence>
                             </div>
                         </div>
 

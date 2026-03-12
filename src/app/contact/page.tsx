@@ -125,10 +125,10 @@ export default function ContactPage() {
                                     Email
                                 </h3>
                                 <a
-                                    href="mailto:contact@thestylistgenesis.com"
+                                    href="mailto:g.mansilongan@gmail.com"
                                     className="font-serif text-xl text-[#eaeaea] font-light hover:text-white transition-colors duration-300"
                                 >
-                                    contact@thestylistgenesis.com
+                                    g.mansilongan@gmail.com
                                 </a>
                             </div>
 
@@ -151,16 +151,7 @@ export default function ContactPage() {
                                     Based In
                                 </h3>
                                 <p className="font-serif text-xl text-[#eaeaea] font-light">
-                                    Manila, Philippines
-                                </p>
-                            </div>
-
-                            <div>
-                                <h3 className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-3">
-                                    Availability
-                                </h3>
-                                <p className="text-sm text-[#9a9a9a] font-sans font-light">
-                                    Currently accepting projects for Q2 2026
+                                    Sydney, Australia and Manila, Philippines
                                 </p>
                             </div>
                         </div>

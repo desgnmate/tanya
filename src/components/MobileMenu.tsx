@@ -81,10 +81,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
             Instagram
           </a>
           <a
-            href="mailto:hello@ariavoss.com"
+            href="https://www.instagram.com/the.stylistgenesis/"
             className="text-xs tracking-[0.25em] uppercase text-[#9a9a9a] hover:text-white transition-colors duration-300 font-sans font-light"
           >
-            hello@ariavoss.com
+            @the.stylistgenesis
           </a>
         </div>
       </div>

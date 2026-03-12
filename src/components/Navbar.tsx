@@ -77,7 +77,7 @@ const Navbar: React.FC = () => {
               
               {/* CTA */}
               <a 
-                href="mailto:contact@thestylistgenesis.com"
+                href="mailto:g.mansilongan@gmail.com"
                 className="group flex items-center gap-3"
               >
                 <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light text-white/50 group-hover:text-white transition-colors duration-300">
