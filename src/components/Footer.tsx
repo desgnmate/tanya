@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
               Instagram
             </a>
             <a
-              href="mailto:hello@ariavoss.com"
+              href="mailto:contact@thestylistgenesis.com"
               className="text-xs tracking-[0.2em] uppercase text-[#9a9a9a] hover:text-white transition-colors duration-300 font-sans font-light"
             >
               Email
@@ -52,7 +52,7 @@ const Footer: React.FC = () => {
               href="/about"
               className="text-xs tracking-[0.2em] uppercase text-[#9a9a9a] hover:text-white transition-colors duration-300 font-sans font-light"
             >
-              About
+              Info
             </Link>
             <Link
               href="/contact"

@@ -17,13 +17,14 @@ export default function AboutPage() {
     }, []);
 
     const clients = [
-        'Vogue', 'Harper\'s Bazaar', 'Nike', 'Adidas', 'Zara',
-        'Dior', 'Gucci', 'Elle', 'W Magazine', 'i-D',
+        'Vogue Philippines', 'Prada', 'Calvin Klein', 'Kap Collective',
+        'Alix Higgins', 'IMG Models', 'Chadwick Models', 'CMA Models Milano',
+        'Joseph and James', 'In Lieu', 'Draft Magazine',
     ];
 
     const publications = [
-        'Vogue Italia', 'Dazed Magazine', 'AnOther Magazine',
-        'The Gentlewoman', 'Numéro', 'CR Fashion Book',
+        'Vogue Philippines', 'Mindly Journal', 'Rollup Magazine',
+        'MMScene', 'Draft Magazine', 'Dazed',
     ];
 
     const awards = [

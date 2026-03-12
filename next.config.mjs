@@ -14,10 +14,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // ESLint also handles its own errors
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
 };
 
 export default nextConfig;
