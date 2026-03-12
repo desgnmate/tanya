@@ -389,7 +389,7 @@ export const projects: Project[] = [
 ];
 
 
-export const stylistPortrait = '/profile/profile.jpg';
+export const stylistPortrait = '/profile/genesis-about.jpg';
 
 export function getProjectById(id: string): Project | undefined {
   return projects.find(p => p.id === id);

@@ -50,7 +50,7 @@ export default function HomePage() {
     return (
         <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea]">
             {/* Selection Header */}
-            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto mb-8 pb-4 border-b border-white/[0.06]">
+            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto mb-8 pb-4">
                 <div className="flex flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-3 shrink-0">
                         <span className="w-1 h-1 bg-white/40 rounded-full" />
