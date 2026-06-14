@@ -1,13 +1,14 @@
 {
-  "name": "the-stylist-genesis",
+  "name": "tanya-ewen-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "build": "node node_modules/next/dist/bin/next build",
     "dev": "next dev",
-    "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "vercel-build": "next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

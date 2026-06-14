@@ -55,12 +55,12 @@ export default function ProjectPage() {
 
     if (!project) {
         return (
-            <div className="min-h-screen bg-[#0b0b0b] flex items-center justify-center">
+            <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="font-serif text-3xl text-[#eaeaea] font-light mb-4">Project Not Found</h1>
+                    <h1 className="font-serif text-3xl text-foreground font-light mb-4">Project Not Found</h1>
                     <Link
                         href="/work"
-                        className="text-xs tracking-[0.2em] uppercase text-[#9a9a9a] hover:text-white font-sans font-light transition-colors duration-300"
+                        className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light transition-colors duration-300"
                     >
                         Back to Work
                     </Link>
@@ -75,12 +75,12 @@ export default function ProjectPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0b0b0b]">
+        <div className="min-h-screen bg-background">
             {/* Back Button */}
             <div className="fixed top-28 left-6 md:left-10 lg:left-16 z-30">
                 <button
                     onClick={() => router.push('/work')}
-                    className="flex items-center gap-2 text-[#9a9a9a] hover:text-white transition-colors duration-300 group"
+                    className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 group"
                 >
                     <ArrowLeft size={16} strokeWidth={1} className="transition-transform duration-300 group-hover:-translate-x-1" />
                     <span className="text-xs tracking-[0.2em] uppercase font-sans font-light">Back</span>
@@ -94,14 +94,14 @@ export default function ProjectPage() {
             >
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                     <div>
-                        <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-4">
+                        <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-4">
                             {project.category}
                         </p>
-                        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#eaeaea] font-light tracking-[0.03em]">
+                        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground font-light tracking-[0.03em]">
                             {project.title}
                         </h1>
                     </div>
-                    <div className="flex items-center gap-8 text-[#9a9a9a]">
+                    <div className="flex items-center gap-8 text-muted-foreground">
                         <span className="text-[11px] tracking-[0.2em] uppercase font-sans font-light">
                             {project.year}
                         </span>
@@ -112,14 +112,14 @@ export default function ProjectPage() {
                 </div>
 
                 {/* Description */}
-                <p className="mt-8 md:mt-10 text-[#9a9a9a] text-sm md:text-base font-sans font-light leading-relaxed max-w-2xl">
+                <p className="mt-8 md:mt-10 text-muted-foreground text-sm md:text-base font-sans font-light leading-relaxed max-w-2xl">
                     {project.description}
                 </p>
             </div>
 
             {/* Divider */}
             <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-                <div className="border-t border-white/[0.08]" />
+                <div className="border-t border-foreground/[0.08]" />
             </div>
 
             {/* Vertical Editorial Gallery */}
@@ -134,7 +134,7 @@ export default function ProjectPage() {
                             style={{ transitionDelay: `${i * 150}ms` }}
                             onClick={() => openLightbox(i)}
                         >
-                            <div className="relative overflow-hidden bg-[#111111]">
+                            <div className="relative overflow-hidden bg-card">
                                 {visibleImages.has(i) && (
                                     <div className="aspect-[3/4] relative">
                                         <Image
@@ -149,7 +149,7 @@ export default function ProjectPage() {
                                     </div>
                                 )}
                                 {!loadedImages.has(i) && (
-                                    <div className="aspect-[3/4] bg-[#111111] animate-pulse" />
+                                    <div className="aspect-[3/4] bg-card animate-pulse" />
                                 )}
 
                                 {/* Expand icon on hover */}
@@ -163,7 +163,7 @@ export default function ProjectPage() {
             </div>
 
             {/* Project Navigation */}
-            <div className="border-t border-white/[0.08]">
+            <div className="border-t border-foreground/[0.08]">
                 <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 py-16 md:py-20">
                     <div className="flex items-center justify-between">
                         {/* Prev */}
@@ -172,12 +172,12 @@ export default function ProjectPage() {
                                 href={`/project/${adjacent.prev.id}`}
                                 className="flex items-center gap-3 group"
                             >
-                                <ChevronLeft size={16} strokeWidth={1} className="text-[#9a9a9a] group-hover:text-white transition-all duration-300 group-hover:-translate-x-1" />
+                                <ChevronLeft size={16} strokeWidth={1} className="text-muted-foreground group-hover:text-foreground transition-all duration-300 group-hover:-translate-x-1" />
                                 <div>
-                                    <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-1">
+                                    <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-1">
                                         Previous
                                     </p>
-                                    <p className="font-serif text-lg text-[#eaeaea] font-light group-hover:text-white transition-colors duration-300">
+                                    <p className="font-serif text-lg text-foreground font-light group-hover:text-foreground transition-colors duration-300">
                                         {adjacent.prev.title}
                                     </p>
                                 </div>
@@ -189,7 +189,7 @@ export default function ProjectPage() {
                         {/* Return to gallery */}
                         <Link
                             href="/work"
-                            className="hidden md:block text-xs tracking-[0.2em] uppercase text-[#9a9a9a] hover:text-white font-sans font-light transition-colors duration-300"
+                            className="hidden md:block text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light transition-colors duration-300"
                         >
                             All Work
                         </Link>
@@ -201,14 +201,14 @@ export default function ProjectPage() {
                                 className="flex items-center gap-3 group text-right"
                             >
                                 <div>
-                                    <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-1">
+                                    <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-1">
                                         Next
                                     </p>
-                                    <p className="font-serif text-lg text-[#eaeaea] font-light group-hover:text-white transition-colors duration-300">
+                                    <p className="font-serif text-lg text-foreground font-light group-hover:text-foreground transition-colors duration-300">
                                         {adjacent.next.title}
                                     </p>
                                 </div>
-                                <ChevronRight size={16} strokeWidth={1} className="text-[#9a9a9a] group-hover:text-white transition-all duration-300 group-hover:translate-x-1" />
+                                <ChevronRight size={16} strokeWidth={1} className="text-muted-foreground group-hover:text-foreground transition-all duration-300 group-hover:translate-x-1" />
                             </Link>
                         ) : (
                             <div />

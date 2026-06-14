@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Outfit, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import LoadingScreen from "@/components/LoadingScreen";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
-
-const cormorantGaramond = localFont({
-    src: "../../font/Cormorant_Garamond/CormorantGaramond-SemiBold.ttf",
-    variable: "--font-cormorant",
+const outfit = Outfit({ 
+    subsets: ["latin"], 
+    variable: "--font-outfit",
+    weight: ["300", "400", "500", "600"]
 });
 
+const playfair = Playfair_Display({ 
+    subsets: ["latin"], 
+    variable: "--font-playfair",
+    weight: ["400", "500", "600", "700"]
+});
+
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+
 export const metadata: Metadata = {
-    title: "Genesis Mansilongan",
-    description: "Creative styling portfolio.",
+    title: "Tanya Ewen",
+    description: "Photography and visual storytelling portfolio.",
+    icons: {
+        icon: '/favicon.png',
+    },
 };
 
 export default function RootLayout({
@@ -27,10 +36,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className={`${inter.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable} font-sans`} suppressHydrationWarning>
+            <body className={`${outfit.variable} ${playfair.variable} ${jetbrainsMono.variable} font-sans`} suppressHydrationWarning>
+                <LoadingScreen />
                 <Providers>
                     <SmoothScroll>
-                        <div className="min-h-screen bg-[#0b0b0b] text-[#eaeaea] selection:bg-white/20">
+                        <div className="min-h-screen bg-background text-foreground">
                             <Navbar />
                             <main>{children}</main>
                             <Footer />

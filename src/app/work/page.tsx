@@ -5,9 +5,12 @@ import MasonryGrid from '@/components/MasonryGrid';
 import { projects, categories, type Category, type Project } from '@/data/projects';
 import ProjectModal from '@/components/ProjectModal';
 
+const workCategories = categories.filter(c => c !== 'Fur project');
+const workProjects = projects.filter(p => p.category !== 'Fur project' && p.id !== 'portraits-womanhood');
+
 export default function WorkPage() {
     const [activeFilter, setActiveFilter] = useState<'All' | Category>('All');
-    const [filteredProjects, setFilteredProjects] = useState(projects);
+    const [filteredProjects, setFilteredProjects] = useState(workProjects);
     const [isHeaderVisible, setIsHeaderVisible] = useState(false);
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,13 +22,13 @@ export default function WorkPage() {
 
     useEffect(() => {
         if (activeFilter === 'All') {
-            setFilteredProjects(projects);
+            setFilteredProjects(workProjects);
         } else {
-            setFilteredProjects(projects.filter(p => p.category === activeFilter));
+            setFilteredProjects(workProjects.filter(p => p.category === activeFilter));
         }
     }, [activeFilter]);
 
-    const filters: ('All' | Category)[] = ['All', ...categories];
+    const filters: ('All' | Category)[] = ['All', ...workCategories];
 
     const handleProjectClick = (project: Project) => {
         setSelectedProject(project);
@@ -33,21 +36,21 @@ export default function WorkPage() {
     };
 
     const handleProjectChange = (projectId: string) => {
-        const nextProject = projects.find(p => p.id === projectId);
+        const nextProject = workProjects.find(p => p.id === projectId);
         if (nextProject) {
             setSelectedProject(nextProject);
         }
     };
 
     return (
-        <div className="min-h-screen bg-[#0b0b0b]">
+        <div className="min-h-screen bg-background">
             {/* Header */}
             <div
                 ref={headerRef}
                 className={`pt-28 md:pt-36 pb-12 md:pb-16 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto transition-all duration-1000 ${isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                     }`}
             >
-                <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#eaeaea] font-light tracking-[0.05em] mb-10 md:mb-14">
+                <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground font-medium tracking-[0.05em] mb-10 md:mb-14">
                     Work
                 </h1>
 
@@ -57,9 +60,9 @@ export default function WorkPage() {
                         <button
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
-                            className={`text-xs tracking-[0.2em] uppercase font-sans font-light transition-all duration-500 pb-1 border-b whitespace-nowrap ${activeFilter === filter
-                                ? 'text-white border-white/40'
-                                : 'text-[#9a9a9a] border-transparent hover:text-white hover:border-white/20'
+                            className={`text-[11px] tracking-[0.2em] uppercase font-sans font-medium transition-all duration-500 pb-1 border-b whitespace-nowrap ${activeFilter === filter
+                                ? 'text-foreground border-foreground'
+                                : 'text-foreground/60 border-transparent hover:text-foreground hover:border-foreground/20'
                                 }`}
                         >
                             {filter}
@@ -77,7 +80,7 @@ export default function WorkPage() {
             {selectedProject && (
                 <ProjectModal
                     project={selectedProject}
-                    allProjects={projects}
+                    allProjects={workProjects}
                     isOpen={isModalOpen}
                     onClose={() => setIsModalOpen(false)}
                     onProjectChange={handleProjectChange}
@@ -86,7 +89,7 @@ export default function WorkPage() {
 
             {/* Results Count */}
             <div className="text-center pb-16">
-                <p className="text-[11px] tracking-[0.2em] uppercase text-[#9a9a9a]/50 font-sans font-light">
+                <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground/50 font-sans font-light">
                     {filteredProjects.length} {filteredProjects.length === 1 ? 'Project' : 'Projects'}
                 </p>
             </div>

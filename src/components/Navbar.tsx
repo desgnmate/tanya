@@ -8,8 +8,10 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'work' },
+  { href: '/fur-heart', label: 'fur heart' },
   { href: '/services', label: 'services' },
   { href: '/about', label: 'info' },
+  { href: '/blog', label: 'journal' },
 ];
 
 const Navbar: React.FC = () => {
@@ -29,13 +31,17 @@ const Navbar: React.FC = () => {
     setMobileOpen(false);
   }, [pathname]);
 
+  if (pathname?.startsWith('/fur-heart/') && pathname !== '/fur-heart') {
+    return null;
+  }
+
   return (
     <>
       <nav
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out",
           scrolled
-            ? 'bg-[#0b0b0b]/95 border-b border-white/[0.08] shadow-2xl shadow-black/20'
+            ? 'bg-background/95 border-b border-foreground/[0.08] shadow-2xl shadow-foreground/5'
             : 'bg-transparent'
         )}
       >
@@ -44,8 +50,8 @@ const Navbar: React.FC = () => {
             {/* Logo */}
             <Link href="/" className="group flex items-center gap-3">
 
-              <span className="font-serif text-[#eaeaea] text-lg md:text-xl tracking-[0.15em] font-light uppercase">
-                Genesis Mansilongan
+              <span className="font-serif text-foreground text-lg md:text-xl tracking-[0.15em] font-medium uppercase">
+                Tanya Ewen
               </span>
             </Link>
 
@@ -59,34 +65,25 @@ const Navbar: React.FC = () => {
                     className="relative group"
                   >
                     <span className={cn(
-                      "text-[11px] tracking-[0.25em] uppercase font-sans font-light transition-all duration-300",
-                      pathname === link.href ? "text-white" : "text-white/50 hover:text-white"
+                      "text-[12px] tracking-[0.25em] uppercase font-sans font-medium transition-all duration-300",
+                      pathname === link.href ? "text-foreground" : "text-foreground/70 hover:text-foreground"
                     )}>
                       {link.label}
                     </span>
                     <span className={cn(
-                      "absolute -bottom-1 left-0 h-[1px] bg-white/60 transition-all duration-300",
+                      "absolute -bottom-1 left-0 h-[1px] bg-foreground/60 transition-all duration-300",
                       pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
                     )} />
                   </Link>
                 ))}
               </div>
 
-              {/* Divider */}
-              <div className="w-px h-5 bg-white/10" />
-
-              {/* CTA */}
               <Link
                 href="/contact"
-                className="group flex items-center gap-3"
+                className="px-8 py-3 bg-foreground text-background hover:bg-foreground/80 transition-all duration-500 rounded-none"
               >
-                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light text-white/50 group-hover:text-white transition-colors duration-300">
-                  Get in touch
-                </span>
-                <span className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/60 group-hover:bg-white/5 transition-all duration-300">
-                  <svg className="w-2.5 h-2.5 text-white/50 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-bold">
+                  Let's Work
                 </span>
               </Link>
             </div>
@@ -97,9 +94,9 @@ const Navbar: React.FC = () => {
               className="md:hidden flex flex-col gap-[6px] p-2 group"
               aria-label="Open menu"
             >
-              <span className="w-6 h-[1.5px] transition-all duration-300 bg-white/60 group-hover:bg-white" />
-              <span className="w-6 h-[1.5px] transition-all duration-300 bg-white/40 group-hover:bg-white" />
-              <span className="w-4 h-[1.5px] transition-all duration-300 bg-white/20 group-hover:bg-white ml-auto" />
+              <span className="w-6 h-[1.5px] transition-all duration-300 bg-foreground/60 group-hover:bg-foreground" />
+              <span className="w-6 h-[1.5px] transition-all duration-300 bg-foreground/40 group-hover:bg-foreground" />
+              <span className="w-4 h-[1.5px] transition-all duration-300 bg-foreground/20 group-hover:bg-foreground ml-auto" />
             </button>
           </div>
         </div>

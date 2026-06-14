@@ -1,4 +1,4 @@
-export type Category = 'Editorial' | 'Campaign' | 'Creative Direction' | 'Ecommerce' | 'Runway' | 'Event Dressing';
+export type Category = 'Personal Branding/ Headshots' | 'Lifestyle' | 'Content Creating' | 'Families' | 'Food' | 'Fur project';
 
 export interface ProjectImage {
   url: string;
@@ -18,378 +18,1803 @@ export interface Project {
 }
 
 export const categories: Category[] = [
-  'Creative Direction',
-  'Ecommerce',
-  'Campaign',
-  'Editorial',
-  'Runway',
-  'Event Dressing'
+  'Personal Branding/ Headshots',
+  'Lifestyle',
+  'Content Creating',
+  'Families',
+  'Food',
+  'Fur project'
 ];
 
 export const projects: Project[] = [
   {
-    id: 'vogue-ph',
-    title: 'VOGUE PH',
-    category: 'Creative Direction',
-    year: '2025',
-    description: 'A dream come true - fashion assistant for @voguephilippines. Exploring the interaction of Americana (the suit) with Filipiniana. Utmost gratitude to the Vogue team for the cross-continental coordination.',
-    thumbnail: '/projects/vogue-ph/1.jpg',
-    images: [
-      { url: '/projects/vogue-ph/1.jpg', alt: 'VOGUE PH 1' },
-      { url: '/projects/vogue-ph/2.jpg', alt: 'VOGUE PH 2' },
-      { url: '/projects/vogue-ph/3.jpg', alt: 'VOGUE PH 3' },
-      { url: '/projects/vogue-ph/4.jpg', alt: 'VOGUE PH 4' },
-      { url: '/projects/vogue-ph/5.jpg', alt: 'VOGUE PH 5' },
-      { url: '/projects/vogue-ph/6.jpg', alt: 'VOGUE PH 6' },
-      { url: '/projects/vogue-ph/7.jpg', alt: 'VOGUE PH 7' },
-      { url: '/projects/vogue-ph/8.jpg', alt: 'VOGUE PH 8' },
+    "id": "personal-branding-branding-4",
+    "title": "Branding 4",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 4.",
+    "thumbnail": "/projects/personal-branding/branding-4/0T0A0349EDIT.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A0349EDIT.jpg",
+        "alt": "0T0A0349Edit"
+      },
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A0419EDIT.jpg",
+        "alt": "0T0A0419Edit"
+      },
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A0555-3.jpg",
+        "alt": "0T0A0555 3"
+      },
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A0582EDIT-3.jpg",
+        "alt": "0T0A0582Edit 3"
+      },
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A2228-3.jpg",
+        "alt": "0T0A2228 3"
+      },
+      {
+        "url": "/projects/personal-branding/branding-4/0T0A9540-3.jpg",
+        "alt": "0T0A9540 3"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'grief-suffocation',
-    title: 'GRIEF | SUFFOCATION',
-    category: 'Editorial',
-    year: '2025',
-    description: 'A conceptual editorial exploring the themes of grief and suffocation. Shot at Coco\'s Garden Manila, this series features avant-garde styling with pieces from Amihan Aquilizan, Carl Jan Cruz, and more.',
-    thumbnail: '/projects/grief-suffocation/1.jpg',
-    images: [
-      { url: '/projects/grief-suffocation/1.jpg', alt: 'GRIEF | SUFFOCATION 1' },
-      { url: '/projects/grief-suffocation/2.jpg', alt: 'GRIEF | SUFFOCATION 2' },
-      { url: '/projects/grief-suffocation/3.jpg', alt: 'GRIEF | SUFFOCATION 3' },
-      { url: '/projects/grief-suffocation/4.jpg', alt: 'GRIEF | SUFFOCATION 4' },
-      { url: '/projects/grief-suffocation/5.jpg', alt: 'GRIEF | SUFFOCATION 5' },
-      { url: '/projects/grief-suffocation/6.jpg', alt: 'GRIEF | SUFFOCATION 6' },
+    "id": "personal-branding-branding-5",
+    "title": "Lili Fulwood",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 5.",
+    "thumbnail": "/projects/personal-branding/branding-5/DSCF3752-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3752-2.jpg",
+        "alt": "Dscf3752 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3772-2.jpg",
+        "alt": "Dscf3772 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3773-2.jpg",
+        "alt": "Dscf3773 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3776-2.jpg",
+        "alt": "Dscf3776 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3797-2.jpg",
+        "alt": "Dscf3797 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3814-2.jpg",
+        "alt": "Dscf3814 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3824-2.jpg",
+        "alt": "Dscf3824 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3830-2.jpg",
+        "alt": "Dscf3830 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3835-2.jpg",
+        "alt": "Dscf3835 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3853-2.jpg",
+        "alt": "Dscf3853 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3867-2.jpg",
+        "alt": "Dscf3867 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3872-2.jpg",
+        "alt": "Dscf3872 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3890-2.jpg",
+        "alt": "Dscf3890 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-5/DSCF3898-2.jpg",
+        "alt": "Dscf3898 2"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'archetype',
-    title: 'ARCHETYPE',
-    category: 'Runway',
-    year: '2025',
-    description: 'In threads of stories, archetypes weave, A rebel’s edge, a dreamer’s sleeve. Bold and soft, they dance and play, Fashion whispers, night and day. Identity in every seam.',
-    thumbnail: '/projects/archetype/1.jpg',
-    images: [
-      { url: '/projects/archetype/1.jpg', alt: 'ARCHETYPE 1' },
-      { url: '/projects/archetype/2.jpg', alt: 'ARCHETYPE 2' },
-      { url: '/projects/archetype/3.jpg', alt: 'ARCHETYPE 3' },
-      { url: '/projects/archetype/4.jpg', alt: 'ARCHETYPE 4' },
-      { url: '/projects/archetype/5.jpg', alt: 'ARCHETYPE 5' },
-      { url: '/projects/archetype/6.jpg', alt: 'ARCHETYPE 6' },
+    "id": "personal-branding-branding-6",
+    "title": "Branding 6",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 6.",
+    "thumbnail": "/projects/personal-branding/branding-6/0T0A4438.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A4438.jpg",
+        "alt": "0T0A4438"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A4440.jpg",
+        "alt": "0T0A4440"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A4452t.jpg",
+        "alt": "0T0A4452T"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A4489.jpg",
+        "alt": "0T0A4489"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A5123.jpg",
+        "alt": "0T0A5123"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A5124.jpg",
+        "alt": "0T0A5124"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A5138.jpg",
+        "alt": "0T0A5138"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A5148.jpg",
+        "alt": "0T0A5148"
+      },
+      {
+        "url": "/projects/personal-branding/branding-6/0T0A5155.jpg",
+        "alt": "0T0A5155"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'nova',
-    title: 'NOVA',
-    category: 'Ecommerce',
-    year: '2025',
-    description: 'A deep-dive into the heydays of Studio 54. Personal work exploring look inspirations from the iconic disco era, featuring @endemannmenswear and Purple 22 vintage.',
-    thumbnail: '/projects/nova/1.jpg',
-    images: [
-      { url: '/projects/nova/1.jpg', alt: 'NOVA 1' },
-      { url: '/projects/nova/2.jpg', alt: 'NOVA 2' },
-      { url: '/projects/nova/3.jpg', alt: 'NOVA 3' },
+    "id": "personal-branding-branding-7",
+    "title": "Toni Duka",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 7.",
+    "thumbnail": "/projects/personal-branding/branding-7/0T0A6002-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6002-2.jpg",
+        "alt": "0T0A6002 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6556-2.jpg",
+        "alt": "0T0A6556 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6557-2.jpg",
+        "alt": "0T0A6557 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6672_2-2.jpg",
+        "alt": "0T0A6672 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6728-2.jpg",
+        "alt": "0T0A6728 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6785-2.jpg",
+        "alt": "0T0A6785 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6809-2.jpg",
+        "alt": "0T0A6809 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6810-2.jpg",
+        "alt": "0T0A6810 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6835-2.jpg",
+        "alt": "0T0A6835 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-7/0T0A6853-2.jpg",
+        "alt": "0T0A6853 2"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'boys-draft',
-    title: 'BOYS | DRAFT MAGAZINE',
-    category: 'Event Dressing',
-    year: '2026',
-    description: 'A joyful exploration of wonder, "teenage dreams", and growing up. Creative Direction and Photography @boyshootsworld. Styling @the.stylistgenesis for Draft Magazine.',
-    thumbnail: '/projects/boys/1.jpg',
-    images: [
-      { url: '/projects/boys/1.jpg', alt: 'BOYS | DRAFT MAGAZINE 1' },
-      { url: '/projects/boys/2.jpg', alt: 'BOYS | DRAFT MAGAZINE 2' },
-      { url: '/projects/boys/3.jpg', alt: 'BOYS | DRAFT MAGAZINE 3' },
-      { url: '/projects/boys/4.jpg', alt: 'BOYS | DRAFT MAGAZINE 4' },
-      { url: '/projects/boys/5.jpg', alt: 'BOYS | DRAFT MAGAZINE 5' },
-      { url: '/projects/boys/6.jpg', alt: 'BOYS | DRAFT MAGAZINE 6' },
-      { url: '/projects/boys/7.jpg', alt: 'BOYS | DRAFT MAGAZINE 7' },
+    "id": "personal-branding-branding-8",
+    "title": "Ashley Jade Weddings",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 8.",
+    "thumbnail": "/projects/personal-branding/branding-8/0T0A6896-2-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A6896-2-2.jpg",
+        "alt": "0T0A6896 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A6933-2-2.jpg",
+        "alt": "0T0A6933 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A6936-3-2.jpg",
+        "alt": "0T0A6936 3 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A6994-2-2.jpg",
+        "alt": "0T0A6994 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A7080-3-2.jpg",
+        "alt": "0T0A7080 3 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A7098-3-2.jpg",
+        "alt": "0T0A7098 3 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A7233_2-2.jpg",
+        "alt": "0T0A7233 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A7257-3-2.jpg",
+        "alt": "0T0A7257 3 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-8/0T0A7286-3-2.jpg",
+        "alt": "0T0A7286 3 2"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'boys-editorial',
-    title: 'BOYS | EDITORIAL',
-    category: 'Editorial',
-    year: '2026',
-    description: 'Further explorations of "BOYS". An editorial series focusing on youthful energy and avant-garde styling.',
-    thumbnail: '/projects/project6/1.jpg',
-    images: [
-      { url: '/projects/project6/1.jpg', alt: 'BOYS | EDITORIAL 1' },
-      { url: '/projects/project6/2.jpg', alt: 'BOYS | EDITORIAL 2' },
-      { url: '/projects/project6/3.jpg', alt: 'BOYS | EDITORIAL 3' },
-      { url: '/projects/project6/4.jpg', alt: 'BOYS | EDITORIAL 4' },
+    "id": "personal-branding-branding-9",
+    "title": "Branding 9",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding 9.",
+    "thumbnail": "/projects/personal-branding/branding-9/0T0A8917-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-9/0T0A8917-2.jpg",
+        "alt": "0T0A8917 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/0T0A8961-2.jpg",
+        "alt": "0T0A8961 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/0T0A9138-2.jpg",
+        "alt": "0T0A9138 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/0T0A9241-2.jpg",
+        "alt": "0T0A9241 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/DSCF6113-2.jpg",
+        "alt": "Dscf6113 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/DSCF6206-2.jpg",
+        "alt": "Dscf6206 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/DSCF6221-2.jpg",
+        "alt": "Dscf6221 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/DSCF6314-2.jpg",
+        "alt": "Dscf6314 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-9/DSCF6338-2.jpg",
+        "alt": "Dscf6338 2"
+      }
     ],
-    featured: true,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'grief-outtakes',
-    title: 'OUTTAKES FROM "GRIEF"',
-    category: 'Editorial',
-    year: '2026',
-    description: 'Shot on location at Coco\'s Garden, Manila. Raw outtakes and behind-the-scenes moments from the "GRIEF" editorial series.',
-    thumbnail: '/projects/project7/1.jpg',
-    images: [
-      { url: '/projects/project7/1.jpg', alt: 'GRIEF OUTTAKES 1' },
-      { url: '/projects/project7/2.jpg', alt: 'GRIEF OUTTAKES 2' },
-      { url: '/projects/project7/3.jpg', alt: 'GRIEF OUTTAKES 3' },
-      { url: '/projects/project7/4.jpg', alt: 'GRIEF OUTTAKES 4' },
-      { url: '/projects/project7/5.jpg', alt: 'GRIEF OUTTAKES 5' },
+    "id": "personal-branding-branding-file-1",
+    "title": "Sally Stower",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding File 1.",
+    "thumbnail": "/projects/personal-branding/branding-file-1/0T0A3610-2-2-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A3610-2-2-2.jpg",
+        "alt": "0T0A3610 2 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A3879-2-2-2.jpg",
+        "alt": "0T0A3879 2 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A4060-2-2-2.jpg",
+        "alt": "0T0A4060 2 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A4244-2-2-2.jpg",
+        "alt": "0T0A4244 2 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A4327-3-2-2-2.jpg",
+        "alt": "0T0A4327 3 2 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-1/0T0A4715-3.jpg",
+        "alt": "0T0A4715 3"
+      }
     ],
-    featured: false,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'archetype-outtakes',
-    title: 'OUTTAKES FOR "ARCHETYPE"',
-    category: 'Editorial',
-    year: '2026',
-    description: 'Outtakes for "archetype" @mindly.journal. Exploring characters and storytelling through fashion.',
-    thumbnail: '/projects/project8/1.jpg',
-    images: [
-      { url: '/projects/project8/1.jpg', alt: 'ARCHETYPE OUTTAKES 1' },
-      { url: '/projects/project8/2.jpg', alt: 'ARCHETYPE OUTTAKES 2' },
-      { url: '/projects/project8/3.jpg', alt: 'ARCHETYPE OUTTAKES 3' },
+    "id": "personal-branding-branding-file-2",
+    "title": "Dan Haberfield",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding File 2.",
+    "thumbnail": "/projects/personal-branding/branding-file-2/0T0A3265-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-file-2/0T0A3265-2.jpg",
+        "alt": "0T0A3265 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-2/0T0A3340-3.jpg",
+        "alt": "0T0A3340 3"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-2/0T0A3647-3.jpg",
+        "alt": "0T0A3647 3"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-2/0T0A3706-4.jpg",
+        "alt": "0T0A3706 4"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-2/0T0A3743-4.jpg",
+        "alt": "0T0A3743 4"
+      }
     ],
-    featured: false,
-    gridSpan: 'small',
+    "featured": true
   },
   {
-    id: 'grief-acceptance',
-    title: 'GRIEF | ACCEPTANCE',
-    category: 'Editorial',
-    year: '2025',
-    description: 'Blurred memories yet so familiar, every presence stitched by thread, layers of garments, a part of me now. Shot on location at Coco\'s Garden, Manila.',
-    thumbnail: '/projects/project9/1.jpg',
-    images: [
-      { url: '/projects/project9/1.jpg', alt: 'GRIEF ACCEPTANCE 1' },
-      { url: '/projects/project9/2.jpg', alt: 'GRIEF ACCEPTANCE 2' },
-      { url: '/projects/project9/3.jpg', alt: 'GRIEF ACCEPTANCE 3' },
-      { url: '/projects/project9/4.jpg', alt: 'GRIEF ACCEPTANCE 4' },
-      { url: '/projects/project9/5.jpg', alt: 'GRIEF ACCEPTANCE 5' },
-      { url: '/projects/project9/6.jpg', alt: 'GRIEF ACCEPTANCE 6' },
+    "id": "personal-branding-branding-file-3",
+    "title": "Branding File 3",
+    "category": "Personal Branding/ Headshots",
+    "year": "2024",
+    "description": "A professional personal branding and headshot session: Branding File 3.",
+    "thumbnail": "/projects/personal-branding/branding-file-3/0T0A9082-2-2.jpg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding-file-3/0T0A9082-2-2.jpg",
+        "alt": "0T0A9082 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-3/0T0A9169-4.jpg",
+        "alt": "0T0A9169 4"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-3/0T0A9216-3-2.jpg",
+        "alt": "0T0A9216 3 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-3/0T0A9644-2-2.jpg",
+        "alt": "0T0A9644 2 2"
+      },
+      {
+        "url": "/projects/personal-branding/branding-file-3/0T0A9845-2-4.jpg",
+        "alt": "0T0A9845 2 4"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'grief-longing',
-    title: 'GRIEF | LONGING',
-    category: 'Editorial',
-    year: '2025',
-    description: 'A profound look into the state of longing within the "GRIEF" narrative. Shot at Coco\'s Garden Manila, featuring experimental silhouettes such as the Carl Jan Cruz Kurtina Gown, L\'Eblemoria Modular Basahan Dress, and pieces from Amihan Aquilizan.',
-    thumbnail: '/projects/project10/1.jpg',
-    images: [
-      { url: '/projects/project10/1.jpg', alt: 'GRIEF | LONGING 1' },
-      { url: '/projects/project10/2.jpg', alt: 'GRIEF | LONGING 2' },
-      { url: '/projects/project10/3.jpg', alt: 'GRIEF | LONGING 3' },
-      { url: '/projects/project10/4.jpg', alt: 'GRIEF | LONGING 4' },
-      { url: '/projects/project10/5.jpg', alt: 'GRIEF | LONGING 5' },
+    "id": "lifestyle-1950_s-shoot",
+    "title": "1950s Shoot",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: 1950s Shoot.",
+    "thumbnail": "/projects/lifestyle/1950_s-shoot/_TO19155.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19155.jpg",
+        "alt": " To19155"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19181.jpg",
+        "alt": " To19181"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19193.jpg",
+        "alt": " To19193"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19200.jpg",
+        "alt": " To19200"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19231.jpg",
+        "alt": " To19231"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19274.jpg",
+        "alt": " To19274"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19281.jpg",
+        "alt": " To19281"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19329.jpg",
+        "alt": " To19329"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19572.jpg",
+        "alt": " To19572"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19629.jpg",
+        "alt": " To19629"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19639.jpg",
+        "alt": " To19639"
+      },
+      {
+        "url": "/projects/lifestyle/1950_s-shoot/_TO19762.jpg",
+        "alt": " To19762"
+      }
     ],
-    featured: false,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'disorder-red',
-    title: 'DISORDER ~ PT.1 ~ RED',
-    category: 'Campaign',
-    year: '2025',
-    description: '"Ecstasy meets agony meets ecstasy again." A vivid, red-drenched exploration of identity and the self-discarded. Dreaming of shapes, colours, and textures to marry minds and freely explore unwoven paths together. Is an identity born, formed, found, cherrypicked, discarded, loved, loathed? Which one; who knows.',
-    thumbnail: '/projects/project11/1.jpg',
-    images: [
-      { url: '/projects/project11/1.jpg', alt: 'DISORDER ~ PT.1 ~ RED 1' },
-      { url: '/projects/project11/2.jpg', alt: 'DISORDER ~ PT.1 ~ RED 2' },
-      { url: '/projects/project11/3.jpg', alt: 'DISORDER ~ PT.1 ~ RED 3' },
-      { url: '/projects/project11/4.jpg', alt: 'DISORDER ~ PT.1 ~ RED 4' },
+    "id": "lifestyle-lifestyle-1",
+    "title": "Shoot for Lanamara",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: Lifestyle 1.",
+    "thumbnail": "/projects/lifestyle/lifestyle-1/0T0A2581.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2581.jpg",
+        "alt": "0T0A2581"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2626.jpg",
+        "alt": "0T0A2626"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2723.jpg",
+        "alt": "0T0A2723"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2748.jpg",
+        "alt": "0T0A2748"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2758-2.jpg",
+        "alt": "0T0A2758 2"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2808_2026-05-02-21-45-39-460_aigc.png",
+        "alt": "0T0A2808 2026 05 02 21 45 39 460 Aigc"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2816_2026-05-02-21-52-40-398_aigc_copy.jpg",
+        "alt": "0T0A2816 2026 05 02 21 52 40 398 Aigc Copy"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2880.jpg",
+        "alt": "0T0A2880"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A2987.jpg",
+        "alt": "0T0A2987"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A3060.jpg",
+        "alt": "0T0A3060"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-1/0T0A3102.jpg",
+        "alt": "0T0A3102"
+      }
     ],
-    featured: true,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'mindly-archetype',
-    title: 'MINDLY JOURNAL | ARCHETYPE',
-    category: 'Creative Direction',
-    year: '2025',
-    description: 'In threads of stories, archetypes weave, a rebel\'s edge, a dreamer\'s sleeve. Bold and soft, they dance and play. Creative direction and styling for Mindly Journal, featuring archival wardrobe from Celine, Dior, and Chrome Hearts.',
-    thumbnail: '/projects/project12/1.jpg',
-    images: [
-      { url: '/projects/project12/1.jpg', alt: 'MINDLY JOURNAL | ARCHETYPE 1' },
-      { url: '/projects/project12/2.jpg', alt: 'MINDLY JOURNAL | ARCHETYPE 2' },
-      { url: '/projects/project12/3.jpg', alt: 'MINDLY JOURNAL | ARCHETYPE 3' },
-      { url: '/projects/project12/4.jpg', alt: 'MINDLY JOURNAL | ARCHETYPE 4' },
-      { url: '/projects/project12/5.jpg', alt: 'MINDLY JOURNAL | ARCHETYPE 5' },
+    "id": "lifestyle-lifestyle-2",
+    "title": "Lifestyle 2",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: Lifestyle 2.",
+    "thumbnail": "/projects/lifestyle/lifestyle-2/0T0A5660-2-3-2.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle-2/0T0A5660-2-3-2.jpg",
+        "alt": "0T0A5660 2 3 2"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-2/0T0A5929-2-2.jpg",
+        "alt": "0T0A5929 2 2"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-2/0T0A6028_2-2-2.jpg",
+        "alt": "0T0A6028 2 2 2"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-2/0T0A6037-2-2.jpg",
+        "alt": "0T0A6037 2 2"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-2/0T0A6040-2-2.jpg",
+        "alt": "0T0A6040 2 2"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'in-the-red',
-    title: 'IN THE RED',
-    category: 'Editorial',
-    year: '2025',
-    description: 'A study of tension and serenity within the crimson-hued spaces of @kapcollective. Exploring cinematic forms and silhouettes for @rollupmagazineok with Jeremy (@jeremy.jjlt). Photography @renatadotjpg.',
-    thumbnail: '/projects/project13/1.jpg',
-    images: [
-      { url: '/projects/project13/1.jpg', alt: 'IN THE RED 1' },
-      { url: '/projects/project13/2.jpg', alt: 'IN THE RED 2' },
-      { url: '/projects/project13/3.jpg', alt: 'IN THE RED 3' },
-      { url: '/projects/project13/4.jpg', alt: 'IN THE RED 4' },
-      { url: '/projects/project13/5.jpg', alt: 'IN THE RED 5' },
-      { url: '/projects/project13/6.jpg', alt: 'IN THE RED 6' },
-      { url: '/projects/project13/7.jpg', alt: 'IN THE RED 7' },
-      { url: '/projects/project13/8.jpg', alt: 'IN THE RED 8' },
+    "id": "lifestyle-lifestyle-3",
+    "title": "Lifestyle 3",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: Lifestyle 3.",
+    "thumbnail": "/projects/lifestyle/lifestyle-3/0T0A6733.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A6733.jpg",
+        "alt": "0T0A6733"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A6786.jpg",
+        "alt": "0T0A6786"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A6789.jpg",
+        "alt": "0T0A6789"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A6831.jpg",
+        "alt": "0T0A6831"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A6884.jpg",
+        "alt": "0T0A6884"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7009.jpg",
+        "alt": "0T0A7009"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7133.jpg",
+        "alt": "0T0A7133"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7178.jpg",
+        "alt": "0T0A7178"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7230.jpg",
+        "alt": "0T0A7230"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7304_copyflip.jpg",
+        "alt": "0T0A7304 Copyflip"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-3/0T0A7314.jpg",
+        "alt": "0T0A7314"
+      }
     ],
-    featured: false,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'texture-play',
-    title: 'TEXTURE PLAY',
-    category: 'Creative Direction',
-    year: '2025',
-    description: 'Experimental texture play with Amanda (@mandapanda.chan) from Chadwick Models. An archival study featuring @suzaanstander, old Celine, and Louis Vuitton. Shot on location at @kapcollective. Photography @kirkrinon.',
-    thumbnail: '/projects/project14/1.jpg',
-    images: [
-      { url: '/projects/project14/1.jpg', alt: 'TEXTURE PLAY 1' },
-      { url: '/projects/project14/2.jpg', alt: 'TEXTURE PLAY 2' },
-      { url: '/projects/project14/3.jpg', alt: 'TEXTURE PLAY 3' },
-      { url: '/projects/project14/4.jpg', alt: 'TEXTURE PLAY 4' },
-      { url: '/projects/project14/5.jpg', alt: 'TEXTURE PLAY 5' },
-      { url: '/projects/project14/6.jpg', alt: 'TEXTURE PLAY 6' },
+    "id": "lifestyle-lifestyle-mixture",
+    "title": "Lifestyle Mixture",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: Lifestyle Mixture.",
+    "thumbnail": "/projects/lifestyle/lifestyle-mixture/0T0A2352.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2352.jpg",
+        "alt": "0T0A2352"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2367-Enhanced-NR.jpg",
+        "alt": "0T0A2367 Enhanced Nr"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2392.jpg",
+        "alt": "0T0A2392"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2430.jpg",
+        "alt": "0T0A2430"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2453.jpg",
+        "alt": "0T0A2453"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2456.jpg",
+        "alt": "0T0A2456"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2477.jpg",
+        "alt": "0T0A2477"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2561.jpg",
+        "alt": "0T0A2561"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2575.jpg",
+        "alt": "0T0A2575"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2592.jpg",
+        "alt": "0T0A2592"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2646.jpg",
+        "alt": "0T0A2646"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2674.jpg",
+        "alt": "0T0A2674"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2698.jpg",
+        "alt": "0T0A2698"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2750.jpg",
+        "alt": "0T0A2750"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2763.jpg",
+        "alt": "0T0A2763"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2777.jpg",
+        "alt": "0T0A2777"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2780-Enhanced-NR.jpg",
+        "alt": "0T0A2780 Enhanced Nr"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2791.jpg",
+        "alt": "0T0A2791"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2800.jpg",
+        "alt": "0T0A2800"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2810.jpg",
+        "alt": "0T0A2810"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2842.jpg",
+        "alt": "0T0A2842"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2887.jpg",
+        "alt": "0T0A2887"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2937.jpg",
+        "alt": "0T0A2937"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2952.jpg",
+        "alt": "0T0A2952"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2983.jpg",
+        "alt": "0T0A2983"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A2991.jpg",
+        "alt": "0T0A2991"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3001.jpg",
+        "alt": "0T0A3001"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3005.jpg",
+        "alt": "0T0A3005"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3012.jpg",
+        "alt": "0T0A3012"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3027.jpg",
+        "alt": "0T0A3027"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3037.jpg",
+        "alt": "0T0A3037"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3052.jpg",
+        "alt": "0T0A3052"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3055.jpg",
+        "alt": "0T0A3055"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3066.jpg",
+        "alt": "0T0A3066"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3090.jpg",
+        "alt": "0T0A3090"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3100.jpg",
+        "alt": "0T0A3100"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3128.jpg",
+        "alt": "0T0A3128"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3129.jpg",
+        "alt": "0T0A3129"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3138.jpg",
+        "alt": "0T0A3138"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3252.jpg",
+        "alt": "0T0A3252"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3264.jpg",
+        "alt": "0T0A3264"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3300.jpg",
+        "alt": "0T0A3300"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3302.jpg",
+        "alt": "0T0A3302"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3366.jpg",
+        "alt": "0T0A3366"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3387.jpg",
+        "alt": "0T0A3387"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3392.jpg",
+        "alt": "0T0A3392"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3396.jpg",
+        "alt": "0T0A3396"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3413.jpg",
+        "alt": "0T0A3413"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3476.jpg",
+        "alt": "0T0A3476"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3495.jpg",
+        "alt": "0T0A3495"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/0T0A3496.jpg",
+        "alt": "0T0A3496"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/DSCF0162.jpg",
+        "alt": "Dscf0162"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/DSCF0164.jpg",
+        "alt": "Dscf0164"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-mixture/DSCF0171.jpg",
+        "alt": "Dscf0171"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'fresh-clean',
-    title: 'FRESH & CLEAN',
-    category: 'Editorial',
-    year: '2025',
-    description: 'A "fresh & clean" portrait series featuring Noah Connor (@noahcnr) from IMG Models Sydney / CMA Models Milano. Captured at @kapcollective studio, focusing on raw perspective and natural form. Photography @patsupsiri.',
-    thumbnail: '/projects/project15/1.jpg',
-    images: [
-      { url: '/projects/project15/1.jpg', alt: 'FRESH & CLEAN 1' },
-      { url: '/projects/project15/2.jpg', alt: 'FRESH & CLEAN 2' },
-      { url: '/projects/project15/3.jpg', alt: 'FRESH & CLEAN 3' },
-      { url: '/projects/project15/4.jpg', alt: 'FRESH & CLEAN 4' },
-      { url: '/projects/project15/5.jpg', alt: 'FRESH & CLEAN 5' },
-      { url: '/projects/project15/6.jpg', alt: 'FRESH & CLEAN 6' },
-      { url: '/projects/project15/7.jpg', alt: 'FRESH & CLEAN 7' },
-      { url: '/projects/project15/8.jpg', alt: 'FRESH & CLEAN 8' },
-      { url: '/projects/project15/9.jpg', alt: 'FRESH & CLEAN 9' },
-      { url: '/projects/project15/10.jpg', alt: 'FRESH & CLEAN 10' },
-      { url: '/projects/project15/11.jpg', alt: 'FRESH & CLEAN 11' },
-      { url: '/projects/project15/12.jpg', alt: 'FRESH & CLEAN 12' },
-      { url: '/projects/project15/13.jpg', alt: 'FRESH & CLEAN 13' },
-      { url: '/projects/project15/14.jpg', alt: 'FRESH & CLEAN 14' },
+    "id": "lifestyle-mixture-of-images",
+    "title": "Mixture Of Images",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Lifestyle photography collection: Mixture Of Images.",
+    "thumbnail": "/projects/lifestyle/mixture-of-images/0T0A0755-2.jpg",
+    "images": [
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A0755-2.jpg",
+        "alt": "0T0A0755 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A0772.jpg",
+        "alt": "0T0A0772"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A0779-2_copyedit.jpg",
+        "alt": "0T0A0779 2 Copyedit"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A0910_4x6.jpg",
+        "alt": "0T0A0910 4X6"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A1673_copyedit20x30.jpg",
+        "alt": "0T0A1673 Copyedit20X30"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A2780_copyttweb.jpg",
+        "alt": "0T0A2780 Copyttweb"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A6758.jpg",
+        "alt": "0T0A6758"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A7117edit.jpg",
+        "alt": "0T0A7117Edit"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A7356_40x60_Print.jpg",
+        "alt": "0T0A7356 40X60 Print"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A8943web.jpg",
+        "alt": "0T0A8943Web"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A9206-2.jpg",
+        "alt": "0T0A9206 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/0T0A9494_copy.jpg",
+        "alt": "0T0A9494 Copy"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF2580-2.jpg",
+        "alt": "Dscf2580 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF2633-2.jpg",
+        "alt": "Dscf2633 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF2679-2.jpg",
+        "alt": "Dscf2679 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF2687-2.jpg",
+        "alt": "Dscf2687 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF2705_copy20x30crop.jpg",
+        "alt": "Dscf2705 Copy20X30Crop"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8295_copy-2.jpg",
+        "alt": "Dscf8295 Copy 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8352-2.jpg",
+        "alt": "Dscf8352 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8361-2.jpg",
+        "alt": "Dscf8361 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8515-2.jpg",
+        "alt": "Dscf8515 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8534-2.jpg",
+        "alt": "Dscf8534 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8554-2.jpg",
+        "alt": "Dscf8554 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF8810-2.jpg",
+        "alt": "Dscf8810 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF9038-2.jpg",
+        "alt": "Dscf9038 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF9047-2.jpg",
+        "alt": "Dscf9047 2"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/Dahliax3_4x6_.jpg",
+        "alt": "Dahliax3 4X6 "
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/_TE37935_copytfirst_editprint.jpg",
+        "alt": " Te37935 Copytfirst Editprint"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/crop2320x304x6.jpg",
+        "alt": "Crop2320X304X6"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/flower_edit_6x4.jpg",
+        "alt": "Flower Edit 6X4"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF1227 copy.jpg",
+        "alt": "DSCF1227 copy"
+      },
+      {
+        "url": "/projects/lifestyle/mixture-of-images/DSCF0706-Enhanced-NRtcrop.jpg",
+        "alt": "DSCF0706 Enhanced NRtcrop"
+      }
     ],
-    featured: false,
-    gridSpan: 'small',
+    "featured": true
   },
   {
-    id: 'asha',
-    title: 'ASHA',
-    category: 'Editorial',
-    year: '2025',
-    description: 'ASHA. An ethereal collaborative visual narrative exploring delicate textures, swan-like grace, and winter-inspired movement. Captured by @justfilm_.',
-    thumbnail: '/projects/project16/1.jpg',
-    images: [
-      { url: '/projects/project16/1.jpg', alt: 'ASHA 1' },
-      { url: '/projects/project16/2.jpg', alt: 'ASHA 2' },
-      { url: '/projects/project16/3.jpg', alt: 'ASHA 3' },
-      { url: '/projects/project16/4.jpg', alt: 'ASHA 4' },
-      { url: '/projects/project16/5.jpg', alt: 'ASHA 5' },
-      { url: '/projects/project16/6.jpg', alt: 'ASHA 6' },
+    "id": "portraits-womanhood",
+    "title": "Portraits & Womanhood",
+    "category": "Lifestyle",
+    "year": "2024",
+    "description": "Artistic studies of womanhood and family bonds.",
+    "thumbnail": "/projects/portraits-womanhood/main.png",
+    "images": [
+      {
+        "url": "/projects/portraits-womanhood/main.png",
+        "alt": "Main"
+      }
     ],
-    featured: true,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'mmscene-exclusive',
-    title: 'MMSCENE EXCLUSIVE',
-    category: 'Editorial',
-    year: '2025',
-    description: 'An exclusive #MMSCENE feature and editorial featuring Maalik Moston (@maalik.moston) from IMG Models Sydney. A powerful visual dialogue exploring contemporary masculinity and refined silhouettes. Photography @patsupsiri.',
-    thumbnail: '/projects/project17/1.jpg',
-    images: [
-      { url: '/projects/project17/1.jpg', alt: 'MMSCENE EXCLUSIVE 1' },
-      { url: '/projects/project17/2.jpg', alt: 'MMSCENE EXCLUSIVE 2' },
-      { url: '/projects/project17/3.jpg', alt: 'MMSCENE EXCLUSIVE 3' },
-      { url: '/projects/project17/4.jpg', alt: 'MMSCENE EXCLUSIVE 4' },
-      { url: '/projects/project17/5.jpg', alt: 'MMSCENE EXCLUSIVE 5' },
+    "id": "lifestyle-lifestyle-4",
+    "title": "Lifestyle 4",
+    "category": "Lifestyle",
+    "year": "2025",
+    "description": "Lifestyle photography collection: Lifestyle 4.",
+    "thumbnail": "/projects/lifestyle/lifestyle-4/0T0A1684-2.jpg",
+    "images": [
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1684-2.jpg", "alt": "0T0A1684-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1734-2.jpg", "alt": "0T0A1734-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1823-2.jpg", "alt": "0T0A1823-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1851-2.jpg", "alt": "0T0A1851-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1911-2.jpg", "alt": "0T0A1911-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A1954-2.jpg", "alt": "0T0A1954-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2053-2.jpg", "alt": "0T0A2053-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2072-2.jpg", "alt": "0T0A2072-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2085-2.jpg", "alt": "0T0A2085-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2095-2.jpg", "alt": "0T0A2095-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2098-2.jpg", "alt": "0T0A2098-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2107-2.jpg", "alt": "0T0A2107-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2115-2.jpg", "alt": "0T0A2115-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2125-2.jpg", "alt": "0T0A2125-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2127-2.jpg", "alt": "0T0A2127-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2140-2.jpg", "alt": "0T0A2140-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2220-2.jpg", "alt": "0T0A2220-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2232-2.jpg", "alt": "0T0A2232-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2240-2.jpg", "alt": "0T0A2240-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2266-2.jpg", "alt": "0T0A2266-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2277-2.jpg", "alt": "0T0A2277-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2291-2.jpg", "alt": "0T0A2291-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2384-2.jpg", "alt": "0T0A2384-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2387-2.jpg", "alt": "0T0A2387-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2389-2.jpg", "alt": "0T0A2389-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2424-2.jpg", "alt": "0T0A2424-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2434-2.jpg", "alt": "0T0A2434-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2447-3.jpg", "alt": "0T0A2447-3" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2464-2.jpg", "alt": "0T0A2464-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2473-2.jpg", "alt": "0T0A2473-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2486-2.jpg", "alt": "0T0A2486-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2540-2.jpg", "alt": "0T0A2540-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2728-2.jpg", "alt": "0T0A2728-2" },
+      { "url": "/projects/lifestyle/lifestyle-4/0T0A2741-2.jpg", "alt": "0T0A2741-2" }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
   },
   {
-    id: 'discourse',
-    title: 'DISCOURSE',
-    category: 'Creative Direction',
-    year: '2025',
-    description: 'A dynamic visual discourse for @mindly.journal exploring movement, shadow, and the fluidity of form. A high-motion editorial study featuring Xin (@xinoceann) in an archival dialogue of @alixhiggins and @calvinklein. Photography @will.hypothetical.',
-    thumbnail: '/projects/project18/1.jpg',
-    images: [
-      { url: '/projects/project18/1.jpg', alt: 'DISCOURSE 1' },
-      { url: '/projects/project18/2.jpg', alt: 'DISCOURSE 2' },
-      { url: '/projects/project18/3.jpg', alt: 'DISCOURSE 3' },
-      { url: '/projects/project18/4.jpg', alt: 'DISCOURSE 4' },
-      { url: '/projects/project18/5.jpg', alt: 'DISCOURSE 5' },
-      { url: '/projects/project18/6.jpg', alt: 'DISCOURSE 6' },
+    "id": "lifestyle-abby-cupcakes",
+    "title": "Abby Cupcakes",
+    "category": "Lifestyle",
+    "year": "2025",
+    "description": "Behind-the-scenes lifestyle photography with Abby Cupcakes.",
+    "thumbnail": "/projects/lifestyle/abby-cupcakes/_TO12458.jpg",
+    "images": [
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12458.jpg", "alt": "_TO12458" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12496ice.jpg", "alt": "_TO12496ice" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12504i.jpg", "alt": "_TO12504i" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12520.jpg", "alt": "_TO12520" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12521i.jpg", "alt": "_TO12521i" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12545.jpg", "alt": "_TO12545" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12545ice.jpg", "alt": "_TO12545ice" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12573pop.jpg", "alt": "_TO12573pop" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12581i.jpg", "alt": "_TO12581i" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12586i.jpg", "alt": "_TO12586i" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12651.jpg", "alt": "_TO12651" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12761.jpg", "alt": "_TO12761" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12819.jpg", "alt": "_TO12819" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12820.jpg", "alt": "_TO12820" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12838.jpg", "alt": "_TO12838" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12882.jpg", "alt": "_TO12882" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12888.jpg", "alt": "_TO12888" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12897i.jpg", "alt": "_TO12897i" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12904.jpg", "alt": "_TO12904" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12916.jpg", "alt": "_TO12916" },
+      { "url": "/projects/lifestyle/abby-cupcakes/_TO12974.jpg", "alt": "_TO12974" }
     ],
-    featured: true,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'the-travels-of',
-    title: 'THE TRAVELS OF',
-    category: 'Creative Direction',
-    year: '2025',
-    description: 'THE TRAVELS OF. An evocative visual journey exploring the intersection of heritage and high-fashion set design. Shot on location at @kapcollective with @letsi__ from IMG Models. Featuring @prada, @inlieu.official, and @josephandjames. Photography @justfilm_.',
-    thumbnail: '/projects/project19/1.jpg',
-    images: [
-      { url: '/projects/project19/1.jpg', alt: 'THE TRAVELS OF 1' },
-      { url: '/projects/project19/2.jpg', alt: 'THE TRAVELS OF 2' },
-      { url: '/projects/project19/3.jpg', alt: 'THE TRAVELS OF 3' },
-      { url: '/projects/project19/4.jpg', alt: 'THE TRAVELS OF 4' },
-      { url: '/projects/project19/5.jpg', alt: 'THE TRAVELS OF 5' },
-      { url: '/projects/project19/6.jpg', alt: 'THE TRAVELS OF 6' },
+    "id": "lifestyle-realestate",
+    "title": "Lifestyle & Families",
+    "category": "Families",
+    "year": "2024",
+    "description": "Capturing the narrative of modern spaces and luxury living.",
+    "thumbnail": "/projects/lifestyle-realestate/main.png",
+    "images": [
+      {
+        "url": "/projects/lifestyle-realestate/main.png",
+        "alt": "Main"
+      }
     ],
-    featured: false,
-    gridSpan: 'medium',
+    "featured": true
   },
   {
-    id: 'prada-ss25',
-    title: 'SS25',
-    category: 'Editorial',
-    year: '2025',
-    description: 'An intimate study of @letsi__ in @prada SS25. Exploring the organic textures of nature against the technical precision of archival tailoring. Shot at @kapcollective studio. Photography @justfilm_.',
-    thumbnail: '/projects/project20/1.jpg',
-    images: [
-      { url: '/projects/project20/1.jpg', alt: 'PRADA SS25 1' },
-      { url: '/projects/project20/2.jpg', alt: 'PRADA SS25 2' },
-      { url: '/projects/project20/3.jpg', alt: 'PRADA SS25 3' },
-      { url: '/projects/project20/4.jpg', alt: 'PRADA SS25 4' },
-      { url: '/projects/project20/5.jpg', alt: 'PRADA SS25 5' },
-      { url: '/projects/project20/6.jpg', alt: 'PRADA SS25 6' },
+    "id": "food-project",
+    "title": "Culinary Art",
+    "category": "Food",
+    "year": "2024",
+    "description": "Minimalist food photography highlighting the artistry of culinary plating.",
+    "thumbnail": "/projects/food/main.png",
+    "images": [
+      {
+        "url": "/projects/food/main.png",
+        "alt": "Main"
+      }
     ],
-    featured: true,
-    gridSpan: 'large',
+    "featured": true
+  },
+  {
+    "id": "fur-project-cat",
+    "title": "Cat",
+    "category": "Fur project",
+    "year": "2024",
+    "description": "A beautiful collection of cat portraits capturing their unique personality.",
+    "thumbnail": "/projects/fur-project/cat/0T0A7135.jpg",
+    "images": [
+      {
+        "url": "/projects/fur-project/cat/0T0A7135.jpg",
+        "alt": "0T0A7135"
+      },
+      {
+        "url": "/projects/fur-project/cat/0T0A7150 copytree-2.jpg",
+        "alt": "0T0A7150 Copytree 2"
+      },
+      {
+        "url": "/projects/fur-project/cat/0T0A7175.jpg",
+        "alt": "0T0A7175"
+      },
+      {
+        "url": "/projects/fur-project/cat/0T0A7211.jpg",
+        "alt": "0T0A7211"
+      },
+      {
+        "url": "/projects/fur-project/cat/0T0A7277.jpg",
+        "alt": "0T0A7277"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "fur-project-horse",
+    "title": "Horse",
+    "category": "Fur project",
+    "year": "2024",
+    "description": "A beautiful collection of horse portraits capturing their unique personality.",
+    "thumbnail": "/projects/fur-project/horse/0T0A0973-3.jpg",
+    "images": [
+      {
+        "url": "/projects/fur-project/horse/0T0A0973-3.jpg",
+        "alt": "0T0A0973 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A0989-3.jpg",
+        "alt": "0T0A0989 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1089-3.jpg",
+        "alt": "0T0A1089 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1171-3.jpg",
+        "alt": "0T0A1171 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1393-3.jpg",
+        "alt": "0T0A1393 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1811-3.jpg",
+        "alt": "0T0A1811 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1841-3.jpg",
+        "alt": "0T0A1841 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1846-3.jpg",
+        "alt": "0T0A1846 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A1902-3.jpg",
+        "alt": "0T0A1902 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2030-2-2.jpg",
+        "alt": "0T0A2030 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2152-3.jpg",
+        "alt": "0T0A2152 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2203-2-2.jpg",
+        "alt": "0T0A2203 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2240-2-2.jpg",
+        "alt": "0T0A2240 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2244-2-2.jpg",
+        "alt": "0T0A2244 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2265-3.jpg",
+        "alt": "0T0A2265 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2274-2.jpg",
+        "alt": "0T0A2274 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2275-3.jpg",
+        "alt": "0T0A2275 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2302-2.jpg",
+        "alt": "0T0A2302 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2363-3.jpg",
+        "alt": "0T0A2363 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2458 copy.jpg",
+        "alt": "0T0A2458 Copy"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2486-2-2.jpg",
+        "alt": "0T0A2486 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2553-2-2.jpg",
+        "alt": "0T0A2553 2 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2677-3.jpg",
+        "alt": "0T0A2677 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2810-3.jpg",
+        "alt": "0T0A2810 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2887-5.jpg",
+        "alt": "0T0A2887 5"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2909-2.jpg",
+        "alt": "0T0A2909 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2925-2.jpg",
+        "alt": "0T0A2925 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2928-2.jpg",
+        "alt": "0T0A2928 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2930-2.jpg",
+        "alt": "0T0A2930 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2949-2.jpg",
+        "alt": "0T0A2949 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2979-2.jpg",
+        "alt": "0T0A2979 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2986-2.jpg",
+        "alt": "0T0A2986 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A2996-2.jpg",
+        "alt": "0T0A2996 2"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A3084-3.jpg",
+        "alt": "0T0A3084 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A3085-3.jpg",
+        "alt": "0T0A3085 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A3105-3.jpg",
+        "alt": "0T0A3105 3"
+      },
+      {
+        "url": "/projects/fur-project/horse/0T0A3146-3.jpg",
+        "alt": "0T0A3146 3"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "fur-project-dogs",
+    "title": "Dogs",
+    "category": "Fur project",
+    "year": "2024",
+    "description": "A beautiful collection of dogs portraits capturing their unique personality.",
+    "thumbnail": "/projects/fur-project/dogs/0T0A0485-2.jpg",
+    "images": [
+      {
+        "url": "/projects/fur-project/dogs/0T0A0485-2.jpg",
+        "alt": "Dogs - 0T0A0485 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A0665-2.jpg",
+        "alt": "Dogs - 0T0A0665 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A0819-2.jpg",
+        "alt": "Dogs - 0T0A0819 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A0842-2.jpg",
+        "alt": "Dogs - 0T0A0842 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A0865-2.jpg",
+        "alt": "Dogs - 0T0A0865 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A0933-2.jpg",
+        "alt": "Dogs - 0T0A0933 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1038-2.jpg",
+        "alt": "Dogs - 0T0A1038 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1136-2.jpg",
+        "alt": "Dogs - 0T0A1136 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1226-2.jpg",
+        "alt": "Dogs - 0T0A1226 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1240.jpg",
+        "alt": "Dogs - 0T0A1240"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1249.jpg",
+        "alt": "Dogs - 0T0A1249"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1275.jpg",
+        "alt": "Dogs - 0T0A1275"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1281.jpg",
+        "alt": "Dogs - 0T0A1281"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1373.jpg",
+        "alt": "Dogs - 0T0A1373"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1378.jpg",
+        "alt": "Dogs - 0T0A1378"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1380-copyweb.jpg",
+        "alt": "Dogs - 0T0A1380 Copyweb"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1381-2.jpg",
+        "alt": "Dogs - 0T0A1381 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1388.jpg",
+        "alt": "Dogs - 0T0A1388"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1454.jpg",
+        "alt": "Dogs - 0T0A1454"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1512-2.jpg",
+        "alt": "Dogs - 0T0A1512 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1512web-2.jpg",
+        "alt": "Dogs - 0T0A1512web 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1559.jpg",
+        "alt": "Dogs - 0T0A1559"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1634.jpg",
+        "alt": "Dogs - 0T0A1634"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1675.jpg",
+        "alt": "Dogs - 0T0A1675"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1774.jpg",
+        "alt": "Dogs - 0T0A1774"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1785.jpg",
+        "alt": "Dogs - 0T0A1785"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1819.jpg",
+        "alt": "Dogs - 0T0A1819"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1838.jpg",
+        "alt": "Dogs - 0T0A1838"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1843-2.jpg",
+        "alt": "Dogs - 0T0A1843 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A1843.jpg",
+        "alt": "Dogs - 0T0A1843"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2265.jpg",
+        "alt": "Dogs - 0T0A2265"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2376.jpg",
+        "alt": "Dogs - 0T0A2376"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2604.jpg",
+        "alt": "Dogs - 0T0A2604"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2621.jpg",
+        "alt": "Dogs - 0T0A2621"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2756.jpg",
+        "alt": "Dogs - 0T0A2756"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2757.jpg",
+        "alt": "Dogs - 0T0A2757"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2795.jpg",
+        "alt": "Dogs - 0T0A2795"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2864.jpg",
+        "alt": "Dogs - 0T0A2864"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2890.jpg",
+        "alt": "Dogs - 0T0A2890"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A2910.jpg",
+        "alt": "Dogs - 0T0A2910"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A3898-2.jpg",
+        "alt": "Dogs - 0T0A3898 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4380-2.jpg",
+        "alt": "Dogs - 0T0A4380 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4444-2.jpg",
+        "alt": "Dogs - 0T0A4444 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4525-2.jpg",
+        "alt": "Dogs - 0T0A4525 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4532-2.jpg",
+        "alt": "Dogs - 0T0A4532 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4572-3.jpg",
+        "alt": "Dogs - 0T0A4572 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4579-2.jpg",
+        "alt": "Dogs - 0T0A4579 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4583-2.jpg",
+        "alt": "Dogs - 0T0A4583 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4597-2.jpg",
+        "alt": "Dogs - 0T0A4597 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4692-4-2.jpg",
+        "alt": "Dogs - 0T0A4692 4 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4702-2-2.jpg",
+        "alt": "Dogs - 0T0A4702 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4819-2.jpg",
+        "alt": "Dogs - 0T0A4819 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4836-2.jpg",
+        "alt": "Dogs - 0T0A4836 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4838-2-2.jpg",
+        "alt": "Dogs - 0T0A4838 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A4911-2.jpg",
+        "alt": "Dogs - 0T0A4911 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5056-2.jpg",
+        "alt": "Dogs - 0T0A5056 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5095-3.jpg",
+        "alt": "Dogs - 0T0A5095 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5132-3.jpg",
+        "alt": "Dogs - 0T0A5132 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5161-2.jpg",
+        "alt": "Dogs - 0T0A5161 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5210-2.jpg",
+        "alt": "Dogs - 0T0A5210 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5221.jpg",
+        "alt": "Dogs - 0T0A5221"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5254-2.jpg",
+        "alt": "Dogs - 0T0A5254 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5285-2.jpg",
+        "alt": "Dogs - 0T0A5285 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5299-2.jpg",
+        "alt": "Dogs - 0T0A5299 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5303-2.jpg",
+        "alt": "Dogs - 0T0A5303 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5360-2.jpg",
+        "alt": "Dogs - 0T0A5360 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5410-2-2.jpg",
+        "alt": "Dogs - 0T0A5410 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5440-Leash-Removal-Leash-Removal.jpg",
+        "alt": "Dogs - 0T0A5440 Leash Removal Leash Removal"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5530-2.jpg",
+        "alt": "Dogs - 0T0A5530 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5584-2.jpg",
+        "alt": "Dogs - 0T0A5584 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5610-2.jpg",
+        "alt": "Dogs - 0T0A5610 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5630-3.jpg",
+        "alt": "Dogs - 0T0A5630 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5689-3.jpg",
+        "alt": "Dogs - 0T0A5689 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5704-3.jpg",
+        "alt": "Dogs - 0T0A5704 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5730-2-2.jpg",
+        "alt": "Dogs - 0T0A5730 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5787.jpg",
+        "alt": "Dogs - 0T0A5787"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5982-2-2.jpg",
+        "alt": "Dogs - 0T0A5982 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A5997-copyt.jpg",
+        "alt": "Dogs - 0T0A5997 Copyt"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6050-3.jpg",
+        "alt": "Dogs - 0T0A6050 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6188-2-3.jpg",
+        "alt": "Dogs - 0T0A6188 2 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6225-2-2.jpg",
+        "alt": "Dogs - 0T0A6225 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6242-2.jpg",
+        "alt": "Dogs - 0T0A6242 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6265-copyw-2.jpg",
+        "alt": "Dogs - 0T0A6265 Copyw 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6316-3.jpg",
+        "alt": "Dogs - 0T0A6316 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6335-2.jpg",
+        "alt": "Dogs - 0T0A6335 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6375-copyt-4-2.jpg",
+        "alt": "Dogs - 0T0A6375 Copyt 4 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6420-3-2.jpg",
+        "alt": "Dogs - 0T0A6420 3 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6491-2-2.jpg",
+        "alt": "Dogs - 0T0A6491 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6498-3.jpg",
+        "alt": "Dogs - 0T0A6498 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A6944-2-2.jpg",
+        "alt": "Dogs - 0T0A6944 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7087-2-2.jpg",
+        "alt": "Dogs - 0T0A7087 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7161-2-2.jpg",
+        "alt": "Dogs - 0T0A7161 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7184-2-2.jpg",
+        "alt": "Dogs - 0T0A7184 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7192-3-2.jpg",
+        "alt": "Dogs - 0T0A7192 3 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7197-2-2.jpg",
+        "alt": "Dogs - 0T0A7197 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7775-3.jpg",
+        "alt": "Dogs - 0T0A7775 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A7884-2.jpg",
+        "alt": "Dogs - 0T0A7884 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8113-3.jpg",
+        "alt": "Dogs - 0T0A8113 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8115-3.jpg",
+        "alt": "Dogs - 0T0A8115 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8273-3.jpg",
+        "alt": "Dogs - 0T0A8273 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8288-copyedit.jpg",
+        "alt": "Dogs - 0T0A8288 Copyedit"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8289-3.jpg",
+        "alt": "Dogs - 0T0A8289 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8326-4.jpg",
+        "alt": "Dogs - 0T0A8326 4"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8362-3.jpg",
+        "alt": "Dogs - 0T0A8362 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8405-3.jpg",
+        "alt": "Dogs - 0T0A8405 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A8532-3.jpg",
+        "alt": "Dogs - 0T0A8532 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/0T0A9622.jpg",
+        "alt": "Dogs - 0T0A9622"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF7120-3-2.jpg",
+        "alt": "Dogs - DSCF7120 3 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF7124-2-2.jpg",
+        "alt": "Dogs - DSCF7124 2 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF7686.jpg",
+        "alt": "Dogs - DSCF7686"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF7698-2.jpg",
+        "alt": "Dogs - DSCF7698 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF8458.jpg",
+        "alt": "Dogs - DSCF8458"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF8940-2.jpg",
+        "alt": "Dogs - DSCF8940 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/DSCF8960-2.jpg",
+        "alt": "Dogs - DSCF8960 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE33394-2.jpg",
+        "alt": "Dogs - TE33394 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE33397-2.jpg",
+        "alt": "Dogs - TE33397 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE33405-2.jpg",
+        "alt": "Dogs - TE33405 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE35646-2.jpg",
+        "alt": "Dogs - TE35646 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE36940edited-copy-3.jpg",
+        "alt": "Dogs - TE36940edited Copy 3"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39762-2.jpg",
+        "alt": "Dogs - TE39762 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39796-2.jpg",
+        "alt": "Dogs - TE39796 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39825-2.jpg",
+        "alt": "Dogs - TE39825 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39840-copy-2.jpg",
+        "alt": "Dogs - TE39840 Copy 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39882-2.jpg",
+        "alt": "Dogs - TE39882 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39890-copy-2.jpg",
+        "alt": "Dogs - TE39890 Copy 2"
+      },
+      {
+        "url": "/projects/fur-project/dogs/TE39964-2.jpg",
+        "alt": "Dogs - TE39964 2"
+      }
+    ],
+    "featured": true
   },
 ];
 
-
-export const stylistPortrait = '/profile/genesis-about.jpg';
+export const tanyaPortrait = '/profile/tanya-portrait.jpg';
+export const stylistPortrait = tanyaPortrait;
 
 export function getProjectById(id: string): Project | undefined {
   return projects.find(p => p.id === id);

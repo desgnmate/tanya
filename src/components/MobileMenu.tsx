@@ -23,9 +23,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
   const menuLinks = [
     { href: '/', label: 'Work' },
+    { href: '/fur-heart', label: 'Fur Heart' },
     { href: '/services', label: 'Services' },
     { href: '/about', label: 'Info' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/blog', label: 'Journal' },
   ];
 
   return (
@@ -34,12 +35,12 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
         }`}
     >
       {/* Background */}
-      <div className="absolute inset-0 bg-[#0b0b0b]" />
+      <div className="absolute inset-0 bg-background" />
 
       {/* Close Button */}
       <button
         onClick={onClose}
-        className="absolute top-7 right-6 z-10 p-2 text-[#9a9a9a] hover:text-white transition-colors duration-300"
+        className="absolute top-7 right-6 z-10 p-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
         aria-label="Close menu"
       >
         <X size={24} strokeWidth={1} />
@@ -53,7 +54,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className={`font-serif text-4xl sm:text-5xl text-[#eaeaea] tracking-[0.15em] uppercase font-light hover:text-white transition-all duration-500 ${isOpen
+              className={`font-serif text-4xl sm:text-5xl text-foreground tracking-[0.15em] uppercase font-medium hover:opacity-70 transition-all duration-500 ${isOpen
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-8 opacity-0'
                 }`}
@@ -64,6 +65,19 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               {link.label}
             </Link>
           ))}
+
+          <Link
+            href="/contact"
+            onClick={onClose}
+            className={`mt-6 px-10 py-4 bg-foreground text-background transition-all duration-700 delay-500 ${isOpen
+              ? 'translate-y-0 opacity-100'
+              : 'translate-y-8 opacity-0'
+              }`}
+          >
+            <span className="text-[11px] tracking-[0.4em] uppercase font-sans font-bold">
+              Let's Work
+            </span>
+          </Link>
         </nav>
 
         {/* Social */}
@@ -73,18 +87,20 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
           style={{ transitionDelay: isOpen ? '550ms' : '0ms' }}
         >
           <a
-            href="https://www.instagram.com/the.stylistgenesis/"
+            href="https://www.instagram.com/tanyaewenphotographe"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs tracking-[0.25em] uppercase text-[#9a9a9a] hover:text-white transition-colors duration-300 font-sans font-light"
+            className="text-xs tracking-[0.25em] uppercase text-foreground/80 hover:text-foreground transition-colors duration-300 font-sans font-medium"
           >
             Instagram
           </a>
           <a
-            href="https://www.instagram.com/the.stylistgenesis/"
-            className="text-xs tracking-[0.25em] uppercase text-[#9a9a9a] hover:text-white transition-colors duration-300 font-sans font-light"
+            href="https://www.instagram.com/tanyaewenphotographe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs tracking-[0.25em] uppercase text-foreground/80 hover:text-foreground transition-colors duration-300 font-sans font-medium"
           >
-            @the.stylistgenesis
+            @tanyaewenphotographe
           </a>
         </div>
       </div>

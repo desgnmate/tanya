@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Send, Check } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { tanyaPortrait } from '@/data/projects';
 
 interface FormData {
     name: string;
@@ -92,14 +93,15 @@ export default function ContactPage() {
         'Portrait',
         'Campaign',
         'Commercial',
+        'Food',
         'Other',
     ];
 
     const inputBaseClass =
-        'w-full bg-transparent border-b border-white/[0.12] focus:border-white/40 text-[#eaeaea] text-sm font-sans font-light py-3 outline-none transition-all duration-500 placeholder:text-[#9a9a9a]/40';
+        'w-full bg-transparent border-b border-foreground/[0.12] focus:border-foreground/40 text-foreground text-sm font-sans font-light py-3 outline-none transition-all duration-500 placeholder:text-muted-foreground/40';
 
     return (
-        <div className="min-h-screen bg-[#0b0b0b]">
+        <div className="min-h-screen bg-background">
             <div className="pt-28 md:pt-36 pb-20 md:pb-28 max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0">
 
@@ -108,10 +110,10 @@ export default function ContactPage() {
                         className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                             }`}
                     >
-                        <div className="relative overflow-hidden bg-[#111111] h-full min-h-[500px] lg:min-h-[700px]">
+                        <div className="relative overflow-hidden bg-card h-full min-h-[500px] lg:min-h-[700px]">
                             <Image
-                                src="/projects/vogue-ph/1.jpg"
-                                alt="Genesis Mansilongan - Contact"
+                                src={tanyaPortrait}
+                                alt="Tanya Ewen - Contact"
                                 fill
                                 onLoad={() => setImageLoaded(true)}
                                 className={`object-cover transition-opacity duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'
@@ -120,7 +122,7 @@ export default function ContactPage() {
                                 priority
                             />
                             {!imageLoaded && (
-                                <div className="absolute inset-0 bg-[#111111] animate-pulse" />
+                                <div className="absolute inset-0 bg-card animate-pulse" />
                             )}
 
                             {/* Social Media Overlay */}
@@ -130,7 +132,7 @@ export default function ContactPage() {
                                 </p>
                                 <div className="flex items-center gap-3">
                                     <a
-                                        href="https://www.instagram.com/the.stylistgenesis/"
+                                        href="https://www.instagram.com/tanyaewenphotographe"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/40 transition-all duration-300"
@@ -141,7 +143,7 @@ export default function ContactPage() {
                                         </svg>
                                     </a>
                                     <a
-                                        href="mailto:g.mansilongan@gmail.com"
+                                        href="mailto:tanyaewen@icloud.com"
                                         className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/40 transition-all duration-300"
                                         aria-label="Email"
                                     >
@@ -162,13 +164,13 @@ export default function ContactPage() {
                         <div className="lg:px-12 xl:px-16 h-full flex flex-col justify-center">
                             {/* Header */}
                             <div className="mb-10">
-                                <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-4">
+                                <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-4">
                                     Contact
                                 </p>
-                                <h1 className="font-serif text-4xl md:text-5xl text-[#eaeaea] font-light tracking-[0.03em] mb-4">
+                                <h1 className="font-serif text-4xl md:text-5xl text-foreground font-light tracking-[0.03em] mb-4">
                                     Get in Touch
                                 </h1>
-                                <p className="text-[#9a9a9a] text-sm font-sans font-light leading-[1.8] max-w-md">
+                                <p className="text-muted-foreground text-sm font-sans font-light leading-[1.8] max-w-md">
                                     I'd love to hear from you. Whether it's an editorial,
                                     campaign, or creative direction — let's bring your vision to life.
                                 </p>
@@ -179,10 +181,10 @@ export default function ContactPage() {
                                     <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mb-6">
                                         <Check size={20} strokeWidth={1} className="text-white" />
                                     </div>
-                                    <h3 className="font-serif text-2xl text-[#eaeaea] font-light mb-3">
+                                    <h3 className="font-serif text-2xl text-foreground font-light mb-3">
                                         Message Sent
                                     </h3>
-                                    <p className="text-[#9a9a9a] text-sm font-sans font-light max-w-sm">
+                                    <p className="text-muted-foreground text-sm font-sans font-light max-w-sm">
                                         Thank you for reaching out. I'll get back to you within 48 hours.
                                     </p>
                                     <button
@@ -190,7 +192,7 @@ export default function ContactPage() {
                                             setIsSubmitted(false);
                                             setFormData({ name: '', email: '', projectType: '', message: '' });
                                         }}
-                                        className="mt-8 text-xs tracking-[0.2em] uppercase text-[#9a9a9a] hover:text-white font-sans font-light border-b border-white/[0.15] hover:border-white/40 pb-1 transition-all duration-500"
+                                        className="mt-8 text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light border-b border-foreground/[0.15] hover:border-foreground/40 pb-1 transition-all duration-500"
                                     >
                                         Send Another Message
                                     </button>
@@ -199,7 +201,7 @@ export default function ContactPage() {
                                 <form onSubmit={handleSubmit} className="space-y-8">
                                     {/* Name */}
                                     <div>
-                                        <label className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-2 block">
+                                        <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
                                             Name
                                         </label>
                                         <input
@@ -216,7 +218,7 @@ export default function ContactPage() {
 
                                     {/* Email */}
                                     <div>
-                                        <label className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-2 block">
+                                        <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
                                             Your Email
                                         </label>
                                         <input
@@ -233,17 +235,17 @@ export default function ContactPage() {
 
                                     {/* Project Type */}
                                     <div>
-                                        <label className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-2 block">
+                                        <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
                                             Project Type
                                         </label>
                                         <select
                                             value={formData.projectType}
                                             onChange={(e) => handleChange('projectType', e.target.value)}
-                                            className={`${inputBaseClass} appearance-none cursor-pointer bg-[#0b0b0b]`}
+                                            className={`${inputBaseClass} appearance-none cursor-pointer bg-background`}
                                         >
-                                            <option value="" className="bg-[#111111] text-[#9a9a9a]">Select a project type</option>
+                                            <option value="" className="bg-card text-muted-foreground">Select a project type</option>
                                             {projectTypes.map(type => (
-                                                <option key={type} value={type} className="bg-[#111111] text-[#eaeaea]">
+                                                <option key={type} value={type} className="bg-card text-foreground">
                                                     {type}
                                                 </option>
                                             ))}
@@ -252,7 +254,7 @@ export default function ContactPage() {
 
                                     {/* Message */}
                                     <div>
-                                        <label className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-2 block">
+                                        <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
                                             Your Message
                                         </label>
                                         <textarea
@@ -276,11 +278,11 @@ export default function ContactPage() {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="flex items-center gap-3 text-xs tracking-[0.3em] uppercase text-[#0b0b0b] bg-[#eaeaea] hover:bg-white font-sans font-medium px-8 py-4 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed group"
+                                        className="flex items-center gap-3 text-xs tracking-[0.3em] uppercase text-background bg-foreground hover:bg-foreground font-sans font-medium px-8 py-4 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed group"
                                     >
                                         {isSubmitting ? (
                                             <>
-                                                <span className="w-4 h-4 border border-[#0b0b0b]/30 border-t-[#0b0b0b] rounded-full animate-spin" />
+                                                <span className="w-4 h-4 border border-background/30 border-t-background rounded-full animate-spin" />
                                                 Sending
                                             </>
                                         ) : (

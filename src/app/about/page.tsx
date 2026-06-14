@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { stylistPortrait } from '@/data/projects';
+import { tanyaPortrait } from '@/data/projects';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AboutPage() {
@@ -18,21 +18,9 @@ export default function AboutPage() {
         return () => clearTimeout(timer);
     }, []);
 
-    const clients = [
-        'Vogue Philippines', 'Prada', 'Calvin Klein', 'Kap Collective',
-        'Alix Higgins', 'IMG Models', 'Chadwick Models', 'CMA Models Milano',
-        'Joseph and James', 'In Lieu', 'Draft Magazine',
-    ];
-
-    const publications = [
-        'Vogue Philippines', 'Mindly Journal', 'Rollup Magazine',
-        'MMScene', 'Draft Magazine', 'Dazed',
-    ];
-
     const testimonials = [
-        '"Genesis’s eye for detail is unmatched. The creativity brought to our set completely elevated the editorial." — Vogue Editor',
-        '"A true master of silhouette and narrative. Every garment is placed with intention." — Lead Photographer, Prada',
-        '"The balance of avant-garde and timeless elegance is what makes Genesis’s work stand out." — Creative Director, Alix Higgins',
+        '"My 50 over 50 portrait shoot was the most AMAZING experience. The shoot was relaxed and great fun. The photos that Tanya took were beautiful and I\'ll look back on them with fond memories." — Fiona',
+        '"We loved working with Tanya. She made our whole family feel so relaxed and comfortable during the shoot, which made the experience really enjoyable. She built a beautiful connection with my dog Ruby – she was so patient with her..." — Ange Case',
     ];
 
     useEffect(() => {
@@ -43,137 +31,119 @@ export default function AboutPage() {
     }, [testimonials.length]);
 
     return (
-        <div className="min-h-screen bg-[#0b0b0b]">
-            <div className="pt-28 md:pt-36 pb-20 md:pb-28 max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
-                {/* Two Column Layout */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-                    {/* Left - Portrait */}
-                    <div
-                        className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                            }`}
-                    >
-                        <div className="relative overflow-hidden bg-[#111111] sticky top-32">
-                            <Image
-                                src={stylistPortrait}
-                                alt="Genesis Mansilongan - Fashion Stylist"
-                                width={800}
-                                height={1200}
-                                onLoad={() => setImageLoaded(true)}
-                                className={`w-full h-auto transition-opacity duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'
-                                    }`}
-                                priority
-                            />
-                            {!imageLoaded && (
-                                <div className="aspect-[3/4] bg-[#111111] animate-pulse" />
-                            )}
+        <div className="min-h-screen bg-background text-foreground pt-32 md:pt-35">
+            <div className="max-w-[1800px] mx-auto px-6 md:px-10 lg:px-16">
+                {/* Hero Section */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 mb-20">
+                    {/* Left Column - Sticky Portrait */}
+                    <div className="md:col-span-5">
+                        <div className="md:sticky md:top-24 md:h-[calc(100vh-8rem)] flex items-center justify-center">
+                            <div className="relative w-full aspect-[3/4] md:aspect-[4/5] overflow-hidden">
+                                <Image
+                                    src={tanyaPortrait}
+                                    alt="Tanya Ewen"
+                                    fill
+                                    className={`object-cover transition-all duration-1000 ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`}
+                                    onLoad={() => setImageLoaded(true)}
+                                    priority
+                                />
+                            </div>
                         </div>
                     </div>
 
-                    {/* Right - Content */}
-                    <div
-                        ref={contentRef}
-                        className={`transition-all duration-1000 ease-out delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                            }`}
-                    >
-                        {/* Title */}
-                        <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-4">
-                            About
-                        </p>
-                        <h1 className="font-serif text-4xl md:text-5xl text-[#eaeaea] font-light tracking-[0.03em] mb-10">
-                            Genesis Mansilongan
-                        </h1>
+                    {/* Right Column - Scrollable Content */}
+                    <div className="md:col-span-7">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+                            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+                            className="flex flex-col gap-8"
+                        >
+                            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight font-medium">
+                                Hi, I'm Tanya
+                            </h1>
 
-                        {/* Bio */}
-                        <div className="space-y-5 mb-16">
-                            <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8]">
-                                Genesis Mansilongan is a premier fashion styling house dedicated to
-                                elevated visual storytelling. Based in the Philippines, Genesis specializes
-                                in high-fashion editorials, commercial styling, and creative direction that
-                                challenges the boundaries of contemporary aesthetic.
-                            </p>
-                            <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8]">
-                                The approach is rooted in a deep understanding of garment construction,
-                                historical context, and cultural narrative. Every project is a curated
-                                architectural study of the body — a dialogue between texture, form, and
-                                silhouettes that seeks to reveal the soul of the collection.
-                            </p>
-                            <p className="text-[#9a9a9a] text-sm md:text-[15px] font-sans font-light leading-[1.8]">
-                                Having collaborated with leading international publications and iconic
-                                brands like Vogue Philippines, Genesis brings a distinct, cinematic
-                                vision to every shoot. The styling is defined by a refined balance of
-                                avant-garde experimentation and timeless elegance.
-                            </p>
-                        </div>
+                            <div className="space-y-6 text-foreground font-sans font-light leading-relaxed">
+                                <p>
+                                    Photography has been part of me for as long as I can remember. I picked up a camera as a child, inspired by my dad, and more than 22 years later, I'm still just as drawn to what makes an image feel something.
+                                </p>
 
-                        {/* Divider */}
-                        <div className="border-t border-white/[0.08] mb-12" />
+                                <p>
+                                    I'm drawn to natural light, sun flare, light leaks, movement, and blur. Connection, and the details that often get missed. The laughter between people. The bond we share with the animals we love. The hands of someone creating. The stillness before a moment unfolds.
+                                </p>
 
-                        {/* Selected Clients */}
-                        <div className="mb-14">
-                            <h3 className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
-                                Selected Clients
-                            </h3>
-                            <div className="flex flex-wrap gap-x-8 gap-y-3">
-                                {clients.map((client) => (
-                                    <span
-                                        key={client}
-                                        className="font-serif text-lg md:text-xl text-[#eaeaea]/80 font-light tracking-[0.02em]"
-                                    >
-                                        {client}
-                                    </span>
-                                ))}
+                                <p>
+                                    My work has never been about chasing perfect. It's about creating photographs that feel artful, honest, and alive.
+                                </p>
+
+                                <p className="italic mt-8">
+                                    Love, Tanya Ewen
+                                </p>
                             </div>
-                        </div>
-                        {/* Testimonials */}
-                        <div>
-                            <h3 className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light mb-6">
-                                Testimonials
-                            </h3>
-                            <div className="relative h-[120px] md:h-24">
-                                <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={currentTestimonialIndex}
-                                        initial={{ opacity: 1 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeOut" } }}
-                                        className="absolute top-0 left-0 w-full"
-                                    >
-                                        <p className="text-lg text-[#9a9a9a] font-sans font-light leading-relaxed italic">
-                                            {testimonials[currentTestimonialIndex].split('').map((char, index) => (
-                                                <motion.span
-                                                    key={`${currentTestimonialIndex}-${index}`}
-                                                    initial={{ opacity: 0 }}
-                                                    animate={{ opacity: 1 }}
-                                                    transition={{
-                                                        duration: 1,
-                                                        ease: "easeInOut",
-                                                        delay: 0.02 * (index + 1)
-                                                    }}
-                                                >
-                                                    {char}
-                                                </motion.span>
-                                            ))}
-                                        </p>
-                                    </motion.div>
-                                </AnimatePresence>
+
+                            {/* Testimonials */}
+                            <div className="border-t border-foreground/[0.08] pt-8">
+                                <h3 className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-sans font-medium mb-6">
+                                    Testimonials
+                                </h3>
+                                <div className="relative h-[100px] md:h-24">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={currentTestimonialIndex}
+                                            initial={{ opacity: 1 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeOut" } }}
+                                            className="absolute top-0 left-0 w-full"
+                                        >
+                                            <p className="text-lg text-foreground font-sans font-medium leading-relaxed italic">
+                                                {testimonials[currentTestimonialIndex % testimonials.length].split('').map((char, index) => (
+                                                    <motion.span
+                                                        key={`${currentTestimonialIndex}-${index}`}
+                                                        initial={{ opacity: 0 }}
+                                                        animate={{ opacity: 1 }}
+                                                        transition={{
+                                                            duration: 1,
+                                                            ease: "easeInOut",
+                                                            delay: 0.02 * (index + 1)
+                                                        }}
+                                                    >
+                                                        {char}
+                                                    </motion.span>
+                                                ))}
+                                            </p>
+                                        </motion.div>
+                                    </AnimatePresence>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* Divider */}
-                        <div className="border-t border-white/[0.08] mt-14 mb-12" />
+                            {/* Divider */}
+                            <div className="border-t border-foreground/[0.08] my-6" />
 
-                        {/* Contact CTA */}
-                        <div>
-                            <p className="text-[#9a9a9a] text-sm font-sans font-light mb-4">
-                                Interested in working together?
-                            </p>
-                            <Link
-                                href="/contact"
-                                className="inline-block text-xs tracking-[0.3em] uppercase text-[#eaeaea] hover:text-white font-sans font-light border-b border-white/[0.2] hover:border-white/50 pb-1 transition-all duration-500"
-                            >
-                                Get in Touch
-                            </Link>
-                        </div>
+                            {/* Contact CTA */}
+                            <div className="mt-2">
+                                <p className="text-muted-foreground text-sm font-sans font-light mb-4">
+                                    Interested in working together?
+                                </p>
+                                <Link
+                                    href="/contact"
+                                    className="inline-block text-xs tracking-[0.3em] uppercase text-foreground hover:text-foreground font-sans font-light border-b border-foreground/[0.2] hover:border-foreground/50 pb-1 transition-all duration-500"
+                                >
+                                    Get in Touch
+                                </Link>
+                            </div>
+                            {/* Acknowledgment of Country */}
+                            <div className="mt-16 pt-10 border-t border-foreground/[0.05]">
+                                <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-medium mb-4">
+                                    Acknowledgment of Country
+                                </p>
+                                <p className="text-foreground/80 text-sm font-sans font-light leading-relaxed max-w-2xl">
+                                    I acknowledge the Traditional Custodians of the land on which I live, learn, and work: the Boandik people of the Limestone Coast.
+                                </p>
+                                <p className="text-foreground/80 text-sm font-sans font-light leading-relaxed max-w-2xl mt-4">
+                                    I pay my respects to Elders past, present, and emerging, and honour the deep connection First Nations people continue to hold with Country, community, and culture.
+                                </p>
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
             </div>

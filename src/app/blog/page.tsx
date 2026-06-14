@@ -1,0 +1,94 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+
+export default function JournalPage() {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+        const timer = setTimeout(() => setIsVisible(true), 100);
+        return () => clearTimeout(timer);
+    }, []);
+
+    return (
+        <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
+            <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-32 md:pt-40 pb-12 md:pb-20">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+                    transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+                    className="flex flex-col items-center text-center max-w-3xl mx-auto"
+                >
+                    {/* Label & Title */}
+                    <div className="mb-8">
+                        <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-4">
+                            Journal
+                        </p>
+                        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground font-light tracking-[0.03em]">
+                            The Edit by Tanya Ewen
+                        </h1>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="w-16 h-[1px] bg-foreground/40 mb-10" />
+
+                    {/* Lead Paragraph */}
+                    <p className="font-serif text-xl md:text-2xl text-foreground font-light leading-relaxed mb-10">
+                        Portraits and stories celebrating the creative spirit of the Limestone Coast and beyond.
+                    </p>
+
+                    {/* Body Content */}
+                    <div className="flex flex-col gap-6 text-foreground/80 font-sans font-light leading-relaxed text-sm md:text-base text-left md:text-center">
+                        <p>
+                            I'm reaching out because I'm creating a new personal editorial project called <strong className="text-foreground font-medium">The Edit by Tanya Ewen</strong>.
+                        </p>
+
+                        <p>
+                            Over the years, I've found myself drawn to people who are creating something meaningful… artists, makers, chefs, designers, wellness practitioners, and people shaping our region in their own way.
+                        </p>
+
+                        <p>
+                            <em>The Edit</em> is my way of documenting that.
+                        </p>
+
+                        <p>
+                            It's an invitation only series where I'm photographing people whose work, presence, creativity, or energy genuinely inspires me… not as a traditional photoshoot, but as something more honest, intuitive, and artful.
+                        </p>
+
+                        <p>
+                            Each feature will include still imagery, little video moments, and conversation, all created through my lens and featured as part of <em>The Edit by Tanya Ewen</em> across my website and social platforms including Instagram, Facebook, and Pinterest, with collaborative sharing so your feature reaches both of our audiences.
+                        </p>
+
+                        <p>
+                            The purpose is simple… to create something beautiful for our region, celebrate the people behind the work, and build a body of work that feels real, creative, and worth remembering.
+                        </p>
+
+                        <p>
+                            And who knows where it may lead… perhaps a collected series, a printed edition, or something even bigger as <em>The Edit</em> evolves.
+                        </p>
+
+                        <div className="border-t border-foreground/[0.08] my-4 w-full" />
+
+                        <p>
+                            There's no session fee and no obligation to purchase anything. This is simply an invitation to create together.
+                        </p>
+
+                        <p>
+                            If you later fall in love with the imagery and would love the full collection for yourself, your brand, or your business, that option is available, but there's absolutely no pressure.
+                        </p>
+
+                        <p>
+                            As part of being featured, participants understand that the imagery and video created may be used across <em>The Edit by Tanya Ewen</em>, including my website, social media, and future creative features connected to the project.
+                        </p>
+
+                        <p className="text-foreground font-medium mt-6">
+                            If this feels like something you'd love to be part of, I'd love to catch up, hear more about your world, and explore how we could bring your feature to life together.
+                        </p>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+}

@@ -11,7 +11,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const [queryClient] = useState(() => new QueryClient());
 
     return (
-        <ThemeProvider defaultTheme="dark">
+        <ThemeProvider defaultTheme="light">
             <QueryClientProvider client={queryClient}>
                 <TooltipProvider>
                     {children}

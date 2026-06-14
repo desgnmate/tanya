@@ -4,44 +4,44 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4.3%;
-    --foreground: 0 0% 91.8%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
 
-    --card: 0 0% 6.7%;
-    --card-foreground: 0 0% 91.8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
 
-    --popover: 0 0% 6.7%;
-    --popover-foreground: 0 0% 91.8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
 
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 4.3%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 91.8%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 60.4%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 15%;
 
-    --accent: 0 0% 10%;
-    --accent-foreground: 0 0% 91.8%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 91.8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 0 0% 100%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
 
     --radius: 0rem;
 
-    --sidebar-background: 0 0% 6.7%;
-    --sidebar-foreground: 0 0% 91.8%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 0 0% 4.3%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 91.8%;
-    --sidebar-border: 0 0% 12%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 26.1%;
+    --sidebar-primary: 0 0% 9%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 96.1%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 91%;
+    --sidebar-ring: 0 0% 83.9%;
   }
 
   .dark {
@@ -92,7 +92,7 @@
   html {}
 
   body {
-    @apply bg-[#0b0b0b] text-[#eaeaea] font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -103,22 +103,21 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0b0b0b;
+    @apply bg-background;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    @apply bg-foreground/10;
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    @apply bg-foreground/20;
   }
 
   /* Selection */
   ::selection {
-    background: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+    @apply bg-foreground/15 text-foreground;
   }
 
   pre,
@@ -172,4 +171,14 @@ html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+@layer base {
+  .font-sans {
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+
+  .font-serif {
+    font-family: var(--font-playfair), serif;
+  }
 }

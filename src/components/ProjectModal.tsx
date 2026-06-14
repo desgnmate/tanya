@@ -165,13 +165,13 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
 
     return (
         <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b0b0b]/90 backdrop-blur-lg overflow-hidden"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-lg overflow-hidden"
             data-lenis-prevent
         >
             {/* Close Button */}
             <button
                 onClick={onClose}
-                className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-[#9a9a9a] hover:text-white transition-colors duration-300"
+                className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-white/50 hover:text-white transition-colors duration-300 mix-blend-difference"
             >
                 <X size={24} strokeWidth={1} />
             </button>
@@ -182,7 +182,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                     className={cn(
                         "relative flex-1 bg-transparent flex items-center justify-center p-6 md:p-12 lg:p-20 overflow-hidden transition-all duration-500",
                         isMobile ? "cursor-default" : "cursor-none",
-                        isFullScreen && isMobile && "fixed inset-0 z-[150] bg-[#0b0b0b] p-0"
+                        isFullScreen && isMobile && "fixed inset-0 z-[150] bg-background p-0"
                     )}
                     onMouseMove={handleMouseMove}
                     onMouseLeave={() => setHoverSide(null)}
@@ -197,7 +197,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                     {/* Fullscreen Pagination & Close for Mobile */}
                     {isFullScreen && isMobile && (
                         <div className="absolute top-0 left-0 right-0 z-[160] p-6 flex items-center justify-between pointer-events-none">
-                            <p className="text-[11px] tracking-[0.4em] uppercase text-[#eaeaea] font-sans font-medium">
+                            <p className="text-[11px] tracking-[0.4em] uppercase text-foreground font-sans font-medium">
                                 {String(currentImageIndex + 1).padStart(2, '0')} / {String(project.images.length).padStart(2, '0')}
                             </p>
                             <button
@@ -219,7 +219,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                                 e.stopPropagation();
                                 setIsFullScreen(true);
                             }}
-                            className="absolute bottom-6 right-6 z-[120] p-3 bg-black/40 backdrop-blur-md rounded-full text-white/70 border border-white/10 active:scale-95 transition-transform"
+                            className="absolute bottom-6 right-6 z-[120] p-3 bg-background/40 backdrop-blur-md rounded-full text-foreground/70 border border-foreground/10 active:scale-95 transition-transform"
                         >
                             <Maximize2 size={18} strokeWidth={1.5} />
                         </button>
@@ -237,7 +237,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
 
                         return (
                             <div
-                                className="fixed pointer-events-none z-[120] flex flex-col items-center gap-3 transition-transform duration-300 ease-out"
+                                className="fixed pointer-events-none z-[120] flex flex-col items-center gap-3 transition-transform duration-300 ease-out mix-blend-difference"
                                 style={{
                                     left: mousePos.x,
                                     top: mousePos.y,
@@ -253,35 +253,37 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                                         viewBox={`0 0 ${size} ${size}`}
                                         shapeRendering="geometricPrecision"
                                     >
-                                        {/* Background track (Solid border part) */}
+                                        {/* Background track */}
                                         <circle
                                             cx={size / 2}
                                             cy={size / 2}
                                             r={radius}
                                             fill="none"
-                                            stroke="rgba(255,255,255,0.15)"
+                                            stroke="white"
                                             strokeWidth={strokeWidth}
+                                            className="opacity-20"
                                         />
-                                        {/* Progress arc (Brighter solid part) */}
+                                        {/* Progress arc */}
                                         <circle
                                             cx={size / 2}
                                             cy={size / 2}
                                             r={radius}
                                             fill="none"
-                                            stroke={isEnd ? "#ffffff" : "rgba(255,255,255,0.6)"}
+                                            stroke="white"
                                             strokeWidth={strokeWidth}
                                             strokeDasharray={circumference}
                                             strokeDashoffset={dashOffset}
                                             strokeLinecap="round"
-                                            className="transition-all duration-500 ease-out"
+                                            className={cn(
+                                                "transition-all duration-500 ease-out",
+                                                isEnd ? "opacity-100" : "opacity-60"
+                                            )}
                                             style={{
                                                 transform: 'rotate(-90deg)',
                                                 transformOrigin: '50% 50%',
                                             }}
                                         />
                                     </svg>
-                                    {/* Background fill - Restored to original look */}
-                                    <div className="absolute inset-0 rounded-full bg-black/20 backdrop-blur-sm" />
                                     {/* Arrow */}
                                     {hoverSide === 'left' ? (
                                         <ArrowLeft size={18} className="text-white relative z-20" strokeWidth={1.5} />
@@ -289,7 +291,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                                         <ArrowRight size={18} className="text-white relative z-20" strokeWidth={1.5} />
                                     )}
                                 </div>
-                                <span className={`text-[10px] tracking-[0.3em] uppercase font-sans font-medium transition-colors duration-300 ${isEnd ? 'text-white' : 'text-white/60'}`}>
+                                <span className={cn(
+                                    "text-[10px] tracking-[0.3em] uppercase font-sans font-medium transition-colors duration-300",
+                                    isEnd ? "text-white" : "text-white/60"
+                                )}>
                                     {hoverSide === 'left'
                                         ? (isFirstImage ? 'PREV PROJECT' : 'PREV')
                                         : (isLastImage ? 'NEXT PROJECT' : 'NEXT')}
@@ -356,38 +361,38 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
 
                 {/* Right: Info Panel */}
                 <div className={cn(
-                    "w-full md:w-[450px] lg:w-[550px] bg-[#0b0b0b]/40 backdrop-blur-md p-8 md:p-12 lg:p-16 flex flex-col justify-between border-l border-white/[0.05] transition-all duration-500",
+                    "w-full md:w-[450px] lg:w-[550px] bg-card/40 backdrop-blur-md p-8 md:p-12 lg:p-16 flex flex-col justify-between border-l border-foreground/[0.05] transition-all duration-500",
                     isFullScreen && isMobile && "opacity-0 pointer-events-none translate-y-10"
                 )}>
                     <div>
                         <div className="flex items-center justify-between mb-8">
-                            <p className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a] font-sans font-light">
+                            <p className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-sans font-medium">
                                 {project.category}
                             </p>
-                            <span className="text-[10px] tracking-[0.3em] uppercase text-[#9a9a9a]/40 font-sans font-light">
+                             <span className="text-[10px] tracking-[0.3em] uppercase text-foreground/30 font-sans font-medium">
                                 {project.year}
                             </span>
                         </div>
 
-                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#eaeaea] font-light tracking-[0.02em] mb-8 leading-tight">
+                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground font-medium tracking-[0.02em] mb-8 leading-tight">
                             {project.title}
                         </h2>
 
-                        <p className="text-[#9a9a9a] text-sm md:text-base font-sans font-light leading-relaxed mb-12 max-w-md">
+                        <p className="text-foreground/70 text-sm md:text-base font-sans font-medium leading-relaxed mb-12 max-w-md">
                             {project.description}
                         </p>
 
                         {/* Pagination Indicator */}
                         <div className="flex items-center gap-4 mb-16">
-                            <div className="h-[1px] w-12 bg-white/20" />
-                            <p className="text-[11px] tracking-[0.4em] uppercase text-[#eaeaea] font-sans font-medium">
+                            <div className="h-[1px] w-12 bg-foreground/20" />
+                            <p className="text-[11px] tracking-[0.4em] uppercase text-foreground font-sans font-medium">
                                 {String(currentImageIndex + 1).padStart(2, '0')} / {String(project.images.length).padStart(2, '0')}
                             </p>
                         </div>
                     </div>
 
                     {/* Footer Navigation (Project to Project) */}
-                    <div className="flex items-center justify-between mt-auto pt-8 border-t border-white/[0.05]">
+                    <div className="flex items-center justify-between mt-auto pt-8 border-t border-foreground/[0.05]">
                         <button
                             onClick={() => {
                                 const currentIndex = allProjects.findIndex((p) => p.id === project.id);
@@ -396,13 +401,13 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                             }}
                             className="flex flex-col items-start gap-2 group transition-all duration-300"
                         >
-                            <div className="flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors">
-                                <ArrowLeft size={16} strokeWidth={1} />
-                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light">
+                             <div className="flex items-center gap-2 text-foreground/60 group-hover:text-foreground transition-colors">
+                                <ArrowLeft size={16} strokeWidth={1.5} />
+                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-medium">
                                     PREV PROJECT
                                 </span>
                             </div>
-                            <span className="text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors">
+                            <span className="text-[11px] text-foreground/50 font-medium truncate max-w-[150px] group-hover:text-foreground/80 transition-colors">
                                 {allProjects[(allProjects.findIndex(p => p.id === project.id) - 1 + allProjects.length) % allProjects.length].title}
                             </span>
                         </button>
@@ -415,13 +420,13 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                             }}
                             className="flex flex-col items-end gap-2 group transition-all duration-300"
                         >
-                            <div className="flex items-center gap-2 text-[#9a9a9a] group-hover:text-white transition-colors">
-                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-light">
+                             <div className="flex items-center gap-2 text-foreground/60 group-hover:text-foreground transition-colors">
+                                <span className="text-[10px] tracking-[0.2em] uppercase font-sans font-medium">
                                     NEXT PROJECT
                                 </span>
-                                <ArrowRight size={16} strokeWidth={1} />
+                                <ArrowRight size={16} strokeWidth={1.5} />
                             </div>
-                            <span className="text-[11px] text-[#eaeaea]/40 font-light truncate max-w-[150px] group-hover:text-[#eaeaea]/60 transition-colors">
+                            <span className="text-[11px] text-foreground/50 font-medium truncate max-w-[150px] group-hover:text-foreground/80 transition-colors">
                                 {allProjects[(allProjects.findIndex(p => p.id === project.id) + 1) % allProjects.length].title}
                             </span>
                         </button>
