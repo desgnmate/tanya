@@ -1,55 +1,51 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { CSSProperties } from 'react';
 
-const videoCount = 8;
-const slotCount = 10;
+const collageVideos = [0, 4, 2, 7, 1, 6, 3, 5];
 
 const positions = [
-  { className: 'absolute top-[6%] left-[8%] w-[160px] h-[160px] md:w-[220px] md:h-[220px] object-cover', opacity: 0.55, delay: 0, animDelay: '-6s', duration: 13, direction: 'down' as const },
-  { className: 'absolute top-[2%] right-[12%] w-[150px] h-[150px] md:w-[200px] md:h-[200px] object-cover', opacity: 0.4, delay: 0.3, animDelay: '-6s', duration: 11, direction: 'up' as const },
-  { className: 'absolute bottom-[6%] left-[4%] w-[150px] h-[150px] md:w-[210px] md:h-[210px] object-cover', opacity: 0.35, delay: 0.6, animDelay: '-14s', duration: 12, direction: 'up' as const },
-  { className: 'absolute bottom-[8%] right-[18%] w-[140px] h-[140px] md:w-[190px] md:h-[190px] object-cover', opacity: 0.3, delay: 0.5, animDelay: '-4s', duration: 10, direction: 'down' as const },
-  { className: 'absolute top-[8%] right-[2%] w-[130px] h-[130px] md:w-[170px] md:h-[170px] object-cover', opacity: 0.2, delay: 0.9, animDelay: '-18s', duration: 9, direction: 'down' as const },
-  { className: 'absolute top-[22%] left-[36%] w-[150px] h-[150px] md:w-[200px] md:h-[200px] object-cover', opacity: 0.45, delay: 0.2, animDelay: '-2s', duration: 14, direction: 'up' as const },
-  { className: 'absolute top-[4%] left-[45%] w-[130px] h-[130px] md:w-[180px] md:h-[180px] object-cover', opacity: 0.35, delay: 0.7, animDelay: '-10s', duration: 12, direction: 'down' as const },
-  { className: 'absolute top-[38%] right-[4%] w-[140px] h-[140px] md:w-[190px] md:h-[190px] object-cover', opacity: 0.4, delay: 0.4, animDelay: '-8s', duration: 11, direction: 'up' as const },
-  { className: 'absolute bottom-[20%] right-[36%] w-[150px] h-[150px] md:w-[200px] md:h-[200px] object-cover', opacity: 0.3, delay: 0.8, animDelay: '-3s', duration: 13, direction: 'down' as const },
-  { className: 'absolute bottom-[14%] left-[40%] w-[140px] h-[140px] md:w-[190px] md:h-[190px] object-cover', opacity: 0.35, delay: 1.0, animDelay: '-16s', duration: 10, direction: 'up' as const },
+  { className: 'absolute top-[7%] left-[7%] w-[132px] h-[190px] md:w-[190px] md:h-[275px]', opacity: 0.5, delay: 0, duration: 12, driftX: 18, driftY: 12, rotation: -2, scale: 1.03 },
+  { className: 'absolute top-[9%] right-[10%] w-[124px] h-[178px] md:w-[178px] md:h-[256px]', opacity: 0.38, delay: 0.7, duration: 14, driftX: -16, driftY: 16, rotation: 2, scale: 1.02 },
+  { className: 'absolute bottom-[8%] left-[12%] w-[126px] h-[180px] md:w-[182px] md:h-[262px]', opacity: 0.34, delay: 1.2, duration: 13, driftX: 14, driftY: -16, rotation: 2, scale: 1.04 },
+  { className: 'absolute bottom-[9%] right-[11%] w-[132px] h-[190px] md:w-[190px] md:h-[275px]', opacity: 0.3, delay: 0.35, duration: 15, driftX: -18, driftY: -12, rotation: -2, scale: 1.03 },
+  { className: 'absolute top-[34%] left-[2%] w-[108px] h-[156px] md:w-[156px] md:h-[226px]', opacity: 0.28, delay: 1.8, duration: 16, driftX: 12, driftY: 10, rotation: -3, scale: 1.02 },
+  { className: 'absolute top-[31%] right-[3%] w-[112px] h-[162px] md:w-[162px] md:h-[234px]', opacity: 0.3, delay: 1.45, duration: 17, driftX: -12, driftY: 14, rotation: 3, scale: 1.02 },
+  { className: 'absolute top-[4%] left-[40%] w-[100px] h-[144px] md:w-[144px] md:h-[208px]', opacity: 0.25, delay: 2.1, duration: 18, driftX: 10, driftY: 8, rotation: 2, scale: 1.02 },
+  { className: 'absolute bottom-[4%] right-[39%] w-[104px] h-[150px] md:w-[150px] md:h-[216px]', opacity: 0.24, delay: 2.5, duration: 19, driftX: -10, driftY: -8, rotation: -2, scale: 1.02 },
 ];
 
-function shuffleVideos(): number[] {
-  const pool = Array.from({ length: videoCount }, (_, i) => i);
-  const result: number[] = [];
-  for (let i = 0; i < slotCount; i++) {
-    const idx = Math.floor(Math.random() * pool.length);
-    result.push(pool[idx]);
+const collageKeyframes = `
+@keyframes collage-drift {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.96);
   }
-  return result;
+  14% {
+    opacity: var(--target-opacity);
+  }
+  50% {
+    opacity: var(--target-opacity);
+    transform: translate3d(var(--drift-x), var(--drift-y), 0) rotate(var(--rotation)) scale(var(--scale));
+  }
+  86% {
+    opacity: var(--target-opacity);
+  }
 }
-
-const randomVideos = shuffleVideos();
-
-const scrollKeyframes = `
-@keyframes scroll-down {
-  from { transform: translate3d(0, -100vh, 0); }
-  to { transform: translate3d(0, 100vh, 0); }
-}
-@keyframes scroll-up {
-  from { transform: translate3d(0, 100vh, 0); }
-  to { transform: translate3d(0, -100vh, 0); }
-}
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: var(--target-opacity); }
+@media (prefers-reduced-motion: reduce) {
+  .loading-collage-tile {
+    animation: none !important;
+    opacity: var(--target-opacity) !important;
+    transform: none !important;
+  }
 }
 `;
 
 export default function LoadingScreen() {
     const [show, setShow] = useState(true);
     const [textVisible, setTextVisible] = useState(false);
-    const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
     const handleDismiss = () => {
         if (textVisible) {
@@ -70,12 +66,6 @@ export default function LoadingScreen() {
             setShow(false);
             sessionStorage.setItem('tanya_splash_seen', '1');
         }, 3000);
-
-        positions.forEach((pos, i) => {
-            setTimeout(() => {
-                videoRefs.current[i]?.play().catch(() => {});
-            }, pos.delay * 1000);
-        });
 
         return () => {
             clearTimeout(textTimer);
@@ -98,32 +88,37 @@ export default function LoadingScreen() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
-                    <style>{scrollKeyframes}</style>
+                    <style>{collageKeyframes}</style>
 
-                    {/* Floating Videos */}
-                    {positions.map((pos, i) => (
-                        <div
-                            key={i}
-                            className={pos.className}
-                            style={{
-                                '--target-opacity': pos.opacity,
-                                opacity: 0,
-                                animation: `${pos.direction === 'down' ? 'scroll-down' : 'scroll-up'} ${pos.duration}s linear ${pos.animDelay} infinite, fade-in 0.6s ease-out ${pos.delay}s forwards`,
-                                willChange: 'transform, opacity',
-                                backfaceVisibility: 'hidden',
-                            } as React.CSSProperties}
-                        >
-                            <video
-                                ref={el => { videoRefs.current[i] = el; }}
-                                src={`/videos/opt${randomVideos[i] + 1}.mp4`}
-                                loop
-                                muted
-                                playsInline
-                                disableRemotePlayback
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                    ))}
+                    {/* Floating collage */}
+                    {positions.map((pos, i) => {
+                        const tileStyle = {
+                            '--target-opacity': pos.opacity,
+                            '--drift-x': `${pos.driftX}px`,
+                            '--drift-y': `${pos.driftY}px`,
+                            '--rotation': `${pos.rotation}deg`,
+                            '--scale': pos.scale,
+                            animation: `collage-drift ${pos.duration}s cubic-bezier(0.45, 0, 0.55, 1) ${pos.delay}s infinite`,
+                            animationFillMode: 'both',
+                            willChange: 'transform, opacity',
+                            backfaceVisibility: 'hidden',
+                        } as CSSProperties;
+
+                        return (
+                            <div key={i} className={`${pos.className} loading-collage-tile`} style={tileStyle}>
+                                <video
+                                    src={`/videos/opt${collageVideos[i] + 1}.mp4`}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    preload="auto"
+                                    disableRemotePlayback
+                                    className="h-full w-full object-cover"
+                                />
+                            </div>
+                        );
+                    })}
 
                     {/* Center Logo */}
                     <motion.div

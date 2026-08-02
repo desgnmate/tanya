@@ -419,6 +419,21 @@ export const projects: Project[] = [
     "featured": true
   },
   {
+    "id": "personal-branding-branding-10",
+    "title": "Branding 10",
+    "category": "Personal Branding/ Headshots",
+    "year": "2025",
+    "description": "A professional personal branding and headshot session: Branding 10.",
+    "thumbnail": "/projects/personal-branding/branding addition.jpeg",
+    "images": [
+      {
+        "url": "/projects/personal-branding/branding addition.jpeg",
+        "alt": "Branding 10"
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "lifestyle-1950_s-shoot",
     "title": "1950s Shoot",
     "category": "Lifestyle",
@@ -1073,6 +1088,55 @@ export const projects: Project[] = [
       { "url": "/projects/lifestyle/abby-cupcakes/_TO12904.jpg", "alt": "_TO12904" },
       { "url": "/projects/lifestyle/abby-cupcakes/_TO12916.jpg", "alt": "_TO12916" },
       { "url": "/projects/lifestyle/abby-cupcakes/_TO12974.jpg", "alt": "_TO12974" }
+    ],
+    "featured": true
+  },
+  {
+    "id": "lifestyle-lifestyle-5",
+    "title": "Lifestyle 5",
+    "category": "Lifestyle",
+    "year": "2025",
+    "description": "Lifestyle photography collection: Lifestyle 5.",
+    "thumbnail": "/projects/lifestyle/lifestyle-5/lifestyle-5-1.png",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle-5/lifestyle-5-1.png",
+        "alt": "Lifestyle 5 - Couple with dog"
+      },
+      {
+        "url": "/projects/lifestyle/lifestyle-5/lifestyle-5-2.png",
+        "alt": "Lifestyle 5 - Couple portrait"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "lifestyle-lifestyle-addition",
+    "title": "Lifestyle Addition",
+    "category": "Lifestyle",
+    "year": "2025",
+    "description": "Lifestyle photography collection: Lifestyle Addition.",
+    "thumbnail": "/projects/lifestyle/lifestyle addition.png",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle addition.png",
+        "alt": "Lifestyle Addition"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "lifestyle-lifestyle-addition-2",
+    "title": "Lifestyle Addition 2",
+    "category": "Lifestyle",
+    "year": "2025",
+    "description": "Lifestyle photography collection: Lifestyle Addition 2.",
+    "thumbnail": "/projects/lifestyle/lifestyle additon 2.png",
+    "images": [
+      {
+        "url": "/projects/lifestyle/lifestyle additon 2.png",
+        "alt": "Lifestyle Addition 2"
+      }
     ],
     "featured": true
   },

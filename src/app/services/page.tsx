@@ -99,21 +99,21 @@ export default function ServicesPage() {
             title: 'Lifestyle & Families',
             subtitle: 'Service 2',
             description: 'Capturing the narrative of modern spaces and luxury living. We specialize in architectural storytelling and interior photography that highlights form and light.',
-            image: '/projects/lifestyle-realestate/main.png'
+            image: '/projects/lifestyle/lifestyle-5/lifestyle-5-1.png'
         },
         {
             id: '03',
             title: 'Portraits & Womanhood',
             subtitle: 'Service 3',
             description: 'Artistic studies of womanhood and family bonds. We create emotive, cinematic portraits that celebrate the strength and beauty of the individual and the home.',
-            image: '/projects/portraits-womanhood/main.png'
+            image: '/projects/lifestyle/lifestyle-2/0T0A5929-2-2.jpg'
         },
     ];
 
     return (
         <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
             {/* Header Section */}
-            <header className="pt-32 md:pt-40 pb-20 px-6 md:px-10 lg:px-16 max-w-[1600px] mx-auto border-b border-foreground/[0.05]">
+            <header className="pt-32 md:pt-40 pb-20 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto border-b border-foreground/[0.05]">
                 <div
                     className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 >
@@ -136,7 +136,7 @@ export default function ServicesPage() {
             </header>
 
             {/* Services List */}
-            <main className="max-w-[1600px] mx-auto">
+            <main className="max-w-[1800px] mx-auto">
                 {services.map((service, index) => (
                     <ServiceSection key={service.title} service={service} isVisible={isVisible} />
                 ))}

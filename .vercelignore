@@ -1,0 +1,20 @@
+# Local/build artifacts
+.agent
+.next
+.open-next
+node_modules
+
+# Original source media; deployed copies live under public/
+Abby Cupcakes resized
+Additional Mixture of images
+Lifestyle 4
+image assets from IG
+new design draft
+videos
+
+# Unused root branding files
+Favicon.png
+Tanya logo.png
+Tanya picture.jpg
+Tanya SVG.svg
+generate_fur.js
