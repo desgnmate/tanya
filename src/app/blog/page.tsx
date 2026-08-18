@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const ambientImages = [
     { src: '/projects/personal-branding/branding-4/0T0A0349EDIT.jpg', className: 'left-[3%] top-[18%] w-36 md:left-[7%] md:w-52', delay: 0, duration: 14 },
-    { src: '/projects/lifestyle/lifestyle-5/lifestyle-5-1.png', className: 'right-[3%] top-[14%] w-40 md:right-[7%] md:w-56', delay: 2.5, duration: 16 },
+    { src: '/projects/lifestyle/lifestyle addition.png', className: 'right-[3%] top-[14%] w-40 md:right-[7%] md:w-56', delay: 2.5, duration: 16 },
     { src: '/projects/lifestyle/lifestyle-2/0T0A5929-2-2.jpg', className: 'left-[6%] top-[50%] w-40 md:left-[13%] md:w-52', delay: 5, duration: 15 },
     { src: '/projects/lifestyle/lifestyle-3/0T0A6733.jpg', className: 'right-[6%] top-[45%] w-36 md:right-[14%] md:w-48', delay: 1.5, duration: 17 },
     { src: '/projects/lifestyle/1950_s-shoot/_TO19155.jpg', className: 'left-[2%] top-[78%] w-40 md:left-[8%] md:w-56', delay: 7, duration: 18 },

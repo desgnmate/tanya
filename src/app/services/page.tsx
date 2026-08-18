@@ -99,7 +99,7 @@ export default function ServicesPage() {
             title: 'Lifestyle & Families',
             subtitle: 'Service 2',
             description: 'Capturing the narrative of modern spaces and luxury living. We specialize in architectural storytelling and interior photography that highlights form and light.',
-            image: '/projects/lifestyle/lifestyle-5/lifestyle-5-1.png'
+            image: '/projects/lifestyle/lifestyle addition.png'
         },
         {
             id: '03',

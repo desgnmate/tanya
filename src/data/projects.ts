@@ -1092,25 +1092,6 @@ export const projects: Project[] = [
     "featured": true
   },
   {
-    "id": "lifestyle-lifestyle-5",
-    "title": "Lifestyle 5",
-    "category": "Lifestyle",
-    "year": "2025",
-    "description": "Lifestyle photography collection: Lifestyle 5.",
-    "thumbnail": "/projects/lifestyle/lifestyle-5/lifestyle-5-1.png",
-    "images": [
-      {
-        "url": "/projects/lifestyle/lifestyle-5/lifestyle-5-1.png",
-        "alt": "Lifestyle 5 - Couple with dog"
-      },
-      {
-        "url": "/projects/lifestyle/lifestyle-5/lifestyle-5-2.png",
-        "alt": "Lifestyle 5 - Couple portrait"
-      }
-    ],
-    "featured": true
-  },
-  {
     "id": "lifestyle-lifestyle-addition",
     "title": "Lifestyle Addition",
     "category": "Lifestyle",
@@ -1120,22 +1101,11 @@ export const projects: Project[] = [
     "images": [
       {
         "url": "/projects/lifestyle/lifestyle addition.png",
-        "alt": "Lifestyle Addition"
-      }
-    ],
-    "featured": true
-  },
-  {
-    "id": "lifestyle-lifestyle-addition-2",
-    "title": "Lifestyle Addition 2",
-    "category": "Lifestyle",
-    "year": "2025",
-    "description": "Lifestyle photography collection: Lifestyle Addition 2.",
-    "thumbnail": "/projects/lifestyle/lifestyle additon 2.png",
-    "images": [
+        "alt": "Couple holding their dog"
+      },
       {
         "url": "/projects/lifestyle/lifestyle additon 2.png",
-        "alt": "Lifestyle Addition 2"
+        "alt": "Couple embracing while holding their dog"
       }
     ],
     "featured": true
