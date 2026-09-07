@@ -66,20 +66,20 @@ def check_accessibility(file_path: Path) -> list:
                     issues.append("Button without accessible text")
                     break
         
-        # Check for missing lang attribute
-        if '<html' in content.lower() and 'lang=' not in content.lower():
+        # Check for missing lang attribute on html tag
+        if bool(re.search(r'<html[\s>]', content, re.I)) and 'lang=' not in content.lower():
             issues.append("Missing lang attribute on <html>")
         
         # Check for missing skip link
-        if '<main' in content.lower() or '<body' in content.lower():
-            if 'skip' not in content.lower() and '#main' not in content.lower():
+        if bool(re.search(r'<(?:main|body)[\s>]', content, re.I)):
+            if 'skip' not in content.lower() and '#main' not in content.lower() and 'main-content' not in content.lower():
                 issues.append("Consider adding skip-to-main-content link")
         
-        # Check for click handlers without keyboard support
-        onclick_count = content.lower().count('onclick=')
+        # Check for click handlers on non-interactive elements without keyboard support
+        non_button_clicks = re.findall(r'<(?:div|span|motion\.\w+|section|article)[^>]*\bonClick\b', content, re.IGNORECASE)
         onkeydown_count = content.lower().count('onkeydown=') + content.lower().count('onkeyup=')
-        if onclick_count > 0 and onkeydown_count == 0:
-            issues.append("onClick without keyboard handler (onKeyDown)")
+        if non_button_clicks and onkeydown_count == 0:
+            issues.append("onClick on non-interactive element without keyboard handler (onKeyDown)")
         
         # Check for tabIndex misuse
         if 'tabindex=' in content.lower():

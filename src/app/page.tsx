@@ -1,139 +1,194 @@
-'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import CinematicHero from '@/components/CinematicHero';
+import Reveal from '@/components/Reveal';
+import SocialLinks from '@/components/SocialLinks';
+import { projects } from '@/data/projects';
 
-import React, { useState, useEffect, useRef } from 'react';
-import MasonryGrid from '@/components/MasonryGrid';
-import { projects, categories, type Category, type Project } from '@/data/projects';
-import ProjectModal from '@/components/ProjectModal';
-import { cn } from '@/lib/utils';
-import { ChevronDown } from 'lucide-react';
+const featuredIds = [
+  'personal-branding-branding-file-1',
+  'lifestyle-lifestyle-1',
+  'personal-branding-branding-8',
+  'lifestyle-abby-cupcakes',
+];
 
-const homeCategories = categories.filter(c => c !== 'Fur project');
-const homeProjects = projects.filter(p => p.category !== 'Fur project' && p.id !== 'portraits-womanhood');
+const featuredProjects = featuredIds
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project): project is NonNullable<typeof project> => Boolean(project));
+
+const services = [
+  {
+    title: 'Personal branding and headshots',
+    description: 'Intentional portraits that help people recognise you and trust the work you do.',
+  },
+  {
+    title: 'Portraits and womanhood',
+    description: 'Warm, guided sessions made to feel relaxed, personal and honest.',
+  },
+  {
+    title: 'Lifestyle and families',
+    description: 'Natural photographs of the people, relationships and details that matter to you.',
+  },
+  {
+    title: 'Content and food',
+    description: 'Story-led photography for makers, hospitality, products and everyday brand moments.',
+  },
+];
+
+const process = [
+  {
+    title: 'Tell me what you are planning',
+    description: 'Share the kind of session you need, your preferred timing and what you want the images to achieve.',
+  },
+  {
+    title: 'We shape the shoot together',
+    description: 'We talk through location, clothing, mood and the small details so you arrive feeling prepared.',
+  },
+  {
+    title: 'You are guided throughout',
+    description: 'There is no pressure to know how to pose. Tanya keeps the experience calm, clear and natural.',
+  },
+];
 
 export default function HomePage() {
-    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [activeFilter, setActiveFilter] = useState<'ALL' | Category>('ALL');
-    const [filteredProjects, setFilteredProjects] = useState(homeProjects);
-    const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
+  return (
+    <div className="bg-[#f0f0f0] text-[#2a2a2a]">
+      <CinematicHero />
 
-    useEffect(() => {
-        if (activeFilter === 'ALL') {
-            setFilteredProjects(homeProjects);
-        } else {
-            setFilteredProjects(homeProjects.filter(p => p.category === activeFilter));
-        }
-    }, [activeFilter]);
+      <section className="mx-auto max-w-[1800px] px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <Reveal className="max-w-5xl">
+          <h2 className="text-balance font-sans text-[clamp(2.8rem,6vw,6.8rem)] font-light leading-[0.88] tracking-[-0.055em]">
+            Photographs with feeling, made for real life and real work.
+          </h2>
+        </Reveal>
 
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setIsFilterOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
+        <div className="mt-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <p className="max-w-sm text-base leading-[1.45]">
+              Tanya brings more than 22 years behind the camera to sessions that feel thoughtful, easy and true to the person in front of her.
+            </p>
+            <Link
+              href="/services"
+              className="mt-7 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.15em] transition-opacity hover:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a2a2a]"
+            >
+              Explore services
+              <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </Link>
+          </Reveal>
 
-    const handleProjectClick = (project: Project) => {
-        setSelectedProject(project);
-        setIsModalOpen(true);
-    };
-
-    const handleProjectChange = (projectId: string) => {
-        const nextProject = homeProjects.find(p => p.id === projectId);
-        if (nextProject) {
-            setSelectedProject(nextProject);
-        }
-    };
-
-    const currentFilters: ('ALL' | Category)[] = ['ALL', ...homeCategories];
-
-    return (
-        <div className="min-h-screen bg-background text-foreground">
-            {/* Selection Header */}
-            <div className="pt-32 md:pt-35 px-6 md:px-10 lg:px-16 max-w-[1800px] mx-auto mb-8 pb-4">
-                <div className="flex flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-3 shrink-0">
-                        <span className="w-1 h-1 bg-foreground/40 rounded-full" />
-                        <h2 className="text-[11px] tracking-[0.35em] uppercase font-sans font-medium text-foreground">
-                            Selected Works
-                        </h2>
-                        <span className="text-[10px] font-sans font-medium text-foreground/40">
-                            {filteredProjects.length}
-                        </span>
-                    </div>
-
-                    {/* Desktop Tabs */}
-                    <div className="hidden md:flex flex-wrap gap-x-8 gap-y-3">
-                        {currentFilters.map((filter) => (
-                            <button
-                                key={filter}
-                                onClick={() => setActiveFilter(filter)}
-                                className={cn(
-                                    "relative text-[10px] tracking-[0.2em] uppercase font-sans font-medium transition-all duration-300 whitespace-nowrap",
-                                    activeFilter === filter ? "text-foreground opacity-100" : "text-foreground/40 hover:opacity-100"
-                                )}
-                            >
-                                {filter}
-                                {activeFilter === filter && (
-                                    <span className="absolute -bottom-3 left-0 right-0 h-[1px] bg-foreground/40" />
-                                )}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* Mobile Filter Dropdown */}
-                    <div className="md:hidden relative flex-1 flex justify-end min-w-0" ref={dropdownRef}>
-                        <button
-                            onClick={() => setIsFilterOpen(!isFilterOpen)}
-                            className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase font-sans bg-foreground/[0.03] px-4 py-2 rounded-full border border-foreground/10 max-w-[150px] sm:max-w-[200px] font-medium"
-                        >
-                            <span className="shrink-0 text-foreground/60">FILTER:</span>
-                            <span className="text-foreground opacity-100 truncate inline-block">{activeFilter}</span>
-                            <ChevronDown className={cn("w-3 h-3 shrink-0 transition-transform duration-300 ml-1 text-foreground", isFilterOpen && "rotate-180")} />
-                        </button>
-
-                        {isFilterOpen && (
-                            <div className="absolute top-full right-0 mt-2 bg-card border border-foreground/[0.08] rounded-sm shadow-2xl shadow-foreground/10 z-50 min-w-[180px] py-1 overflow-hidden">
-                                {currentFilters.map((filter) => (
-                                    <button
-                                        key={filter}
-                                        onClick={() => {
-                                            setActiveFilter(filter);
-                                            setIsFilterOpen(false);
-                                        }}
-                                        className={cn(
-                                            "w-full text-left px-5 py-3 text-[10px] tracking-[0.15em] uppercase font-sans transition-colors whitespace-nowrap",
-                                            activeFilter === filter ? "bg-foreground text-background font-medium" : "text-muted-foreground hover:bg-foreground/5"
-                                        )}
-                                    >
-                                        {filter}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            {services.map((service, index) => (
+              <Reveal key={service.title} delay={index * 0.06}>
+                <div className="grid grid-cols-1 gap-3 border-b border-[#2a2a2a]/35 py-7 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.8fr)] md:gap-8">
+                  <h3 className="text-balance text-xl font-normal leading-[1.05] tracking-[-0.025em] md:text-2xl">
+                    {service.title}
+                  </h3>
+                  <p className="max-w-md text-sm leading-[1.45] text-[#2a2a2a]/80">
+                    {service.description}
+                  </p>
                 </div>
-            </div>
-
-            {/* Gallery Grid */}
-            <div className="pb-28">
-                <MasonryGrid projects={filteredProjects} onProjectClick={handleProjectClick} />
-            </div>
-
-            {/* Project Modal */}
-            {selectedProject && (
-                <ProjectModal
-                    project={selectedProject}
-                    allProjects={homeProjects}
-                    isOpen={isModalOpen}
-                    onClose={() => setIsModalOpen(false)}
-                    onProjectChange={handleProjectChange}
-                />
-            )}
-
+              </Reveal>
+            ))}
+          </div>
         </div>
-    );
+      </section>
+
+      <section className="mx-auto max-w-[1800px] px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <Reveal>
+          <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 className="text-balance font-sans text-[clamp(2.8rem,5.2vw,6rem)] font-light leading-[0.9] tracking-[-0.05em]">
+              Selected work
+            </h2>
+            <Link
+              href="/work"
+              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#2a2a2a] px-5 text-[11px] font-medium uppercase tracking-[0.15em] text-[#fafafa] transition-colors duration-300 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a2a2a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0f0f0] active:scale-[0.98]"
+            >
+              View all work
+              <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-14 md:grid-cols-2">
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.id} delay={(index % 2) * 0.08}>
+              <Link href="/work" className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a2a2a]">
+                <div className={`relative overflow-hidden bg-[#d6d6d6] ${index % 3 === 1 ? 'aspect-[4/5]' : 'aspect-[5/6]'}`}>
+                  <Image
+                    src={project.thumbnail}
+                    alt={`${project.title}, photographed by Tanya Ewen`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+                  />
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-6">
+                  <div>
+                    <h3 className="text-xl font-normal tracking-[-0.025em] md:text-2xl">{project.title}</h3>
+                    <p className="mt-1 text-xs uppercase tracking-[0.12em] text-[#2a2a2a]/65">{project.category}</p>
+                  </div>
+                  <ArrowRight className="mt-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1" size={18} strokeWidth={1.5} aria-hidden="true" />
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1800px] px-6 py-24 md:px-10 md:py-36 lg:px-16">
+        <Reveal className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+          <blockquote className="lg:col-span-8">
+            <p className="text-balance font-sans text-[clamp(2.35rem,4.8vw,5.6rem)] font-light leading-[0.95] tracking-[-0.045em]">
+              “The shoot was relaxed and great fun. The photos Tanya took were beautiful.”
+            </p>
+            <footer className="mt-7 text-sm font-medium uppercase tracking-[0.14em]">Fiona</footer>
+          </blockquote>
+          <div className="lg:col-span-3 lg:col-start-10">
+            <p className="max-w-sm text-sm leading-[1.45] text-[#2a2a2a]/80">
+              You do not need to feel camera-ready before you arrive. The session is designed to help you settle in and feel like yourself.
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-[1800px] px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <Reveal className="max-w-4xl">
+          <h2 className="text-balance font-sans text-[clamp(2.8rem,5.2vw,6rem)] font-light leading-[0.9] tracking-[-0.05em]">
+            A simple way to begin.
+          </h2>
+        </Reveal>
+        <div className="mt-14 max-w-5xl">
+          {process.map((item, index) => (
+            <Reveal key={item.title} delay={index * 0.07}>
+              <div className="grid grid-cols-1 gap-3 border-b border-[#2a2a2a]/35 py-8 md:grid-cols-[minmax(0,0.8fr)_minmax(18rem,1fr)] md:gap-12">
+                <h3 className="text-2xl font-normal leading-[1.05] tracking-[-0.025em] md:text-3xl">{item.title}</h3>
+                <p className="max-w-xl text-base leading-[1.45] text-[#2a2a2a]/80">{item.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1800px] px-6 pb-28 pt-20 md:px-10 md:pb-36 md:pt-28 lg:px-16">
+        <Reveal>
+          <div className="border-t border-[#2a2a2a] pt-12 md:pt-16">
+            <h2 className="max-w-[10ch] text-balance font-sans text-[clamp(3.2rem,7vw,8rem)] font-light leading-[0.85] tracking-[-0.06em]">
+              Tell me what you are planning.
+            </h2>
+            <div className="mt-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2a2a2a] px-6 text-[11px] font-medium uppercase tracking-[0.15em] text-[#fafafa] transition-colors duration-300 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a2a2a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0f0f0] active:scale-[0.98]"
+              >
+                Book a shoot
+                <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+              </Link>
+              <SocialLinks showLabels />
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  );
 }

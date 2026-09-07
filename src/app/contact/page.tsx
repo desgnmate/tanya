@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Send, Check } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { submitContactMessage } from '@/app/actions/contact';
 import { tanyaPortrait } from '@/data/projects';
+import SocialLinks from '@/components/SocialLinks';
 
 interface FormData {
     name: string;
@@ -28,6 +29,7 @@ export default function ContactPage() {
         projectType: '',
         message: '',
     });
+    const [honeypot, setHoneypot] = useState('');
     const [errors, setErrors] = useState<FormErrors>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -60,17 +62,21 @@ export default function ContactPage() {
         setSubmitError(null);
 
         try {
-            const { error } = await supabase.from('contact_messages').insert({
+            const result = await submitContactMessage({
                 name: formData.name.trim(),
                 email: formData.email.trim(),
-                project_type: formData.projectType || null,
+                projectType: formData.projectType || undefined,
                 message: formData.message.trim(),
+                honeypot,
             });
 
-            if (error) throw error;
+            if (!result.success) {
+                setSubmitError(result.error || 'Something went wrong. Please try again or email directly.');
+                return;
+            }
 
             setIsSubmitted(true);
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Failed to submit:', err);
             setSubmitError('Something went wrong. Please try again or email directly.');
         } finally {
@@ -125,33 +131,12 @@ export default function ContactPage() {
                                 <div className="absolute inset-0 bg-card animate-pulse" />
                             )}
 
-                            {/* Social Media Overlay */}
-                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 md:p-8">
+                            {/* Social and contact links */}
+                            <div className="absolute bottom-0 left-0 right-0 bg-black/70 p-6 md:p-8">
                                 <p className="text-[10px] tracking-[0.25em] uppercase text-white/60 font-sans font-light mb-4">
-                                    Follow on Social Media
+                                    Follow or get in touch
                                 </p>
-                                <div className="flex items-center gap-3">
-                                    <a
-                                        href="https://www.instagram.com/tanyaewenphotographe"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/40 transition-all duration-300"
-                                        aria-label="Instagram"
-                                    >
-                                        <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                                        </svg>
-                                    </a>
-                                    <a
-                                        href="mailto:tanyaewen@icloud.com"
-                                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/40 transition-all duration-300"
-                                        aria-label="Email"
-                                    >
-                                        <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                                        </svg>
-                                    </a>
-                                </div>
+                                <SocialLinks inverse />
                             </div>
                         </div>
                     </div>
@@ -165,21 +150,20 @@ export default function ContactPage() {
                             {/* Header */}
                             <div className="mb-10">
                                 <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-4">
-                                    Contact
+                                    Book a shoot
                                 </p>
                                 <h1 className="font-serif text-4xl md:text-5xl text-foreground font-light tracking-[0.03em] mb-4">
-                                    Get in Touch
+                                    Start your enquiry
                                 </h1>
                                 <p className="text-muted-foreground text-sm font-sans font-light leading-[1.8] max-w-md">
-                                    I'd love to hear from you. Whether it's an editorial,
-                                    campaign, or creative direction — let's bring your vision to life.
+                                    Tell me what you are planning, the kind of photography you need, and your preferred timing.
                                 </p>
                             </div>
 
                             {isSubmitted ? (
                                 <div className="flex flex-col items-start min-h-[300px] justify-center">
-                                    <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mb-6">
-                                        <Check size={20} strokeWidth={1} className="text-white" />
+                                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-foreground/20">
+                                        <Check size={20} strokeWidth={1} className="text-foreground" />
                                     </div>
                                     <h3 className="font-serif text-2xl text-foreground font-light mb-3">
                                         Message Sent
@@ -189,7 +173,7 @@ export default function ContactPage() {
                                     </p>
                                     <button
                                         onClick={() => {
-                                            setIsSubmitted(false);
+                                             setIsSubmitted(false);
                                             setFormData({ name: '', email: '', projectType: '', message: '' });
                                         }}
                                         className="mt-8 text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light border-b border-foreground/[0.15] hover:border-foreground/40 pb-1 transition-all duration-500"
@@ -199,6 +183,18 @@ export default function ContactPage() {
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-8">
+                                    {/* Honeypot Spam Protection Field */}
+                                    <input
+                                        type="text"
+                                        name="hp_website"
+                                        value={honeypot}
+                                        onChange={(e) => setHoneypot(e.target.value)}
+                                        tabIndex={-1}
+                                        autoComplete="off"
+                                        className="hidden"
+                                        aria-hidden="true"
+                                    />
+
                                     {/* Name */}
                                     <div>
                                         <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
@@ -278,7 +274,7 @@ export default function ContactPage() {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="flex items-center gap-3 text-xs tracking-[0.3em] uppercase text-background bg-foreground hover:bg-foreground font-sans font-medium px-8 py-4 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed group"
+                                        className="group flex items-center gap-3 rounded-full bg-foreground px-8 py-4 font-sans text-xs font-medium uppercase tracking-[0.3em] text-background transition-all duration-500 hover:bg-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
                                             <>

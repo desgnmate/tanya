@@ -57,7 +57,7 @@ export default function ProjectPage() {
         return (
             <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="font-serif text-3xl text-foreground font-light mb-4">Project Not Found</h1>
+                    <h2 className="font-serif text-3xl text-foreground font-light mb-4">Project Not Found</h2>
                     <Link
                         href="/work"
                         className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light transition-colors duration-300"
@@ -68,6 +68,7 @@ export default function ProjectPage() {
             </div>
         );
     }
+
 
     const openLightbox = (index: number) => {
         setLightboxIndex(index);

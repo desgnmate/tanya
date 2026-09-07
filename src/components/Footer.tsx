@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
+import SocialLinks from './SocialLinks';
 
 const Footer: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
@@ -45,22 +46,9 @@ const Footer: React.FC = () => {
             </p>
             </div>
 
-            {/* Links - single line, nowrap */}
-            <div className="flex flex-nowrap items-center gap-4 md:gap-6 lg:gap-8 overflow-x-auto">
-              <a
-                href="https://www.instagram.com/tanyaewenphotographe"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs tracking-[0.15em] uppercase text-foreground/70 hover:text-foreground transition-colors duration-300 font-sans font-medium whitespace-nowrap"
-              >
-                Instagram
-              </a>
-              <a
-                href="mailto:tanyaewen@icloud.com"
-                className="text-xs tracking-[0.15em] uppercase text-foreground/70 hover:text-foreground transition-colors duration-300 font-sans font-medium whitespace-nowrap"
-              >
-                Email
-              </a>
+            <div className="flex flex-col items-start gap-5 md:items-end">
+              <SocialLinks />
+              <div className="flex flex-nowrap items-center gap-4 overflow-x-auto md:gap-6 lg:gap-8">
               <Link
                 href="/work"
                 className="text-xs tracking-[0.15em] uppercase text-foreground/70 hover:text-foreground transition-colors duration-300 font-sans font-medium whitespace-nowrap"
@@ -91,6 +79,7 @@ const Footer: React.FC = () => {
               >
                 Journal
               </Link>
+              </div>
             </div>
           </div>
 

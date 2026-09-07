@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import SpiralImages from '@/components/SpiralImages';
 
@@ -9,24 +10,30 @@ export default function LoadingScreen() {
     const [textVisible, setTextVisible] = useState(false);
 
     const handleDismiss = () => {
-        if (textVisible) {
-            setShow(false);
+        setShow(false);
+        try {
             sessionStorage.setItem('tanya_splash_seen', '1');
+        } catch {
+            // Ignore sessionStorage quota or access errors
         }
     };
 
     useEffect(() => {
-        const visited = sessionStorage.getItem('tanya_splash_seen');
-        if (visited) {
+        try {
+            const visited = sessionStorage.getItem('tanya_splash_seen');
+            if (visited) {
+                setShow(false);
+                return;
+            }
+        } catch {
             setShow(false);
             return;
         }
 
-        const textTimer = setTimeout(() => setTextVisible(true), 1500);
+        const textTimer = setTimeout(() => setTextVisible(true), 800);
         const exitTimer = setTimeout(() => {
-            setShow(false);
-            sessionStorage.setItem('tanya_splash_seen', '1');
-        }, 3000);
+            handleDismiss();
+        }, 2200);
 
         return () => {
             clearTimeout(textTimer);
@@ -35,23 +42,33 @@ export default function LoadingScreen() {
     }, []);
 
     useEffect(() => {
+        if (!show) return;
         const onKeyDown = () => handleDismiss();
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, [textVisible]);
+    }, [show]);
 
     return (
         <AnimatePresence onExitComplete={() => setShow(false)}>
             {show ? (
                 <motion.div
-                    className="fixed inset-0 overflow-hidden pointer-events-none flex items-center justify-center"
+                    onClick={handleDismiss}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+                            handleDismiss();
+                        }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label="Dismiss splash screen"
+                    className="fixed inset-0 overflow-hidden cursor-pointer flex items-center justify-center select-none focus:outline-none"
                     style={{ backgroundColor: '#F5F5F3', zIndex: 9999 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: [0.43, 0.13, 0.23, 0.96] }}
+                    transition={{ duration: 0.7, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
-                    {/* Low-contrast image spiral behind the logo. */}
+                    {/* Low-contrast image spiral behind the logo */}
                     <motion.div
-                        className="absolute inset-[-10%] z-0"
+                        className="absolute inset-[-10%] z-0 pointer-events-none"
                         style={{
                             filter: 'grayscale(1) contrast(0.82)',
                             mixBlendMode: 'multiply',
@@ -60,7 +77,7 @@ export default function LoadingScreen() {
                         }}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.12 }}
-                        transition={{ duration: 1.4, ease: [0.43, 0.13, 0.23, 0.96] }}
+                        transition={{ duration: 1.2, ease: [0.43, 0.13, 0.23, 0.96] }}
                         aria-hidden="true"
                     >
                         <SpiralImages speed={0.85} imageSize={170} sizeAttenuation={1.4} />
@@ -68,7 +85,7 @@ export default function LoadingScreen() {
 
                     {/* Center Logo */}
                     <motion.div
-                        className="w-[260px] sm:w-[320px] md:w-[380px]"
+                        className="relative w-[240px] sm:w-[300px] md:w-[360px] aspect-[4/1] pointer-events-none"
                         style={{ zIndex: 20 }}
                         initial={{ opacity: 0, scale: 0.98 }}
                         animate={{
@@ -76,29 +93,31 @@ export default function LoadingScreen() {
                             scale: 1,
                         }}
                         transition={{
-                            opacity: { duration: 0.7, delay: 1.0, ease: [0.43, 0.13, 0.23, 0.96] },
-                            scale: { duration: 0.7, delay: 1.0, ease: [0.43, 0.13, 0.23, 0.96] },
+                            opacity: { duration: 0.6, delay: 0.3, ease: [0.43, 0.13, 0.23, 0.96] },
+                            scale: { duration: 0.6, delay: 0.3, ease: [0.43, 0.13, 0.23, 0.96] },
                         }}
                     >
-                        <img
+                        <Image
                             src="/tanya-logo.png"
                             alt="Tanya Ewen"
-                            className="w-full h-auto"
+                            fill
+                            priority
+                            className="object-contain"
                         />
                     </motion.div>
 
-                    {/* Bottom Text */}
+                    {/* Bottom Prompt */}
                     <AnimatePresence>
                         {textVisible && (
                             <motion.p
-                                className="absolute bottom-12 left-0 right-0 text-center text-xs tracking-[0.2em] uppercase text-[#1a1a1a]/50 font-sans font-light"
+                                className="absolute bottom-10 left-0 right-0 text-center text-[10px] tracking-[0.25em] uppercase text-[#1a1a1a]/55 font-sans font-light pointer-events-none"
                                 style={{ zIndex: 20 }}
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: 10 }}
-                                transition={{ duration: 0.6, ease: 'easeOut' }}
+                                exit={{ opacity: 0, y: 8 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
                             >
-                                Press any key to close this page
+                                Tap or press any key to enter
                             </motion.p>
                         )}
                     </AnimatePresence>

@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const ambientImages = [
     { src: '/projects/personal-branding/branding-4/0T0A0349EDIT.jpg', className: 'left-[3%] top-[18%] w-36 md:left-[7%] md:w-52', delay: 0, duration: 14 },
-    { src: '/projects/lifestyle/lifestyle addition.png', className: 'right-[3%] top-[14%] w-40 md:right-[7%] md:w-56', delay: 2.5, duration: 16 },
+    { src: '/projects/lifestyle/lifestyle addition.jpg', className: 'right-[3%] top-[14%] w-40 md:right-[7%] md:w-56', delay: 2.5, duration: 16 },
     { src: '/projects/lifestyle/lifestyle-2/0T0A5929-2-2.jpg', className: 'left-[6%] top-[50%] w-40 md:left-[13%] md:w-52', delay: 5, duration: 15 },
     { src: '/projects/lifestyle/lifestyle-3/0T0A6733.jpg', className: 'right-[6%] top-[45%] w-36 md:right-[14%] md:w-48', delay: 1.5, duration: 17 },
     { src: '/projects/lifestyle/1950_s-shoot/_TO19155.jpg', className: 'left-[2%] top-[78%] w-40 md:left-[8%] md:w-56', delay: 7, duration: 18 },
@@ -16,23 +17,20 @@ const ambientImageAnimation = `
 @keyframes journal-ambient-fade {
     0%, 100% {
         opacity: 0;
-        filter: blur(18px) grayscale(0.5);
-        transform: translate3d(0, 14px, 0) scale(0.97);
+        transform: translate3d(0, 10px, 0) scale(0.98);
     }
-    18%, 82% {
+    20%, 80% {
         opacity: 0.22;
     }
     50% {
         opacity: 0.28;
-        filter: blur(7px) grayscale(0.2);
-        transform: translate3d(0, -14px, 0) scale(1.03);
+        transform: translate3d(0, -10px, 0) scale(1.02);
     }
 }
 @media (prefers-reduced-motion: reduce) {
     .journal-ambient-image {
         animation: none !important;
-        opacity: 0.14 !important;
-        filter: blur(10px) grayscale(0.35) !important;
+        opacity: 0.12 !important;
         transform: none !important;
     }
 }
@@ -50,22 +48,30 @@ export default function JournalPage() {
     return (
         <div className="relative isolate min-h-screen overflow-hidden bg-background text-foreground selection:bg-foreground selection:text-background">
             <style>{ambientImageAnimation}</style>
+            
+            {/* Ambient Background with Compositor-accelerated Animations */}
             <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
                 {ambientImages.map((image) => (
-                    <img
+                    <div
                         key={image.src}
-                        src={image.src}
-                        alt=""
-                        className={`journal-ambient-image absolute aspect-[3/4] -translate-y-1/2 object-cover ${image.className}`}
+                        className={`journal-ambient-image absolute aspect-[3/4] -translate-y-1/2 overflow-hidden ${image.className}`}
                         style={{
                             animation: `journal-ambient-fade ${image.duration}s ease-in-out ${image.delay}s infinite`,
                             animationFillMode: 'both',
                             opacity: 0,
-                            filter: 'blur(18px) grayscale(0.5)',
-                            transform: 'translate3d(0, 14px, 0) scale(0.97)',
-                            willChange: 'transform, opacity, filter',
+                            filter: 'blur(12px) grayscale(0.4)',
+                            transform: 'translate3d(0, 10px, 0) scale(0.98)',
+                            willChange: 'transform, opacity',
                         }}
-                    />
+                    >
+                        <Image
+                            src={image.src}
+                            alt=""
+                            fill
+                            sizes="250px"
+                            className="object-cover"
+                        />
+                    </div>
                 ))}
             </div>
 

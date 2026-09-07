@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useScroll, useTransform, motion, useInView } from 'framer-motion';
 
@@ -14,38 +15,35 @@ interface ServiceSectionProps {
         image: string;
     };
     isVisible: boolean;
-    key?: string;
 }
 
 const ServiceSection = ({ service, isVisible }: ServiceSectionProps) => {
     const sectionRef = useRef(null);
-    // useInView with amount: 0.6 ensures the effect triggers when the section is mostly focused
-    const isInFocus = useInView(sectionRef, { amount: 0.6, margin: "-10% 0px -10% 0px" });
+    const isInFocus = useInView(sectionRef, { amount: 0.5, margin: "-10% 0px -10% 0px" });
 
     const { scrollYProgress } = useScroll({
         target: sectionRef,
         offset: ["start end", "end start"]
     });
 
-    const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+    const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
     return (
         <section
             ref={sectionRef}
-            key={service.title}
             className={cn(
                 "grid grid-cols-1 md:grid-cols-2 border-b border-foreground/[0.05] min-h-[500px] items-stretch transition-all duration-1000 ease-out delay-100",
                 isVisible ? 'opacity-100' : 'opacity-0'
             )}
         >
             {/* Text Content */}
-            <div className="p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-10 border-r border-foreground/[0.05]">
+            <div className="p-8 sm:p-10 md:p-14 lg:p-20 flex flex-col justify-start gap-8 md:gap-10 border-r border-foreground/[0.05]">
                 <div className="flex flex-col gap-6">
-                    <span className="text-[10px] tracking-[0.2em] font-sans text-foreground/30 uppercase">
-                        / {service.id}-{service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : service.id === '03' ? 'Digital' : service.id === '04' ? 'Campaign' : service.id === '05' ? 'Runway' : 'Private'}
+                    <span className="text-[10px] tracking-[0.2em] font-sans text-foreground/40 uppercase">
+                        / {service.id}-{service.id === '01' ? 'Direction' : service.id === '02' ? 'Editorial' : 'Campaign'}
                     </span>
                     <h2 className={cn(
-                        "font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] transition-all duration-700",
+                        "font-sans text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.1] transition-all duration-500",
                         isInFocus ? "text-foreground" : "text-foreground/40"
                     )}>
                         {service.title}
@@ -53,26 +51,30 @@ const ServiceSection = ({ service, isVisible }: ServiceSectionProps) => {
                 </div>
 
                 <p className={cn(
-                    "text-sm md:text-base font-sans font-medium leading-relaxed max-w-sm transition-all duration-700",
-                    isInFocus ? "text-foreground/80" : "text-foreground/20"
+                    "text-sm md:text-base font-sans font-medium leading-relaxed max-w-sm transition-all duration-500",
+                    isInFocus ? "text-foreground/80" : "text-foreground/30"
                 )}>
                     {service.description}
                 </p>
             </div>
 
-            {/* Image Content with Parallax and Focus-based Coloration */}
-            <div className="h-[400px] md:h-auto relative overflow-hidden bg-foreground/[0.02]">
-                <motion.img
-                    src={service.image}
-                    alt={service.title}
+            {/* Image Content with Hardware-Accelerated Parallax */}
+            <div className="h-[360px] sm:h-[420px] md:h-auto relative overflow-hidden bg-foreground/[0.02]">
+                <motion.div
                     style={{ y }}
                     className={cn(
-                        "absolute inset-x-0 -top-[20%] w-full h-[140%] object-cover transition-[filter,opacity] duration-1000 ease-in-out",
-                        isInFocus
-                            ? "grayscale-0 opacity-100"
-                            : "grayscale opacity-40"
+                        "absolute inset-x-0 -top-[15%] w-full h-[130%] transition-opacity duration-700 ease-out",
+                        isInFocus ? "opacity-100" : "opacity-60"
                     )}
-                />
+                >
+                    <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                    />
+                </motion.div>
             </div>
         </section>
     );
@@ -99,7 +101,7 @@ export default function ServicesPage() {
             title: 'Lifestyle & Families',
             subtitle: 'Service 2',
             description: 'Capturing the narrative of modern spaces and luxury living. We specialize in architectural storytelling and interior photography that highlights form and light.',
-            image: '/projects/lifestyle/lifestyle addition.png'
+            image: '/projects/lifestyle/lifestyle addition.jpg'
         },
         {
             id: '03',
@@ -137,16 +139,16 @@ export default function ServicesPage() {
 
             {/* Services List */}
             <main className="max-w-[1800px] mx-auto">
-                {services.map((service, index) => (
-                    <ServiceSection key={service.title} service={service} isVisible={isVisible} />
+                {services.map((service) => (
+                    <ServiceSection key={service.id} service={service} isVisible={isVisible} />
                 ))}
 
                 {/* Bottom CTA */}
                 <div
-                    className={`px-6 md:px-10 lg:px-16 py-32 md:py-48 text-center md:text-left transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+                    className={`px-6 md:px-10 lg:px-16 py-28 md:py-40 text-center md:text-left transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
                 >
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-end">
-                        <div className="flex flex-col gap-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 items-end">
+                        <div className="flex flex-col gap-8 md:gap-10">
                             <h2 className="font-serif text-4xl md:text-6xl font-medium tracking-tight leading-tight text-foreground">
                                 Elevating narratives <br /> through form.
                             </h2>
@@ -157,10 +159,10 @@ export default function ServicesPage() {
                         <div className="flex justify-center md:justify-end pb-4">
                             <Link
                                 href="/contact"
-                                className="group flex items-center gap-6 text-[10px] tracking-[0.4em] uppercase text-foreground font-sans font-medium"
+                                className="group flex items-center gap-6 text-[10px] tracking-[0.4em] uppercase text-foreground font-sans font-medium min-h-[44px]"
                             >
                                 <span className="border-b border-foreground/20 group-hover:border-foreground pb-2 transition-all duration-500">Start Collaboration</span>
-                                <span className="text-2xl group-hover:translate-x-3 transition-transform duration-500">→</span>
+                                <span className="text-2xl group-hover:translate-x-3 transition-transform duration-500" aria-hidden="true">→</span>
                             </Link>
                         </div>
                     </div>

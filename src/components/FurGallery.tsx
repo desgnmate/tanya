@@ -93,8 +93,17 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.02 }}
-              className="relative aspect-[4/5] group cursor-pointer overflow-hidden bg-[#1a1a1a]"
+              className="relative aspect-[4/5] group cursor-pointer overflow-hidden bg-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-accent"
+              role="button"
+              tabIndex={0}
+              aria-label={`View photo ${index + 1}: ${image.alt}`}
               onClick={() => setSelectedImage(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedImage(index);
+                }
+              }}
             >
               <Image
                 src={image.url}
@@ -104,7 +113,6 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
                 className="object-cover transition-all duration-1000 ease-out group-hover:scale-105 relative z-10"
                 loading={index < 12 ? 'eager' : 'lazy'}
                 priority={index < 6}
-                unoptimized={true}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
             </motion.div>
@@ -120,11 +128,16 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image lightbox"
+            data-lenis-prevent
             onClick={() => setSelectedImage(null)}
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-6 right-6 text-white/60 hover:text-white text-sm uppercase tracking-wider z-10"
+              aria-label="Close image lightbox"
+              className="absolute top-6 right-6 text-white/60 hover:text-white text-sm uppercase tracking-wider z-10 p-2"
             >
               Close
             </button>
@@ -137,7 +150,6 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
                 sizes="100vw"
                 className="object-contain"
                 priority
-                unoptimized={true}
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
@@ -149,7 +161,8 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
                   e.stopPropagation();
                   setSelectedImage(selectedImage - 1);
                 }}
-                className="absolute left-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10"
+                aria-label="Previous image"
+                className="absolute left-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10 p-4"
               >
                 ‹
               </button>
@@ -160,7 +173,8 @@ export default function FurGallery({ project, onClose }: FurGalleryProps) {
                   e.stopPropagation();
                   setSelectedImage(selectedImage + 1);
                 }}
-                className="absolute right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10"
+                aria-label="Next image"
+                className="absolute right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10 p-4"
               >
                 ›
               </button>

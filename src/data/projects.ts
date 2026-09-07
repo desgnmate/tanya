@@ -1097,15 +1097,15 @@ export const projects: Project[] = [
     "category": "Lifestyle",
     "year": "2025",
     "description": "Lifestyle photography collection: Lifestyle Addition.",
-    "thumbnail": "/projects/lifestyle/lifestyle addition.png",
+    "thumbnail": "/projects/lifestyle/lifestyle addition.jpg",
     "images": [
       {
-        "url": "/projects/lifestyle/lifestyle addition.png",
-        "alt": "Couple holding their dog"
+        "url": "/projects/lifestyle/lifestyle addition.jpg",
+        "alt": "0T0A3012"
       },
       {
-        "url": "/projects/lifestyle/lifestyle additon 2.png",
-        "alt": "Couple embracing while holding their dog"
+        "url": "/projects/lifestyle/lifestyle additon 2.jpg",
+        "alt": "0T0A2880"
       }
     ],
     "featured": true

@@ -67,8 +67,8 @@ export default {
       },
       fontFamily: {
         mono: ['var(--font-mono)', 'monospace'],
-        sans: ['var(--font-inter)', 'sans-serif'],
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
+        sans: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
       },
 
       borderRadius: {

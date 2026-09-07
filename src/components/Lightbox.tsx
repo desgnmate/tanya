@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ProjectImage } from '@/data/projects';
+
 
 interface LightboxProps {
   images: ProjectImage[];
@@ -76,6 +78,10 @@ const Lightbox: React.FC<LightboxProps> = ({ images, initialIndex = 0, isOpen, o
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image gallery lightbox"
+      data-lenis-prevent
       className="fixed inset-0 z-[200] bg-background/95 backdrop-blur-sm flex items-center justify-center"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -116,16 +122,22 @@ const Lightbox: React.FC<LightboxProps> = ({ images, initialIndex = 0, isOpen, o
       </button>
 
       {/* Image */}
-      <div className="w-full h-full flex items-center justify-center px-16 md:px-24 py-20">
-        <img
-          key={currentIndex}
-          src={images[currentIndex].url}
-          alt={images[currentIndex].alt}
-          className="max-w-full max-h-full object-contain animate-fade-in"
-        />
+      <div className="relative w-full h-full flex items-center justify-center px-8 md:px-24 py-16 md:py-20">
+        <div className="relative w-full h-full max-w-6xl max-h-[85vh]">
+          <Image
+            key={currentIndex}
+            src={images[currentIndex].url}
+            alt={images[currentIndex].alt || 'Photograph by Tanya Ewen'}
+            fill
+            sizes="100vw"
+            priority
+            className="object-contain animate-fade-in"
+          />
+        </div>
       </div>
     </div>
   );
 };
 
 export default Lightbox;
+

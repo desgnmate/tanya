@@ -83,38 +83,27 @@ export default function AboutPage() {
 
                             {/* Testimonials */}
                             <div className="border-t border-foreground/[0.08] pt-8">
-                                <h3 className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-sans font-medium mb-6">
+                                <h3 className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-sans font-medium mb-4">
                                     Testimonials
                                 </h3>
-                                <div className="relative h-[100px] md:h-24">
+                                <div className="min-h-[140px] sm:min-h-[110px] flex items-center">
                                     <AnimatePresence mode="wait">
                                         <motion.div
                                             key={currentTestimonialIndex}
-                                            initial={{ opacity: 1 }}
-                                            animate={{ opacity: 1 }}
-                                            exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeOut" } }}
-                                            className="absolute top-0 left-0 w-full"
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -8 }}
+                                            transition={{ duration: 0.6, ease: "easeInOut" }}
+                                            className="w-full"
                                         >
-                                            <p className="text-lg text-foreground font-sans font-medium leading-relaxed italic">
-                                                {testimonials[currentTestimonialIndex % testimonials.length].split('').map((char, index) => (
-                                                    <motion.span
-                                                        key={`${currentTestimonialIndex}-${index}`}
-                                                        initial={{ opacity: 0 }}
-                                                        animate={{ opacity: 1 }}
-                                                        transition={{
-                                                            duration: 1,
-                                                            ease: "easeInOut",
-                                                            delay: 0.02 * (index + 1)
-                                                        }}
-                                                    >
-                                                        {char}
-                                                    </motion.span>
-                                                ))}
+                                            <p className="text-base md:text-lg text-foreground font-serif font-normal leading-relaxed italic">
+                                                {testimonials[currentTestimonialIndex % testimonials.length]}
                                             </p>
                                         </motion.div>
                                     </AnimatePresence>
                                 </div>
                             </div>
+
 
                             {/* Divider */}
                             <div className="border-t border-foreground/[0.08] my-6" />

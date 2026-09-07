@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env*.local
+.env.development
+.env.test
+.env.production
 
 # Editor directories and files
 .vscode/*
@@ -29,6 +34,15 @@ out/
 build/
 .swc/
 
-# Vercel
+# Vercel & Cloudflare
 .vercel
+.wrangler
+.open-next
+
+# Python cache
+__pycache__/
+*.pyc
+
+# TypeScript build info
+*.tsbuildinfo
 

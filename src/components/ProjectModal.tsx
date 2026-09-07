@@ -188,7 +188,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                     onMouseLeave={() => setHoverSide(null)}
                     onClick={() => {
                         if (isMobile) return;
-                        hoverSide === 'left' ? handlePrev() : handleNext();
+                        if (hoverSide === 'left') {
+                            handlePrev();
+                        } else {
+                            handleNext();
+                        }
                     }}
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}

@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { RefreshCw, Mail, MailOpen, ArrowLeft, Inbox } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { RefreshCw, Mail, MailOpen, ArrowLeft, Inbox, Lock, LogOut } from 'lucide-react';
+import { checkAdminAuth, verifyAdminPasscode, logoutAdmin, getAdminMessages, toggleMessageReadStatus } from '@/app/actions/admin';
 
 interface ContactMessage {
     id: string;
@@ -16,6 +16,11 @@ interface ContactMessage {
 }
 
 export default function AdminPage() {
+    const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+    const [passcode, setPasscode] = useState('');
+    const [authError, setAuthError] = useState<string | null>(null);
+    const [authSubmitting, setAuthSubmitting] = useState(false);
+
     const [messages, setMessages] = useState<ContactMessage[]>([]);
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState<'all' | 'unread' | 'read'>('all');
@@ -24,12 +29,7 @@ export default function AdminPage() {
     const fetchMessages = useCallback(async () => {
         setLoading(true);
         try {
-            const { data, error } = await supabase
-                .from('contact_messages')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) throw error;
+            const data = await getAdminMessages();
             setMessages(data || []);
         } catch (err) {
             console.error('Failed to fetch messages:', err);
@@ -38,19 +38,52 @@ export default function AdminPage() {
         }
     }, []);
 
-    useEffect(() => {
-        fetchMessages();
+    const checkAuthStatus = useCallback(async () => {
+        try {
+            const authed = await checkAdminAuth();
+            setIsAuthenticated(authed);
+            if (authed) {
+                fetchMessages();
+            }
+        } catch {
+            setIsAuthenticated(false);
+        }
     }, [fetchMessages]);
 
-    const toggleRead = async (msg: ContactMessage) => {
-        const newStatus = !msg.is_read;
-        try {
-            const { error } = await supabase
-                .from('contact_messages')
-                .update({ is_read: newStatus })
-                .eq('id', msg.id);
+    useEffect(() => {
+        checkAuthStatus();
+    }, [checkAuthStatus]);
 
-            if (error) throw error;
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setAuthSubmitting(true);
+        setAuthError(null);
+
+        try {
+            const res = await verifyAdminPasscode(passcode);
+            if (res.success) {
+                setIsAuthenticated(true);
+                fetchMessages();
+            } else {
+                setAuthError(res.error || 'Access denied.');
+            }
+        } catch {
+            setAuthError('Authentication failed. Please try again.');
+        } finally {
+            setAuthSubmitting(false);
+        }
+    };
+
+    const handleLogout = async () => {
+        await logoutAdmin();
+        setIsAuthenticated(false);
+        setMessages([]);
+        setPasscode('');
+    };
+
+    const toggleRead = async (msg: ContactMessage) => {
+        try {
+            const newStatus = await toggleMessageReadStatus(msg.id, msg.is_read);
             setMessages(prev =>
                 prev.map(m => (m.id === msg.id ? { ...m, is_read: newStatus } : m))
             );
@@ -70,6 +103,75 @@ export default function AdminPage() {
         });
     };
 
+    if (isAuthenticated === null) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center">
+                <div className="w-8 h-8 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin" />
+            </div>
+        );
+    }
+
+    if (!isAuthenticated) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center px-6">
+                <div className="max-w-md w-full border border-foreground/[0.08] p-8 md:p-12 bg-card">
+                    <div className="flex items-center gap-3 mb-6">
+                        <div className="w-10 h-10 rounded-full border border-foreground/20 flex items-center justify-center text-foreground">
+                            <Lock size={18} strokeWidth={1.2} />
+                        </div>
+                        <div>
+                            <h2 className="font-serif text-2xl text-foreground font-light">Tanya Ewen</h2>
+                            <p className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-sans font-medium">
+                                Studio Administration
+                            </p>
+                        </div>
+                    </div>
+
+                    <p className="text-muted-foreground text-sm font-sans font-light leading-relaxed mb-8">
+                        Please enter your studio passcode to view client bookings and enquiries.
+                    </p>
+
+                    <form onSubmit={handleLogin} className="space-y-6">
+                        <div>
+                            <label className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground font-sans font-light mb-2 block">
+                                Passcode
+                            </label>
+                            <input
+                                type="password"
+                                value={passcode}
+                                onChange={(e) => setPasscode(e.target.value)}
+                                placeholder="Enter passcode"
+                                required
+                                className="w-full bg-transparent border-b border-foreground/[0.15] focus:border-foreground py-3 text-sm text-foreground outline-none transition-colors"
+                            />
+                        </div>
+
+                        {authError && (
+                            <p className="text-red-400 text-xs font-sans font-light">{authError}</p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={authSubmitting}
+                            className="w-full py-3.5 bg-foreground text-background text-xs tracking-[0.25em] uppercase font-sans font-medium hover:bg-foreground/85 transition-colors disabled:opacity-50"
+                        >
+                            {authSubmitting ? 'Authenticating...' : 'Unlock Portal'}
+                        </button>
+                    </form>
+
+                    <div className="mt-8 pt-6 border-t border-foreground/[0.06] text-center">
+                        <Link
+                            href="/"
+                            className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground font-sans font-light transition-colors"
+                        >
+                            Return to Homepage
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
     const filtered = messages.filter(m => {
         if (filter === 'unread') return !m.is_read;
         if (filter === 'read') return m.is_read;
@@ -84,13 +186,23 @@ export default function AdminPage() {
                 {/* Header */}
                 <div className="flex items-start justify-between mb-10">
                     <div>
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 mb-6 group"
-                        >
-                            <ArrowLeft size={14} strokeWidth={1} className="group-hover:-translate-x-1 transition-transform duration-300" />
-                            <span className="text-xs tracking-[0.2em] uppercase font-sans font-light">Back to Site</span>
-                        </Link>
+                        <div className="flex items-center gap-6 mb-6">
+                            <Link
+                                href="/"
+                                className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 group"
+                            >
+                                <ArrowLeft size={14} strokeWidth={1} className="group-hover:-translate-x-1 transition-transform duration-300" />
+                                <span className="text-xs tracking-[0.2em] uppercase font-sans font-light">Back to Site</span>
+                            </Link>
+
+                            <button
+                                onClick={handleLogout}
+                                className="inline-flex items-center gap-2 text-muted-foreground hover:text-red-400 transition-colors duration-300 text-xs tracking-[0.2em] uppercase font-sans font-light"
+                            >
+                                <LogOut size={13} strokeWidth={1} />
+                                <span>Sign Out</span>
+                            </button>
+                        </div>
                         <h1 className="font-serif text-4xl md:text-5xl text-foreground font-light tracking-[0.03em]">
                             Inquiries
                         </h1>

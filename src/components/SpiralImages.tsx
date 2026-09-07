@@ -7,8 +7,8 @@ const TWO_PI = Math.PI * 2;
 const DEFAULT_IMAGES = [
     '/projects/personal-branding/branding-4/0T0A0349EDIT.jpg',
     '/projects/personal-branding/branding-5/DSCF3752-2.jpg',
-    '/projects/lifestyle/lifestyle addition.png',
-    '/projects/lifestyle/lifestyle additon 2.png',
+    '/projects/lifestyle/lifestyle addition.jpg',
+    '/projects/lifestyle/lifestyle additon 2.jpg',
     '/projects/lifestyle/lifestyle-2/0T0A5929-2-2.jpg',
     '/projects/lifestyle/lifestyle-3/0T0A6733.jpg',
     '/projects/lifestyle/1950_s-shoot/_TO19155.jpg',

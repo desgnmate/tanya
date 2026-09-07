@@ -1,10 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
 
-// Initialize database client
-const supabaseUrl = 'https://ggbwoqxvkqryjndittmi.databasepad.com';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImU1NzRhMGIwLTRhMDQtNDI3ZC1hNjA2LTgwYTBkMjUyNjg4NyJ9.eyJwcm9qZWN0SWQiOiJnZ2J3b3F4dmtxcnlqbmRpdHRtaSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzczMTIxNzYzLCJleHAiOjIwODg0ODE3NjMsImlzcyI6ImZhbW91cy5kYXRhYmFzZXBhZCIsImF1ZCI6ImZhbW91cy5jbGllbnRzIn0.Gwm428TjCfYxei-vVPr5Ar9DzAfoCIegiWv16V_RIKs';
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
+if (!supabaseUrl || !supabaseKey) {
+    console.warn('Supabase environment variables NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are not configured.');
+}
+
+const supabase = createClient(supabaseUrl || 'https://placeholder.supabase.co', supabaseKey || 'placeholder-key');
 
 export { supabase };

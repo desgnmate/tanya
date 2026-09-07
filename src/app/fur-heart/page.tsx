@@ -2,17 +2,20 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { projects, type Project } from '@/data/projects';
 import ProjectCard from '@/components/ProjectCard';
 import ProjectModal from '@/components/ProjectModal';
 
 type FurFilter = 'All' | string;
+const BATCH_SIZE = 24;
 
 export default function FurHeartPage() {
     const [isVisible, setIsVisible] = useState(false);
     const [activeFilter, setActiveFilter] = useState<FurFilter>('All');
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -22,24 +25,33 @@ export default function FurHeartPage() {
 
     const furProjects = useMemo(() => projects.filter(p => p.category === 'Fur project'), []);
 
-    const filteredProjects = activeFilter === 'All'
-        ? furProjects
-        : furProjects.filter(p => p.id === activeFilter);
+    const filteredProjects = useMemo(() => {
+        return activeFilter === 'All'
+            ? furProjects
+            : furProjects.filter(p => p.id === activeFilter);
+    }, [activeFilter, furProjects]);
 
     const filters: FurFilter[] = ['All', ...furProjects.map(p => p.id)];
 
-    const flatImages: Project[] = filteredProjects.flatMap(project =>
-        project.images.map((image, i) => ({
-            id: `${project.id}-${i}`,
-            title: project.title,
-            category: project.category,
-            year: project.year,
-            description: project.description,
-            thumbnail: image.url,
-            images: project.images,
-            featured: project.featured,
-        }))
-    );
+    const flatImages: Project[] = useMemo(() => {
+        return filteredProjects.flatMap(project =>
+            project.images.map((image, i) => ({
+                id: `${project.id}-${i}`,
+                title: project.title,
+                category: project.category,
+                year: project.year,
+                description: project.description,
+                thumbnail: image.url,
+                images: project.images,
+                featured: project.featured,
+            }))
+        );
+    }, [filteredProjects]);
+
+    // Reset pagination when active filter changes
+    useEffect(() => {
+        setVisibleCount(BATCH_SIZE);
+    }, [activeFilter]);
 
     const handleImageClick = (virtualProject: Project) => {
         const parts = virtualProject.id.split('-');
@@ -59,6 +71,7 @@ export default function FurHeartPage() {
     };
 
     const totalImages = filteredProjects.reduce((sum, p) => sum + p.images.length, 0);
+    const displayedImages = flatImages.slice(0, visibleCount);
 
     return (
         <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
@@ -107,23 +120,10 @@ export default function FurHeartPage() {
 
             {/* Content Section */}
             <main>
-                {/* Gallery Grid */}
+                {/* Single Responsive Gallery Grid */}
                 <div className="pt-2 md:pt-4 pb-12 md:pb-16">
-                    {/* Mobile & Tablet: 2 columns */}
-                    <div className="grid lg:hidden grid-cols-2 gap-3 sm:gap-4 px-4 sm:px-6">
-                        {flatImages.map((imageProject, i) => (
-                            <ProjectCard
-                                key={imageProject.id}
-                                project={imageProject}
-                                index={i}
-                                onClick={() => handleImageClick(imageProject)}
-                            />
-                        ))}
-                    </div>
-
-                    {/* Desktop: 3 columns */}
-                    <div className="hidden lg:grid grid-cols-3 gap-6 px-10 lg:px-16 max-w-[1800px] mx-auto">
-                        {flatImages.map((imageProject, i) => (
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 px-4 sm:px-6 lg:px-16 max-w-[1800px] mx-auto">
+                        {displayedImages.map((imageProject, i) => (
                             <ProjectCard
                                 key={imageProject.id}
                                 project={imageProject}
@@ -134,10 +134,23 @@ export default function FurHeartPage() {
                     </div>
                 </div>
 
+                {/* Load More Button */}
+                {visibleCount < flatImages.length && (
+                    <div className="flex justify-center pb-12">
+                        <button
+                            onClick={() => setVisibleCount(prev => prev + BATCH_SIZE)}
+                            className="inline-flex items-center gap-3 px-8 py-3.5 border border-foreground/20 hover:border-foreground text-[11px] tracking-[0.25em] uppercase font-sans font-medium hover:bg-foreground hover:text-background transition-all duration-300"
+                        >
+                            <span>Load More Stories ({flatImages.length - visibleCount} remaining)</span>
+                            <ChevronDown size={14} strokeWidth={1.5} />
+                        </button>
+                    </div>
+                )}
+
                 {/* Image Count */}
                 <div className="text-center pb-16">
                     <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground/50 font-sans font-light">
-                        {totalImages} {totalImages === 1 ? 'Image' : 'Images'} • {filteredProjects.length} {filteredProjects.length === 1 ? 'Story' : 'Stories'}
+                        Showing {Math.min(visibleCount, totalImages)} of {totalImages} {totalImages === 1 ? 'Image' : 'Images'} • {filteredProjects.length} {filteredProjects.length === 1 ? 'Story' : 'Stories'}
                     </p>
                 </div>
             </main>
@@ -153,14 +166,14 @@ export default function FurHeartPage() {
                 />
             )}
 
-            {/* Floating CTA Widget */}
-            <div className={`fixed bottom-8 right-8 z-50 transition-all duration-1000 ease-out delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            {/* Floating CTA Widget (Positioned at bottom-left to avoid colliding with Footer Back-to-Top widget) */}
+            <div className={`fixed bottom-8 left-6 md:left-10 z-30 transition-all duration-1000 ease-out delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                 <Link
                     href="/contact"
-                    className="flex items-center gap-3 px-6 py-3.5 bg-foreground text-background text-[10px] tracking-[0.25em] uppercase font-sans font-bold hover:bg-foreground/80 transition-all duration-500 shadow-lg shadow-foreground/20"
+                    className="flex items-center gap-3 px-5 py-3 md:px-6 md:py-3.5 bg-foreground text-background text-[10px] tracking-[0.25em] uppercase font-sans font-bold hover:bg-foreground/80 transition-all duration-500 shadow-lg shadow-foreground/20 rounded-full"
                 >
-                    <span>Book Your Session</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <span>Book Session</span>
+                    <ArrowRight size={13} strokeWidth={2} />
                 </Link>
             </div>
         </div>
